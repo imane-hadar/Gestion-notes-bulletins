@@ -1,0 +1,61 @@
+.login{
+    background-color:#F7F3EF;
+    color:#493047;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.carte-login {
+    background-color: white;
+    width: 450px;
+    padding: 45px;
+    border-radius: 15px;
+}
+.champ {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+}
+.bouton {
+    width: 100%;
+    padding: 13px;
+    background-color: #493047;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.bouton:hover {
+    background-color: #92758D;
+}
+.carte-login h1 {
+    text-align: center;
+    color: #493047;
+    margin-bottom: 10px;
+}
+
+.carte-login p {
+    text-align: center;
+    color: #92758D;
+    margin-bottom: 30px;
+}
+
+.carte-login label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.champ {
+    box-sizing: border-box;
+}
+@media (max-width: 550px) {
+    .carte-login {
+        width: 90%;
+        padding: 25px;
+    }
+}

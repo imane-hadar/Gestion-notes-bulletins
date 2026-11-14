@@ -1,0 +1,194 @@
+import React, { useState } from 'react';
+import './GestionEtudiants.css';
+
+function GestionEtudiants() {
+
+    const [afficherFormulaire, setAfficherFormulaire] = useState(false);
+    const [etudiants, setEtudiants] = useState([]);
+    const [matricule, setMatricule] = useState('');
+    const [nom, setNom] = useState('');
+    const [prenom, setPrenom] = useState('');
+    const [email, setEmail] = useState('');
+    const [filiere, setFiliere] = useState('');
+    const [recherche, setRecherche] = useState('');
+    function ajouterEtudiant(e) {
+
+    e.preventDefault();
+
+    const nouvelEtudiant = {
+        matricule: matricule,
+        nom: nom,
+        prenom: prenom,
+        email: email,
+        filiere: filiere
+    };
+
+    setEtudiants(etudiants.concat(nouvelEtudiant));
+}
+function supprimerEtudiant(matricule) {
+
+    const nouvelleListe = etudiants.filter(function (etudiant) {
+        return etudiant.matricule !== matricule;
+    });
+
+    setEtudiants(nouvelleListe);
+}
+const etudiantsFiltres = etudiants.filter(function (etudiant) {
+
+    const texte = recherche.toLowerCase();
+
+    return (
+        etudiant.matricule.toLowerCase().includes(texte) ||
+        etudiant.nom.toLowerCase().includes(texte) ||
+        etudiant.prenom.toLowerCase().includes(texte) ||
+        etudiant.email.toLowerCase().includes(texte) ||
+        etudiant.filiere.toLowerCase().includes(texte)
+    );
+});
+    return (
+        <div className="page-etudiants">
+
+            <div className="entete-etudiants">
+                <div>
+                    <h1>Gestion des étudiants</h1>
+                    <p>Consulter et gérer les étudiants inscrits.</p>
+                </div>
+
+                <button
+                    className="bouton-ajouter"
+                    onClick={function () {
+                        setAfficherFormulaire(true);
+                    }}
+                >
+                    Ajouter un étudiant
+                </button>
+            </div>
+
+            {afficherFormulaire && (
+                <form className="form-etudiant" onSubmit={ajouterEtudiant}>
+
+                    <h2>Ajouter un étudiant</h2>
+                     <label>Matricule</label>
+                    <input
+                     type="text"
+                     placeholder="Matricule"
+                     value={matricule}
+                     onChange={function (e) {
+                     setMatricule(e.target.value);
+                    }}
+                    />
+
+                    <label>Nom</label>
+                    <input type="text" placeholder="Nom" value={nom} onChange={function(e){
+                        setNom(e.target.value);
+                    }}/>
+
+                    <label>Prénom</label>
+                    <input
+                    type="text"
+                    placeholder="Prenom"
+                    value={prenom}
+                    onChange={function (e) {
+                    setPrenom(e.target.value);
+                    }}
+                    />
+
+                    <label>E-mail</label>
+                    <input
+                    type="text"
+                    placeholder="E-mail"
+                    value={email}
+                    onChange={function (e) {
+                    setEmail(e.target.value);
+                    }}
+                    />
+
+                    <label>Filière</label>
+                     <input
+                    type="text"
+                    placeholder="Filiere"
+                    value={filiere}
+                    onChange={function (e) {
+                    setFiliere(e.target.value);
+                    }}
+                    />
+                <button type="submit" className="bouton-ajouter">
+                 Enregistrer
+                </button>
+                </form>
+            )}
+
+             <div className="recherche-etudiants">
+       <input
+        type="text"
+        className="champ-recherche"
+        placeholder="Rechercher par matricule, nom, prénom, e-mail ou filière..."
+        value={recherche}
+        onChange={function (e) {
+            setRecherche(e.target.value);
+        }}
+       />
+       </div>
+
+            <div className="table-etudiants">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>E-mail</th>
+                            <th>Filière</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+    {etudiants.length === 0 && (
+        <tr>
+            <td colSpan="6">
+                Aucun étudiant enregistré.
+            </td>
+        </tr>
+    )}
+
+    {etudiants.length > 0 && etudiantsFiltres.length === 0 && (
+        <tr>
+            <td colSpan="6">
+                Aucun étudiant ne correspond à votre recherche.
+            </td>
+        </tr>
+    )}
+
+    {etudiantsFiltres.map(function (etudiant) {
+        return (
+            <tr key={etudiant.matricule}>
+                <td>{etudiant.matricule}</td>
+                <td>{etudiant.nom}</td>
+                <td>{etudiant.prenom}</td>
+                <td>{etudiant.email}</td>
+                <td>{etudiant.filiere}</td>
+                <td>
+                    <button
+                        className="bouton-supprimer"
+                        onClick={function () {
+                            supprimerEtudiant(etudiant.matricule);
+                        }}
+                    >
+                        Supprimer
+                    </button>
+                </td>
+            </tr>
+        );
+    })}
+
+</tbody>
+                </table>
+            </div>
+
+        </div>
+    );
+}
+
+export default GestionEtudiants;
