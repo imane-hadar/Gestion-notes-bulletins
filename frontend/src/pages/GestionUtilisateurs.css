@@ -1,0 +1,116 @@
+.page-utilisateurs {
+    color: #493047;
+}
+.entete-utilisateurs {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+.entete-utilisateurs .bouton-ajouter {
+    flex-shrink: 0;
+}
+.recherche-utilisateurs {
+    width: 100%;
+    margin-bottom: 20px;
+}
+.recherche-utilisateurs input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+    background-color: white;
+    box-sizing: border-box;
+}
+.table-utilisateurs {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.table-utilisateurs table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-utilisateurs th,
+.table-utilisateurs td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #D9C8B9;
+}
+.table-utilisateurs th {
+    background-color: #493047;
+    color: white;
+}
+.form-utilisateur {
+    background-color: white;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.form-utilisateur h2 {
+    color: #493047;
+    margin-bottom: 25px;
+}
+.form-utilisateur label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #493047;
+}
+.form-utilisateur input,
+.form-utilisateur select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+    background-color: white;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+.form-utilisateur input:focus,
+.form-utilisateur select:focus {
+    outline: none;
+    border-color: #92758D;
+    box-shadow: 0 0 0 3px rgba(146, 117, 141, 0.15);
+}
+.form-utilisateur .bouton-ajouter {
+    background-color: #493047;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.form-utilisateur .bouton-annuler {
+    background-color: #D9C8B9;
+    color: #493047;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+.bouton-supprimer {
+    background-color: #A64B55;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.bouton-modifier {
+    background-color: #92758D;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}

@@ -11,6 +11,7 @@ function GestionEtudiants() {
     const [email, setEmail] = useState('');
     const [filiere, setFiliere] = useState('');
     const [recherche, setRecherche] = useState('');
+    const [matriculeEnModification, setMatriculeEnModification] = useState('');
     function ajouterEtudiant(e) {
 
     e.preventDefault();
@@ -23,7 +24,33 @@ function GestionEtudiants() {
         filiere: filiere
     };
 
-    setEtudiants(etudiants.concat(nouvelEtudiant));
+    if (matriculeEnModification !== '') {
+
+        const nouvelleListe = etudiants.map(function (etudiant) {
+
+            if (etudiant.matricule === matriculeEnModification) {
+                return nouvelEtudiant;
+            }
+
+            return etudiant;
+        });
+
+        setEtudiants(nouvelleListe);
+
+    } else {
+
+        setEtudiants(etudiants.concat(nouvelEtudiant));
+
+    }
+
+    setMatricule('');
+    setNom('');
+    setPrenom('');
+    setEmail('');
+    setFiliere('');
+
+    setMatriculeEnModification('');
+    setAfficherFormulaire(false);
 }
 function supprimerEtudiant(matricule) {
 
@@ -32,6 +59,30 @@ function supprimerEtudiant(matricule) {
     });
 
     setEtudiants(nouvelleListe);
+}
+function preparerModification(etudiant) {
+
+    setMatricule(etudiant.matricule);
+    setNom(etudiant.nom);
+    setPrenom(etudiant.prenom);
+    setEmail(etudiant.email);
+    setFiliere(etudiant.filiere);
+
+    setMatriculeEnModification(etudiant.matricule);
+
+    setAfficherFormulaire(true);
+}
+function annuler() {
+
+    setMatricule('');
+    setNom('');
+    setPrenom('');
+    setEmail('');
+    setFiliere('');
+
+    setMatriculeEnModification('');
+
+    setAfficherFormulaire(false);
 }
 const etudiantsFiltres = etudiants.filter(function (etudiant) {
 
@@ -67,7 +118,9 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
             {afficherFormulaire && (
                 <form className="form-etudiant" onSubmit={ajouterEtudiant}>
 
-                    <h2>Ajouter un étudiant</h2>
+                    <h2>
+                    {matriculeEnModification === ''? 'Ajouter un étudiant': 'Modifier un étudiant'}
+                   </h2>
                      <label>Matricule</label>
                     <input
                      type="text"
@@ -112,10 +165,20 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                     setFiliere(e.target.value);
                     }}
                     />
-                <button type="submit" className="bouton-ajouter">
-                 Enregistrer
-                </button>
-                </form>
+               <button type="submit" className="bouton-ajouter">
+    {matriculeEnModification === ''
+        ? 'Enregistrer'
+        : 'Enregistrer les modifications'}
+    </button>
+
+    <button
+    type="button"
+    className="bouton-annuler"
+    onClick={annuler}
+    >
+    Annuler
+    </button>
+    </form>
             )}
 
              <div className="recherche-etudiants">
@@ -169,7 +232,16 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                 <td>{etudiant.prenom}</td>
                 <td>{etudiant.email}</td>
                 <td>{etudiant.filiere}</td>
-                <td>
+               <td>
+                 <button
+                 type="button"
+                 className="bouton-modifier"
+                 onClick={function () {
+                 preparerModification(etudiant);
+                 }}
+                >
+                Modifier
+                </button>
                     <button
                         className="bouton-supprimer"
                         onClick={function () {

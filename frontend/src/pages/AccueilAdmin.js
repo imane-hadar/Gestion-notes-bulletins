@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import './AccueilAdmin.css';
 import GestionEtudiants from './GestionEtudiants';
+import GestionModule from './GestionModule';
+import GestionSemestres from './GestionSemestres';
+import GestionUtilisateurs from './GestionUtilisateurs';
+import RechercheFiltre from './RechercheFiltre'
 
 function AccueilAdmin() {
     const [pageActive, setPageActive] = useState('Tableau de bord');
@@ -54,19 +58,19 @@ function AccueilAdmin() {
         }
 
         if (pageActive === 'Modules') {
-            return <h1>Gestion des modules</h1>;
+            return <GestionModule/>;
         }
 
         if (pageActive === 'Semestres') {
-            return <h1>Gestion des semestres</h1>;
+            return <GestionSemestres/>;
         }
 
         if (pageActive === 'Utilisateurs') {
-            return <h1>Gestion des utilisateurs et des rôles</h1>;
+            return <GestionUtilisateurs/>;
         }
 
         if (pageActive === 'Recherche') {
-            return <h1>Recherche et filtrage des données</h1>;
+            return <RechercheFiltre/>;
         }
 
         if (pageActive === 'Statistiques') {

@@ -1,0 +1,132 @@
+.page-semestres {
+    color: #493047;
+}
+.entete-semestres {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.entete-semestres .bouton-ajouter {
+    background-color: #493047;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.recherche-semestres {
+    width: 100%;
+    margin-bottom: 20px;
+}
+.recherche-semestres input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+    background-color: white;
+    box-sizing: border-box;
+}
+.table-semestres {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.table-semestres table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-semestres th,
+.table-semestres td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #D9C8B9;
+}
+.table-semestres th {
+    background-color: #493047;
+    color: white;
+}
+.form-semestre {
+    background-color: white;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.form-semestre h2 {
+    color: #493047;
+    margin-bottom: 25px;
+}
+.form-semestre label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.form-semestre input,
+.form-semestre select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: white;
+}
+.form-semestre input:focus,
+.form-semestre select:focus {
+    outline: none;
+    border-color: #92758D;
+}
+.form-semestre {
+    background-color: white;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.form-semestre h2 {
+    color: #493047;
+    margin-bottom: 25px;
+}
+.form-semestre label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.form-semestre input,
+.form-semestre select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D9C8B9;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: white;
+}
+.form-semestre input:focus,
+.form-semestre select:focus {
+    outline: none;
+    border-color: #92758D;
+}
+.bouton-supprimer {
+    background-color: #A64B55;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.bouton-modifier {
+    background-color: #92758D;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
