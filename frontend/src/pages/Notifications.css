@@ -1,0 +1,57 @@
+.notifications {
+  padding: 30px;
+  background-color: #FAF8F7;
+  min-height: 100%;
+}
+.notifications h1 {
+  color: #563B55;
+  margin-bottom: 10px;
+}
+.description {
+  color: #777;
+  margin-bottom: 30px;
+}
+.notifications-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #E9E1E8;
+}
+.non-lue {
+  border-left: 5px solid #704B70;
+  background-color: #F3EDF3;
+}
+.lue {
+  border-left: 5px solid #D8CBD8;
+}
+.notification-icon {
+  font-size: 28px;
+}
+.notification-contenu {
+  flex: 1;
+}
+.notification-contenu h3 {
+  color: #563B55;
+  margin: 0 0 8px;
+}
+.notification-contenu p {
+  color: #666;
+  margin: 0 0 8px;
+}
+.notification-contenu span {
+  color: #999;
+  font-size: 13px;
+}
+.notification-statut {
+  font-size: 13px;
+  color: #704B70;
+  font-weight: bold;
+}

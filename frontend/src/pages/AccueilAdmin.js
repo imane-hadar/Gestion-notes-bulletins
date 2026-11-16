@@ -5,7 +5,8 @@ import GestionModule from './GestionModule';
 import GestionSemestres from './GestionSemestres';
 import GestionUtilisateurs from './GestionUtilisateurs';
 import RechercheFiltre from './RechercheFiltre'
-
+import Statistiques from './Statistiques';
+import Notifications from './Notifications';
 function AccueilAdmin() {
     const [pageActive, setPageActive] = useState('Tableau de bord');
     function afficherContenu() {
@@ -74,11 +75,11 @@ function AccueilAdmin() {
         }
 
         if (pageActive === 'Statistiques') {
-            return <h1>Statistiques de l'application</h1>;
+            return <Statistiques/>;
         }
 
         if (pageActive === 'Notifications') {
-            return <h1>Notifications</h1>;
+            return <Notifications/>;
         }
 
         if (pageActive === 'Déconnexion') {

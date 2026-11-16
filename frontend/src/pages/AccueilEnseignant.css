@@ -1,0 +1,54 @@
+.enseignant {
+    display: flex;
+    min-height: 100vh;
+    background-color: #F7F3EF;
+}
+.menu-enseignant {
+    width: 250px;
+    flex-shrink: 0;
+    min-height: 100vh;
+    background-color: #493047;
+    color: white;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+.menu-enseignant h2 {
+    color: white;
+    margin-bottom: 8px;
+}
+.menu-sous-titre {
+    color: #D9C8B9;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+.menu-enseignant button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+.menu-enseignant button:hover {
+    background-color: #92758D;
+}
+.menu-separation {
+    border: none;
+    border-top: 1px solid #92758D;
+    margin: 25px 0;
+}
+.contenu-enseignant {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    color: #493047;
+}
+.contenu-enseignant h1 {
+    color: #493047;
+    margin-bottom: 15px;
+}
