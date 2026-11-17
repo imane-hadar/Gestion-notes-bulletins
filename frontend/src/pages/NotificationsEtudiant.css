@@ -1,0 +1,35 @@
+.page-notifications-etudiant h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-notifications-etudiant p {
+    color: #493047;
+}
+.liste-notifications-etudiant {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+.liste-notifications-etudiant h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.notification-etudiant {
+    background-color: #F7F3EF;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #92758D;/*creer une bordure a gauche*/
+}
+.notification-etudiant h3 {
+    color: #493047;
+    margin-bottom: 8px;
+}
+.notification-etudiant p {
+    margin-bottom: 10px;
+}
+.notification-etudiant span {
+    color: #92758D;
+    font-size: 13px;
+}

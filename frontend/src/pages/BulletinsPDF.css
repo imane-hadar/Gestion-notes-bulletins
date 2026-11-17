@@ -1,0 +1,45 @@
+.page-bulletins h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-bulletins p {
+    color: #493047;
+}
+.liste-bulletins {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.liste-bulletins h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.liste-bulletins table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.liste-bulletins th,
+.liste-bulletins td {
+    padding: 14px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+.liste-bulletins th {
+    background-color: #493047;
+    color: white;
+}
+.liste-bulletins td {
+    color: #493047;
+}
+.liste-bulletins button {
+    background-color: #493047;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.liste-bulletins button:hover {
+    background-color: #92758D;
+}

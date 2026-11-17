@@ -1,0 +1,35 @@
+.page-notifications-enseignant h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-notifications-enseignant p {
+    color: #493047;
+}
+.liste-notifications-enseignant {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.liste-notifications-enseignant h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.notification-enseignant {
+    background-color: #F7F3EF;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 5px solid #92758D;
+}
+.notification-enseignant h3 {
+    color: #493047;
+    margin-bottom: 8px;
+}
+.notification-enseignant p {
+    margin-bottom: 10px;
+}
+.notification-enseignant span {
+    color: #92758D;
+    font-size: 13px;
+}

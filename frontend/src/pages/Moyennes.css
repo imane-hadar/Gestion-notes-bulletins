@@ -1,0 +1,45 @@
+.page-moyennes h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-moyennes p {
+    color: #493047;
+}
+.tableau-moyennes,
+.cartes-moyennes {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.tableau-moyennes table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tableau-moyennes th,
+.tableau-moyennes td {
+    padding: 14px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+.tableau-moyennes th {
+    background-color: #493047;
+    color: white;
+}
+.tableau-moyennes td {
+    color: #493047;
+}
+.carte-moyenne {
+    background-color: #F7F3EF;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border-left: 5px solid #92758D;
+}
+.carte-moyenne h3 {
+    color: #493047;
+}
+.carte-moyenne strong {
+    color: #493047;
+    font-size: 18px;
+}

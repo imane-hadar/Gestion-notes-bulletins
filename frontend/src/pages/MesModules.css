@@ -1,0 +1,38 @@
+.page-modules h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-modules p {
+    color: #493047;
+}
+.liste-modules {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.liste-modules h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.liste-modules table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.liste-modules th,
+.liste-modules td {
+    padding: 14px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+.liste-modules th {
+    background-color: #493047;
+    color: white;
+}
+.liste-modules td {
+    color: #493047;
+}
+.liste-modules tbody tr:hover {
+    background-color: #F7F3EF;
+}

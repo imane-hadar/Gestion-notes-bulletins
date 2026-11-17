@@ -1,0 +1,45 @@
+.page-bulletins-etudiant h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-bulletins-etudiant p {
+    color: #493047;
+}
+.tableau-bulletins-etudiant {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+.tableau-bulletins-etudiant h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.tableau-bulletins-etudiant table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tableau-bulletins-etudiant th,
+.tableau-bulletins-etudiant td {
+    padding: 12px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+.tableau-bulletins-etudiant th {
+    background-color: #493047;
+    color: white;
+}
+.tableau-bulletins-etudiant td {
+    color: #493047;
+}
+.tableau-bulletins-etudiant button {
+    background-color: #493047;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.tableau-bulletins-etudiant button:hover {
+    background-color: #92758D;
+}

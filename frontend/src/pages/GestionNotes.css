@@ -1,0 +1,67 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 25px;
+}
+th, td {
+    padding: 15px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+th {
+    background-color: #493047;
+    color: white;
+}
+td {
+    color: #493047;
+}
+td button {
+    background-color: #92758D;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.formulaire-notes,
+.liste-notes {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.formulaire-notes h2,
+.liste-notes h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.formulaire-notes label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #493047;
+    font-weight: bold;
+}
+.formulaire-notes input,
+.formulaire-notes select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D9C8B9;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+.formulaire-notes button,
+.liste-notes button {
+    background-color: #493047;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.formulaire-notes button:hover,
+.liste-notes button:hover {
+    background-color: #92758D;
+}

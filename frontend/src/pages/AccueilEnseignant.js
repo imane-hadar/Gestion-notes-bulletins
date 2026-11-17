@@ -1,38 +1,37 @@
 import React,{useState} from 'react';
 import './AccueilEnseignant.css';
-
-function AccueilEneignant(){
+import TableauDeBordEnseignant from './TableauDeBordEnseignant';
+import GestionNotes from './GestionNotes';
+import MesModules from './MesModules';
+import Moyennes from './Moyennes';
+import Delibrations from './Delibrations';
+import BulletinsPDF from './BulletinsPDF';
+import NotificationsEnseignant from './NotificationsEnseignant';
+function AccueilEnseignant(){
 const [pageActive,setPageActive]=useState('Tableau de bord');
 function AfficherContenu(){
     if(pageActive === 'Tableau de bord'){
-     return (
-    <div>
-        <h1>Espace Enseignant</h1>
-        <p>Bienvenue dans votre espace enseignant.</p>
-    </div>);
+     return <TableauDeBordEnseignant/>;
     }
     if (pageActive === 'Mes modules') {
-    return (
-        <div>
-            <h1>Mes modules</h1>
-        </div> );
+    return <MesModules/>;
    }
    if (pageActive === 'Gestion des notes') {
-    return <div><h1>Gestion des notes</h1></div>;
+    return <GestionNotes/>;
    }
 
    if (pageActive === 'Moyennes') {
-    return <div><h1>Moyennes</h1></div>;
+    return <Moyennes/>;
    }
 
    if (pageActive === 'Délibérations') {
-    return <div><h1>Délibérations</h1></div>;
+    return <Delibrations/>;
    }
    if (pageActive === 'Bulletins PDF') {
-    return <div><h1>Bulletins PDF</h1></div>;
+    return <BulletinsPDF/>;
    }
    if (pageActive === 'Notifications') {
-    return <div><h1>Notifications</h1></div>;
+    return <NotificationsEnseignant/>;
    }
    if (pageActive === 'Déconnexion') {
     return <div><h1>Déconnexion</h1></div>;
@@ -42,8 +41,8 @@ function AfficherContenu(){
 return(
  <div className="enseignant">
    <div className="menu-enseignant">
-     <h2>Gestion des notes</h2>
-     <p>ESPACE ENSEIGNANT</p>
+     <h2>Gestion des notes et bulletins</h2>
+     <p className="menu-sous-titre">ESPACE ENSEIGNANT</p>
      <button onClick={function(){return setPageActive('Tableau de bord')}}>
         Tableau de bord
      </button>
@@ -69,6 +68,11 @@ return(
      Bulletins PDF
      </button>
      <button onClick={function() {
+     setPageActive('Notifications');}}>
+     Notifications
+     </button>
+     <hr className="menu-separation" />
+     <button onClick={function() {
      setPageActive('Déconnexion');}}>
      Déconnexion
      </button>
@@ -79,4 +83,4 @@ return(
  </div>
 );
 }
-export default  AccueilEneignant;
+export default  AccueilEnseignant;

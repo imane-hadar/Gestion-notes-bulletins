@@ -1,0 +1,42 @@
+.page-deliberations h1 {
+    color: #493047;
+    margin-bottom: 10px;
+}
+.page-deliberations p {
+    color: #493047;
+}
+.tableau-deliberations {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.tableau-deliberations h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.tableau-deliberations table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tableau-deliberations th,
+.tableau-deliberations td {
+    padding: 14px;
+    border: 1px solid #D9C8B9;
+    text-align: left;
+}
+.tableau-deliberations th {
+    background-color: #493047;
+    color: white;
+}
+.tableau-deliberations td {
+    color: #493047;
+}
+.decision-validee {
+    color: #26734D;
+    font-weight: bold;
+}
+.decision-non-validee {
+    color: #B04444;
+    font-weight: bold;
+}

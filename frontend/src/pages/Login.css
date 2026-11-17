@@ -1,3 +1,77 @@
+.page-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F7F3EF;
+}
+.formulaire-login {
+    width: 420px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+.formulaire-login h1 {
+    color: #493047;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.formulaire-login p {
+    color: #92758D;
+    text-align: center;
+}
+.onglets-login {
+    display: flex;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #D9C8B9;
+}
+.onglets-login button {
+    flex: 1;
+    padding: 12px 5px;
+    background-color: white;
+    color: #493047;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+.onglets-login button.actif {
+    color: #92758D;
+    border-bottom: 3px solid #92758D;
+    font-weight: bold;
+}
+.formulaire-login h2 {
+    color: #493047;
+    margin-bottom: 20px;
+}
+.formulaire-login form label {
+    display: block;
+    color: #493047;
+    margin-bottom: 8px;
+}
+.formulaire-login form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D9C8B9;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+.formulaire-login form button {
+    width: 100%;
+    padding: 13px;
+    background-color: #493047;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.formulaire-login form button:hover {
+    background-color: #92758D;
+}
+
+/*ma première version
 .login{
     background-color:#F7F3EF;
     color:#493047;
@@ -58,4 +132,4 @@
         width: 90%;
         padding: 25px;
     }
-}
+}*/

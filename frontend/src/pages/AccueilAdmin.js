@@ -97,7 +97,7 @@ function AccueilAdmin() {
 
             <div className="menu-admin">
 
-                <h2>Gestion des notes</h2>
+                <h2>Gestion des notes et bulletins</h2>
                 <p className="menu-sous-titre">ESPACE ADMINISTRATEUR</p>
 
                 <button className="menu-bouton"

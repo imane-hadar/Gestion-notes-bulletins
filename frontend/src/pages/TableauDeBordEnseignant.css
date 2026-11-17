@@ -1,0 +1,26 @@
+.tableau-bord-enseignant {
+    color: #493047;
+}
+.cartes-enseignant {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.carte-enseignant {
+    background-color: white;
+    width: 180px;
+    height: 130px;
+    padding: 15px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.carte-enseignant h3 {
+    color: #92758D;
+    margin-bottom: 15px;
+}
+.carte-enseignant p {
+    color: #493047;
+    font-size: 25px;
+    font-weight: bold;
+}
