@@ -32,4 +32,4 @@ Développement du frontend en cours. L'intégration avec Laravel et MySQL reste 
 Les instructions d'installation seront ajoutées après la finalisation de la configuration du projet.
 
 ## Auteurs
-À compléter.
+
