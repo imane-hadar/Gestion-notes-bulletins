@@ -7,7 +7,8 @@ import Moyennes from './Moyennes';
 import Delibrations from './Delibrations';
 import BulletinsPDF from './BulletinsPDF';
 import NotificationsEnseignant from './NotificationsEnseignant';
-function AccueilEnseignant(){
+
+function AccueilEnseignant(props){
 const [pageActive,setPageActive]=useState('Tableau de bord');
 function AfficherContenu(){
     if(pageActive === 'Tableau de bord'){
@@ -32,9 +33,6 @@ function AfficherContenu(){
    }
    if (pageActive === 'Notifications') {
     return <NotificationsEnseignant/>;
-   }
-   if (pageActive === 'Déconnexion') {
-    return <div><h1>Déconnexion</h1></div>;
    }
 }
 
@@ -72,10 +70,9 @@ return(
      Notifications
      </button>
      <hr className="menu-separation" />
-     <button onClick={function() {
-     setPageActive('Déconnexion');}}>
-     Déconnexion
-     </button>
+    <button className="menu-bouton" onClick={props.onLogout}>
+        Déconnexion
+    </button>
    </div>
    <div className="contenu-enseignant">
     {AfficherContenu()}

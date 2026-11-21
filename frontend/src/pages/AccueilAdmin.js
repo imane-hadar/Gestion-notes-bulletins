@@ -7,7 +7,7 @@ import GestionUtilisateurs from './GestionUtilisateurs';
 import RechercheFiltre from './RechercheFiltre'
 import Statistiques from './Statistiques';
 import Notifications from './Notifications';
-function AccueilAdmin() {
+function AccueilAdmin(props) {
     const [pageActive, setPageActive] = useState('Tableau de bord');
     function afficherContenu() {
         if (pageActive === 'Tableau de bord') {
@@ -54,8 +54,7 @@ function AccueilAdmin() {
         }
 
         if (pageActive === 'Étudiants') {
-            return <GestionEtudiants/>;
-
+          return <GestionEtudiants token={props.token} />
         }
 
         if (pageActive === 'Modules') {
@@ -80,15 +79,6 @@ function AccueilAdmin() {
 
         if (pageActive === 'Notifications') {
             return <Notifications/>;
-        }
-
-        if (pageActive === 'Déconnexion') {
-            return (
-                <div>
-                    <h1>Déconnexion</h1>
-                    <p>La fermeture réelle de la session sera programmée avec Laravel.</p>
-                </div>
-            );
         }
     }
 
@@ -158,11 +148,8 @@ function AccueilAdmin() {
 
                 <hr className="menu-separation" />
 
-                <button className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Déconnexion');
-                    }}>
-                    Déconnexion
+                <button className="menu-bouton" onClick={props.onLogout}>
+                     Déconnexion
                 </button>
             </div>
             <div className="contenu-admin">

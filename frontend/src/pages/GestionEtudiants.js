@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import './GestionEtudiants.css';
 
-function GestionEtudiants() {
+function GestionEtudiants(props) {
 
     const [afficherFormulaire, setAfficherFormulaire] = useState(false);
     const [etudiants, setEtudiants] = useState([]);
@@ -12,6 +12,43 @@ function GestionEtudiants() {
     const [filiere, setFiliere] = useState('');
     const [recherche, setRecherche] = useState('');
     const [matriculeEnModification, setMatriculeEnModification] = useState('');
+    const [dateNaissance, setDateNaissance] = useState('');
+    const [telephone, setTelephone] = useState('');
+    useEffect(function () {
+
+    fetch('http://127.0.0.1:8000/api/etudiants', {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + props.token
+        }
+    })
+    .then(function (reponse) {
+        return reponse.json();
+    })
+   .then(function (donnees) {
+
+    const liste = donnees.map(function (etudiant) {
+
+       return {
+         id: etudiant.id,
+         matricule: etudiant.code_apogee || '',
+         nom: etudiant.nom || '',
+         prenom: etudiant.prenom || '',
+         email: etudiant.email || '',
+         dateNaissance: etudiant.date_naissance || '',
+         telephone: etudiant.telephone || '',
+         filiere: etudiant.filiere || ''
+};
+    });
+
+    setEtudiants(liste);
+})
+    .catch(function (erreur) {
+        console.log('Erreur :', erreur);
+    });
+
+}, [props.token]);
     function ajouterEtudiant(e) {
 
     e.preventDefault();
@@ -78,7 +115,10 @@ function annuler() {
     setNom('');
     setPrenom('');
     setEmail('');
+    setDateNaissance('');
+    setTelephone('');
     setFiliere('');
+
 
     setMatriculeEnModification('');
 
@@ -155,6 +195,24 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                     setEmail(e.target.value);
                     }}
                     />
+                    <label>Date de naissance</label>
+                    <input
+                    type="date"
+                    value={dateNaissance}
+                    onChange={function (e) {
+                    setDateNaissance(e.target.value);
+                    }}
+                    />
+
+                    <label>Téléphone</label>
+                    <input
+                    type="tel"
+                    placeholder="Téléphone"
+                    value={telephone}
+                    onChange={function (e) {
+                    setTelephone(e.target.value);
+                    }}
+                    />
 
                     <label>Filière</label>
                      <input
@@ -201,8 +259,11 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                             <th>Nom</th>
                             <th>Prénom</th>
                             <th>E-mail</th>
+                            <th>Date de naissance</th>
+                            <th>Téléphone</th>
                             <th>Filière</th>
                             <th>Actions</th>
+                            
                         </tr>
                     </thead>
 
@@ -210,7 +271,7 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
 
     {etudiants.length === 0 && (
         <tr>
-            <td colSpan="6">
+            <td colSpan="8">
                 Aucun étudiant enregistré.
             </td>
         </tr>
@@ -218,7 +279,7 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
 
     {etudiants.length > 0 && etudiantsFiltres.length === 0 && (
         <tr>
-            <td colSpan="6">
+            <td colSpan="8">
                 Aucun étudiant ne correspond à votre recherche.
             </td>
         </tr>
@@ -231,6 +292,8 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                 <td>{etudiant.nom}</td>
                 <td>{etudiant.prenom}</td>
                 <td>{etudiant.email}</td>
+                <td>{etudiant.dateNaissance}</td>
+                <td>{etudiant.telephone}</td>
                 <td>{etudiant.filiere}</td>
                <td>
                  <button

@@ -6,7 +6,7 @@ import MesMoyennes from './MesMoyennes';
 import MesBulletins from './MesBulletins';
 import NotificationsEtudiant from './NotificationsEtudiant';
 
-function AccueilEtudiant(){
+function AccueilEtudiant(props){
  const [pageActive, setPageActive] = useState('Tableau de bord');
 
     function AfficherContenu() {
@@ -30,10 +30,7 @@ function AccueilEtudiant(){
         if (pageActive === 'Notifications') {
             return <NotificationsEtudiant/>;
         }
-
-        if (pageActive === 'Déconnexion') {
-            return <div><h1>Déconnexion</h1></div>;
-        }
+ 
     }
 
     return (
@@ -78,10 +75,8 @@ function AccueilEtudiant(){
 
                 <hr className="menu-separation" />
 
-                <button onClick={function() {
-                    setPageActive('Déconnexion');
-                }}>
-                    Déconnexion
+                <button className="menu-bouton" onClick={props.onLogout}>
+                     Déconnexion
                 </button>
 
             </div>
