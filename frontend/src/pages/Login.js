@@ -7,6 +7,7 @@ function Login(props) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [erreur, setErreur] = useState('');
+    const [role, setRole] = useState('etudiant');
 
     async function seConnecter(event) {
         event.preventDefault();
@@ -21,8 +22,9 @@ function Login(props) {
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                    email: email,
-                    password: password
+                email: email,
+                password: password,
+                role: role 
                 })
             });
 
@@ -47,6 +49,39 @@ function Login(props) {
                 <h1>Gestion des notes et bulletins</h1>
 
                 <h2>Connexion</h2>
+                <div className="onglets-login">
+
+    <button
+        type="button"
+        className={role === 'administrateur' ? 'actif' : ''}
+        onClick={function () {
+            setRole('administrateur');
+        }}
+    >
+        Administrateur
+    </button>
+
+    <button
+        type="button"
+        className={role === 'enseignant' ? 'actif' : ''}
+        onClick={function () {
+            setRole('enseignant');
+        }}
+    >
+        Enseignant
+    </button>
+
+    <button
+        type="button"
+        className={role === 'etudiant' ? 'actif' : ''}
+        onClick={function () {
+            setRole('etudiant');
+        }}
+    >
+        Étudiant
+    </button>
+
+</div>
 
                 <form onSubmit={seConnecter}>
 

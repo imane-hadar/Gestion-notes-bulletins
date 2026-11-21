@@ -11,7 +11,8 @@ class AuthController extends Controller
     public function login(Request $request){
         $validated=$request->validate([
             'email'=>'required|email',
-            'password'=>'required'
+            'password'=>'required',
+            'role' => 'required|in:administrateur,enseignant,etudiant'
         ]);
         $user=User::where('email',$validated['email'])->first();
       
@@ -22,6 +23,12 @@ class AuthController extends Controller
         return response()->json([
         'message' => 'Email ou mot de passe incorrect'], 401);
        }
+       if ($user->role !== $validated['role']) {
+        return response()->json([
+            'message' => 'Ce compte ne correspond pas au rôle sélectionné.'
+        ], 403);
+    }
+
        $token = $user->createToken('auth_token')->plainTextToken;
        return response()->json([
     'message' => 'Connexion réussie',

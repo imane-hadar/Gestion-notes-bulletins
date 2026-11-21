@@ -9,9 +9,18 @@ class Module extends Model
     protected $fillable = [
         'nom',
         'code',
-        'coefficient'
+        'coefficient',
+        'semestre_id'
     ];
-    public function notes(){
+
+    public function notes()
+    {
         return $this->hasMany(Note::class);
     }
+
+    public function semestre()
+    {
+        return $this->belongsTo(Semestre::class);
+    }
 }
+

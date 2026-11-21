@@ -27,6 +27,7 @@ function GestionEtudiants(props) {
         return reponse.json();
     })
    .then(function (donnees) {
+    console.log(donnees);
 
     const liste = donnees.map(function (etudiant) {
 
@@ -49,64 +50,157 @@ function GestionEtudiants(props) {
     });
 
 }, [props.token]);
-    function ajouterEtudiant(e) {
+    
 
+function ajouterEtudiant(e) {
     e.preventDefault();
 
     const nouvelEtudiant = {
-        matricule: matricule,
         nom: nom,
         prenom: prenom,
         email: email,
-        filiere: filiere
+        code_apogee: matricule,
+        date_naissance: dateNaissance || null,
+        telephone: telephone || null,
+        filiere: filiere || null
     };
+    let url = 'http://127.0.0.1:8000/api/etudiants';
+    let methode = 'POST';
 
     if (matriculeEnModification !== '') {
 
-        const nouvelleListe = etudiants.map(function (etudiant) {
+        const etudiantAModifier = etudiants.find(function (etudiant) {
+            return etudiant.matricule === matriculeEnModification;
+        });
 
-            if (etudiant.matricule === matriculeEnModification) {
-                return nouvelEtudiant;
-            }
+        if (!etudiantAModifier) {
+            alert('Étudiante introuvable.');
+            return;
+        }
 
-            return etudiant;
+        url = 'http://127.0.0.1:8000/api/etudiants/' + etudiantAModifier.id;
+        methode = 'PUT';
+    }
+
+    fetch(url, {
+        method: methode,
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + props.token
+        },
+        body: JSON.stringify(nouvelEtudiant)
+    })
+    .then(function (reponse) {
+        if (!reponse.ok) {
+            return reponse.json().then(function (erreur) {
+                throw erreur;
+            });
+        }
+
+        return reponse.json();
+    })
+    .then(function (donnees) {
+
+        const etudiantReact = {
+            id: donnees.id,
+            matricule: donnees.code_apogee,
+            nom: donnees.nom,
+            prenom: donnees.prenom,
+            email: donnees.email,
+            dateNaissance: donnees.date_naissance || '',
+            telephone: donnees.telephone || '',
+            filiere: donnees.filiere || ''
+        };
+
+        if (matriculeEnModification !== '') {
+
+            const nouvelleListe = etudiants.map(function (etudiant) {
+                if (etudiant.id === etudiantReact.id) {
+                    return etudiantReact;
+                }
+
+                return etudiant;
+            });
+
+            setEtudiants(nouvelleListe);
+
+        } else {
+
+            setEtudiants(etudiants.concat(etudiantReact));
+
+        }
+
+        setMatricule('');
+        setNom('');
+        setPrenom('');
+        setEmail('');
+        setDateNaissance('');
+        setTelephone('');
+        setFiliere('');
+        setMatriculeEnModification('');
+        setAfficherFormulaire(false);
+    })
+    .catch(function (erreur) {
+        console.log('Erreur :', erreur);
+        alert('Erreur lors de l’enregistrement. Vérifie les informations.');
+    });
+}
+
+
+function supprimerEtudiant(matricule) {
+
+    const etudiant = etudiants.find(function (etudiant) {
+        return etudiant.matricule === matricule;
+    });
+
+    if (!etudiant) {
+        alert('Étudiante introuvable.');
+        return;
+    }
+
+    if (!window.confirm('Voulez-vous vraiment supprimer cette étudiante ?')) {
+        return;
+    }
+
+    fetch('http://127.0.0.1:8000/api/etudiants/' + etudiant.id, {
+        method: 'DELETE',
+        headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + props.token
+        }
+    })
+    .then(function (reponse) {
+        if (!reponse.ok) {
+            throw new Error('Erreur lors de la suppression');
+        }
+
+        return reponse.json();
+    })
+    .then(function () {
+        const nouvelleListe = etudiants.filter(function (e) {
+            return e.id !== etudiant.id;
         });
 
         setEtudiants(nouvelleListe);
-
-    } else {
-
-        setEtudiants(etudiants.concat(nouvelEtudiant));
-
-    }
-
-    setMatricule('');
-    setNom('');
-    setPrenom('');
-    setEmail('');
-    setFiliere('');
-
-    setMatriculeEnModification('');
-    setAfficherFormulaire(false);
-}
-function supprimerEtudiant(matricule) {
-
-    const nouvelleListe = etudiants.filter(function (etudiant) {
-        return etudiant.matricule !== matricule;
+        alert('Étudiante supprimée avec succès.');
+    })
+    .catch(function (erreur) {
+        console.log(erreur);
+        alert('Impossible de supprimer cette étudiante.');
     });
-
-    setEtudiants(nouvelleListe);
 }
+
 function preparerModification(etudiant) {
 
     setMatricule(etudiant.matricule);
     setNom(etudiant.nom);
     setPrenom(etudiant.prenom);
     setEmail(etudiant.email);
+    setDateNaissance(etudiant.dateNaissance);
+    setTelephone(etudiant.telephone);
     setFiliere(etudiant.filiere);
-
     setMatriculeEnModification(etudiant.matricule);
-
     setAfficherFormulaire(true);
 }
 function annuler() {
@@ -215,14 +309,13 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                     />
 
                     <label>Filière</label>
-                     <input
-                    type="text"
-                    placeholder="Filiere"
-                    value={filiere}
-                    onChange={function (e) {
-                    setFiliere(e.target.value);
-                    }}
-                    />
+                    <input
+    type="text"
+    value={filiere}
+    onChange={function (e) {
+        setFiliere(e.target.value);
+    }}
+/>
                <button type="submit" className="bouton-ajouter">
     {matriculeEnModification === ''
         ? 'Enregistrer'

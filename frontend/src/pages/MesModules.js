@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import './MesModules.css';
 
-function MesModules() {
+function MesModules(props) {
 
     const [modules] = useState([
         {
@@ -24,6 +24,7 @@ function MesModules() {
             semestre: 'S5'
         }
     ]);
+    
 
     return (
         <div className="page-modules">

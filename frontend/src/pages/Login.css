@@ -1,15 +1,25 @@
 .page-login {
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #F7F3EF;
+    box-sizing: border-box;
+    padding: 20px;
 }
 .formulaire-login {
-    width: 420px;
+    width: 100%;
+    max-width: 480px;
     background-color: white;
     padding: 30px;
     border-radius: 12px;
+    box-sizing: border-box;
+}
+.formulaire-login h2 {
+    color: #493047;
+    margin-bottom: 20px;
+    text-align: center;
 }
 .formulaire-login h1 {
     color: #493047;
@@ -70,66 +80,9 @@
 .formulaire-login form button:hover {
     background-color: #92758D;
 }
-
-/*ma première version
-.login{
-    background-color:#F7F3EF;
-    color:#493047;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-.carte-login {
-    background-color: white;
-    width: 450px;
-    padding: 45px;
-    border-radius: 15px;
-}
-.champ {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #D9C8B9;
-    border-radius: 8px;
-}
-.bouton {
-    width: 100%;
-    padding: 13px;
-    background-color: #493047;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-}
-.bouton:hover {
-    background-color: #92758D;
-}
-.carte-login h1 {
-    text-align: center;
-    color: #493047;
-    margin-bottom: 10px;
-}
-
-.carte-login p {
-    text-align: center;
+.onglets-login button.actif {
     color: #92758D;
-    margin-bottom: 30px;
-}
-
-.carte-login label {
-    display: block;
-    margin-bottom: 8px;
+    border-bottom: 3px solid #92758D;
     font-weight: bold;
 }
 
-.champ {
-    box-sizing: border-box;
-}
-@media (max-width: 550px) {
-    .carte-login {
-        width: 90%;
-        padding: 25px;
-    }
-}*/

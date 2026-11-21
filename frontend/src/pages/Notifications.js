@@ -1,95 +1,145 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Notifications.css';
 
-function Notifications() {
+function Notifications(props) {
 
-  const notifications = [
-    {
-      id: 1,
-      titre: "Nouvel étudiant ajouté",
-      message: "Un nouvel étudiant a été enregistré.",
-      date: "Aujourd'hui",
-      type: "etudiant",
-      lue: false
-    },
-    {
-      id: 2,
-      titre: "Nouvel enseignant ajouté",
-      message: "Un nouvel enseignant a été enregistré.",
-      date: "Aujourd'hui",
-      type: "enseignant",
-      lue: false
-    },
-    {
-      id: 3,
-      titre: "Modification d'un module",
-      message: "Les informations d'un module ont été modifiées.",
-      date: "Hier",
-      type: "module",
-      lue: true
-    },
-    {
-      id: 4,
-      titre: "Bulletins disponibles",
-      message: "Les bulletins du semestre sont disponibles.",
-      date: "Hier",
-      type: "bulletin",
-      lue: true
+    const [notifications, setNotifications] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState('');
+
+    useEffect(function () {
+
+        async function chargerNotifications() {
+
+            try {
+                const reponse = await fetch(
+                    'http://127.0.0.1:8000/api/notifications',
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Authorization': 'Bearer ' + props.token
+                        }
+                    }
+                );
+
+                if (!reponse.ok) {
+                    throw new Error('Erreur HTTP : ' + reponse.status);
+                }
+
+                const donnees = await reponse.json();
+                setNotifications(donnees);
+
+            } catch (error) {
+                setErreur('Impossible de charger les notifications.');
+            } finally {
+                setChargement(false);
+            }
+        }
+
+        chargerNotifications();
+
+    }, [props.token]);
+
+    async function marquerCommeLue(id) {
+
+        try {
+            const reponse = await fetch(
+                'http://127.0.0.1:8000/api/notifications/' + id + '/lue',
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': 'Bearer ' + props.token
+                    }
+                }
+            );
+
+            if (!reponse.ok) {
+                alert('Impossible de modifier la notification.');
+                return;
+            }
+
+            setNotifications(function (ancienneListe) {
+                return ancienneListe.map(function (notification) {
+                    if (notification.id === id) {
+                        return { ...notification, lu: true };
+                    }
+                    return notification;
+                });
+            });
+
+        } catch (error) {
+            alert('Erreur de connexion au serveur.');
+        }
     }
-  ];
 
-  return (
-    <div className="notifications">
+    if (chargement) {
+        return <p>Chargement des notifications...</p>;
+    }
 
-      <h1>Notifications</h1>
+    if (erreur !== '') {
+        return <p>{erreur}</p>;
+    }
 
-      <p className="description">
-        Consultez les dernières activités de l'application.
-      </p>
+    if (notifications.length === 0) {
+        return <p>Aucune notification pour le moment.</p>;
+    }
 
-      <div className="notifications-liste">
+    return (
+        <div className="liste-notifications">
 
-        {notifications.map(function(notification) {
+            {notifications.map(function (notification) {
 
-          return (
-            <div
-              className={notification.lue
-                ? "notification lue"
-                : "notification non-lue"}
-              key={notification.id}
-            >
+                return (
+                    <div
+                        className={notification.lu
+                            ? 'notification-item notification-lue'
+                            : 'notification-item'}
+                        key={notification.id}
+                    >
 
-              <div className="notification-icon">
-                {notification.type === "etudiant" && "🎓"}
-                {notification.type === "enseignant" && "👨‍🏫"}
-                {notification.type === "module" && "📚"}
-                {notification.type === "bulletin" && "📄"}
-              </div>
+                        <div className="notification-contenu">
 
-              <div className="notification-contenu">
+                            <h3>{notification.titre}</h3>
 
-                <h3>{notification.titre}</h3>
+                            <p>{notification.message}</p>
 
-                <p>{notification.message}</p>
+                            <span>{notification.type}</span>
 
-                <span>{notification.date}</span>
+                            <p className="notification-statut">
+                                {notification.lu ? 'Lue' : 'Non lue'}
+                            </p>
 
-              </div>
+                        </div>
 
-              <div className="notification-statut">
-                {notification.lue ? "Lue" : "Non lue"}
-              </div>
+                        <div className="notification-actions">
 
-            </div>
-          );
+                            <p className="notification-date">
+                                {new Date(notification.created_at).toLocaleDateString('fr-FR')}
+                            </p>
 
-        })}
+                            {!notification.lu && (
+                                <button
+                                    type="button"
+                                    onClick={function () {
+                                        marquerCommeLue(notification.id);
+                                    }}
+                                >
+                                    Marquer comme lue
+                                </button>
+                            )}
 
-      </div>
+                        </div>
 
-    </div>
-  );
+                    </div>
+                );
+            })}
+
+        </div>
+    );
 }
 
 export default Notifications;
+

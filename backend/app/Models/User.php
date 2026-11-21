@@ -17,4 +17,8 @@ class User extends Authenticatable
         'password',
         'role',
     ];
+    public function etudiant()
+{
+    return $this->hasOne(Etudiant::class);
+}
 }

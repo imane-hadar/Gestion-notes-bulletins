@@ -8,7 +8,19 @@ import AccueilEtudiant from './pages/AccueilEtudiant';
 
 function App() {
 
-    const [utilisateur, setUtilisateur] = useState(null);
+    const [utilisateur, setUtilisateur] = useState(function () {
+    const session = localStorage.getItem('utilisateur');
+
+    if (session !== null) {
+        return JSON.parse(session);
+    }
+
+    return null;
+});
+function connecter(donnees) {
+    localStorage.setItem('utilisateur', JSON.stringify(donnees));
+    setUtilisateur(donnees);
+}
 
     async function seDeconnecter() {
 
@@ -26,6 +38,7 @@ function App() {
                 return;
             }
 
+            localStorage.removeItem('utilisateur');
             setUtilisateur(null);
 
         } catch (error) {
@@ -34,7 +47,7 @@ function App() {
     }
 
     if (utilisateur === null) {
-        return <Login onLogin={setUtilisateur} />;
+        return <Login onLogin={connecter} />;
     }
 
     if (utilisateur.role === 'administrateur') {
@@ -54,7 +67,7 @@ function App() {
         return <AccueilEtudiant onLogout={seDeconnecter} />;
     }
 
-    return <Login onLogin={setUtilisateur} />;
+    return <Login onLogin={connecter} />;
 }
 
 export default App;
