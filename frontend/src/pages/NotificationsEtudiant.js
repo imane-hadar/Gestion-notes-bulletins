@@ -18,8 +18,8 @@ function NotificationsEtudiant(props) {
         })
         .then(function (response) {
             if (!response.ok) {
-                throw new Error('Impossible de récupérer les notifications.');
-            }
+           throw new Error('Erreur HTTP : ' + response.status);
+           }
             return response.json();
         })
         .then(function (data) {

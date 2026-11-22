@@ -54,9 +54,11 @@ function NotificationsEnseignant(props) {
     if (erreur !== '') {
         return <p>{erreur}</p>;
     }
-
-    if (notifications.length === 0) {
-        return <p>Aucune notification pour le moment.</p>;
+    const notificationsNonLues = notifications.filter(function (notification) {
+    return notification.lu === false;
+});
+    if (notificationsNonLues.length === 0) {
+        return <p>Aucune notification non lue.</p>;
     }
 
     return (
@@ -66,7 +68,7 @@ function NotificationsEnseignant(props) {
 
             <div className="liste-notifications-enseignant">
 
-                {notifications.map(function (notification) {
+               {notificationsNonLues.map(function (notification){
 
                     return (
                         <div

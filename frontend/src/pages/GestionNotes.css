@@ -118,3 +118,50 @@
     color: #B42318;
     padding: 12px;
 }
+
+.message-notes {
+    padding: 12px 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: apparitionMessage 0.3s ease;
+}
+
+.message-notes.succes {
+    color: #246b43;
+    background-color: #e5f5eb;
+    border: 1px solid #a8d9b9;
+}
+
+.message-notes.erreur {
+    color: #a52d35;
+    background-color: #fdebec;
+    border: 1px solid #efb5b9;
+}
+
+@keyframes apparitionMessage {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.bouton-afficher-formulaire {
+    background-color: #704B70;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.bouton-afficher-formulaire:hover {
+    background-color: #493047;
+}

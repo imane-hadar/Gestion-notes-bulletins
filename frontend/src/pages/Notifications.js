@@ -82,14 +82,18 @@ function Notifications(props) {
         return <p>{erreur}</p>;
     }
 
-    if (notifications.length === 0) {
-        return <p>Aucune notification pour le moment.</p>;
-    }
+    const notificationsNonLues = notifications.filter(function (notification) {
+    return notification.lu === false;
+});
+
+if (notificationsNonLues.length === 0) {
+    return <p>Aucune notification non lue.</p>;
+}
 
     return (
         <div className="liste-notifications">
 
-            {notifications.map(function (notification) {
+           {notificationsNonLues.map(function (notification){
 
                 return (
                     <div

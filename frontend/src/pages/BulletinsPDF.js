@@ -36,45 +36,67 @@ function BulletinsPDF(props) {
 
     }, [props.token]);
 
-    function genererBulletin(etudiant) {
+    
+function genererBulletin(etudiant) {
 
-        setTelechargement(etudiant.id);
+    setTelechargement(etudiant.id);
 
-        fetch('http://127.0.0.1:8000/api/bulletins/' + etudiant.id, {
-            method: 'GET',
-            headers: {
-                'Authorization': 'Bearer ' + props.token,
-                'Accept': 'application/pdf'
+    fetch('http://127.0.0.1:8000/api/bulletins/' + etudiant.id, {
+        method: 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + props.token,
+            'Accept': 'application/json'
+        }
+    })
+    .then(async function (response) {
+
+        if (!response.ok) {
+
+            const contenu = await response.text();
+
+            let message = contenu;
+
+            try {
+                const donnees = JSON.parse(contenu);
+                message = donnees.message || contenu;
+            } catch (error) {
+              
             }
-        })
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error('Impossible de générer le bulletin PDF.');
-            }
 
-            return response.blob();
-        })
-        .then(function (fichier) {
+            throw new Error(
+                'Erreur HTTP ' + response.status + ' : ' + message
+            );
+        }
 
-            const url = window.URL.createObjectURL(fichier);
+        const type = response.headers.get('content-type');
 
-            const lien = document.createElement('a');
-            lien.href = url;
-            lien.download = 'Bulletin_' + etudiant.nom + '.pdf';
+        if (!type || !type.includes('application/pdf')) {
+            throw new Error('Laravel n’a pas retourné un fichier PDF.');
+        }
 
-            document.body.appendChild(lien);
-            lien.click();
+        return response.blob();
+    })
+    .then(function (fichier) {
 
-            document.body.removeChild(lien);
-            window.URL.revokeObjectURL(url);
+        const url = window.URL.createObjectURL(fichier);
 
-            setTelechargement(null);
-        })
-        .catch(function (error) {
-            alert(error.message);
-            setTelechargement(null);
-        });
-    }
+        const lien = document.createElement('a');
+        lien.href = url;
+        lien.download = 'Bulletin_' + etudiant.nom + '.pdf';
+
+        document.body.appendChild(lien);
+        lien.click();
+
+        document.body.removeChild(lien);
+        window.URL.revokeObjectURL(url);
+
+        setTelechargement(null);
+    })
+    .catch(function (error) {
+        alert(error.message);
+        setTelechargement(null);
+    });
+}
 
     return (
         <div className="page-bulletins">

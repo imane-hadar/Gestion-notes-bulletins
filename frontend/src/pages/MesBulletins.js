@@ -42,7 +42,7 @@ function MesBulletins(props) {
     async function telechargerBulletin(bulletin) {
         try {
             const reponse = await fetch(
-                'http://127.0.0.1:8000/api/bulletins',
+                'http://127.0.0.1:8000/api/mes-bulletins/' + bulletin.id + '/pdf',
                 {
                     headers: {
                         'Accept': 'application/pdf',

@@ -16,6 +16,30 @@ function GestionNotes(props) {
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
 
+    const [message, setMessage] = useState('');
+    const [typeMessage, setTypeMessage] = useState('');
+    const [afficherFormulaire, setAfficherFormulaire] = useState(false);
+
+    function afficherMessage(texte, type) {
+        setMessage(texte);
+        setTypeMessage(type);
+    }
+    useEffect(function () {
+
+        if (message !== '') {
+
+            const minuterie = setTimeout(function () {
+                setMessage('');
+                setTypeMessage('');
+            }, 3000);
+
+            return function () {
+                clearTimeout(minuterie);
+            };
+        }
+
+    }, [message]);
+
     function chargerDonnees() {
 
         const entetes = {
@@ -75,15 +99,19 @@ function GestionNotes(props) {
         setNouvelleNote(note.note);
         setEtudiantSelectionne(String(note.etudiant_id));
         setModuleSelectionne(String(note.module_id));
+
+         setAfficherFormulaire(true);
     }
 
     function annulerModification() {
 
-        setNoteEnModification(null);
-        setNouvelleNote('');
-        setEtudiantSelectionne('');
-        setModuleSelectionne('');
-    }
+    setNoteEnModification(null);
+    setNouvelleNote('');
+    setEtudiantSelectionne('');
+    setModuleSelectionne('');
+
+    setAfficherFormulaire(false);
+}
 
     function enregistrerNote(event) {
 
@@ -94,7 +122,7 @@ function GestionNotes(props) {
             moduleSelectionne === '' ||
             nouvelleNote === ''
         ) {
-            alert('Veuillez remplir tous les champs.');
+            afficherMessage('Veuillez remplir tous les champs.', 'erreur');
             return;
         }
 
@@ -103,14 +131,14 @@ function GestionNotes(props) {
         });
 
         if (!moduleChoisi || !moduleChoisi.semestre_id) {
-            alert('Le semestre de ce module est introuvable.');
+            afficherMessage('Le semestre de ce module est introuvable.', 'erreur');
             return;
         }
 
         const valeur = Number(nouvelleNote);
 
         if (valeur < 0 || valeur > 20) {
-            alert('La note doit être comprise entre 0 et 20.');
+            afficherMessage('La note doit être comprise entre 0 et 20.', 'erreur');
             return;
         }
 
@@ -149,19 +177,26 @@ function GestionNotes(props) {
         })
         .then(function () {
 
-            alert(modification
-                ? 'Note modifiée avec succès.'
-                : 'Note enregistrée avec succès.'
+            afficherMessage(
+                modification
+                    ? 'Note modifiée avec succès.'
+                    : 'Note enregistrée avec succès.',
+                'succes'
             );
 
-            annulerModification();
-            chargerDonnees();
+           annulerModification(); 
+           setAfficherFormulaire(false);
+           chargerDonnees();
 
         })
         .catch(function (error) {
 
             console.log('Erreur :', error);
-            alert('Erreur lors de l’enregistrement. Vérifiez les informations.');
+
+            afficherMessage(
+                'Erreur lors de l’enregistrement. Vérifiez les informations.',
+                'erreur'
+            );
 
         });
     }
@@ -185,18 +220,18 @@ function GestionNotes(props) {
                 throw new Error('Erreur lors de la suppression.');
             }
 
-            return response.json();
+            return response.text();
 
         })
         .then(function () {
 
-            alert('Note supprimée avec succès.');
+            afficherMessage('Note supprimée avec succès.', 'succes');
             chargerDonnees();
 
         })
         .catch(function (error) {
 
-            alert(error.message);
+            afficherMessage(error.message, 'erreur');
 
         });
     }
@@ -244,7 +279,25 @@ function GestionNotes(props) {
 
             <p>Ajouter, consulter et modifier les notes des étudiants.</p>
 
-            <div className="formulaire-notes">
+            {message !== '' && (
+                <div className={'message-notes ' + typeMessage}>
+                    {message}
+                </div>
+            )}
+            {!afficherFormulaire && (
+                       <button  type="button" className="bouton-afficher-formulaire"
+                       onClick={function () {
+                      setAfficherFormulaire(true);
+                      setNoteEnModification(null);
+                      setNouvelleNote('');
+                      setEtudiantSelectionne('');
+                      setModuleSelectionne('');}}>
+                      + Ajouter une note
+                       </button>
+            )}
+
+            {afficherFormulaire && (
+    <div className="formulaire-notes">
 
                 <h2>
                     {noteEnModification === null
@@ -334,6 +387,7 @@ function GestionNotes(props) {
                 </form>
 
             </div>
+  )}
 
             <div className="liste-notes">
 
@@ -436,4 +490,5 @@ function GestionNotes(props) {
 }
 
 export default GestionNotes;
+
 

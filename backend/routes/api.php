@@ -81,7 +81,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
 });    
 
-// Notifications
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
@@ -99,3 +98,6 @@ Route::get('/mes-notes', [NoteController::class, 'mesNotes'])
  
 Route::get('/mes-moyennes', [NoteController::class, 'mesMoyennes'])
     ->middleware('auth:sanctum');    
+
+Route::get('/mes-bulletins/{semestreId}/pdf', [BulletinController::class, 'monBulletin'])
+    ->middleware('auth:sanctum');

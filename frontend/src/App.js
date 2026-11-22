@@ -60,9 +60,13 @@ function connecter(donnees) {
     }
 
     if (utilisateur.role === 'enseignant') {
-        return <AccueilEnseignant onLogout={seDeconnecter} />;
-    }
-
+    return (
+        <AccueilEnseignant
+            onLogout={seDeconnecter}
+            token={utilisateur.token}
+        />
+    );
+}
     if (utilisateur.role === 'etudiant') {
     return (
         <AccueilEtudiant

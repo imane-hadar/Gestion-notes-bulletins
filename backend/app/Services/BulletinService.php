@@ -14,49 +14,55 @@ public function __construct(MoyenneService $moyenneService)
     $this->moyenneService = $moyenneService;
 }
 
-public function genererBulletin($etudiantId){
-     $etudiant = Etudiant::with('notes.module', 'notes.semestre')->findOrFail($etudiantId);
-    
-     $notesParSemestre = $etudiant->notes->groupBy('semestre_id');
-     $moyennesSemestres = [];
+public function genererBulletin($etudiantId, $semestreId = null)
+{
+    $etudiant = Etudiant::with('notes.module', 'notes.semestre')
+        ->findOrFail($etudiantId);
 
-foreach ($notesParSemestre as $semestreId => $notes) {
+    $notes = $etudiant->notes;
 
-    $detailsNotes = [];
-
-    foreach ($notes as $note) {
-
-        $detailsNotes[] = [
-            'module' => $note->module->nom,
-            'note' => $note->note,
-            'coefficient' => $note->module->coefficient
-        ];
-
+    if ($semestreId !== null) {
+        $notes = $notes->where('semestre_id', (int) $semestreId)->values();
     }
 
-    $moyennesSemestres[] = [
-        'semestre' => $notes->first()->semestre->nom,
-        'moyenne' => $this->moyenneService->calculerMoyenne($notes),
-        'details_notes' => $detailsNotes
+    $notesParSemestre = $notes->groupBy('semestre_id');
+    $moyennesSemestres = [];
+
+    foreach ($notesParSemestre as $semestreNotes) {
+
+        $detailsNotes = [];
+
+        foreach ($semestreNotes as $note) {
+
+            $detailsNotes[] = [
+                'module' => $note->module->nom,
+                'note' => $note->note,
+                'coefficient' => $note->module->coefficient
+            ];
+        }
+
+        $moyennesSemestres[] = [
+            'semestre' => $semestreNotes->first()->semestre->nom,
+            'moyenne' => $this->moyenneService->calculerMoyenne($semestreNotes),
+            'details_notes' => $detailsNotes
+        ];
+    }
+
+    $moyenne = $this->moyenneService->calculerMoyenne($notes);
+
+    $decision = $moyenne >= 10 ? 'Admis' : 'Non Admis';
+
+    return [
+        'etudiant' => [
+            'nom' => $etudiant->nom,
+            'prenom' => $etudiant->prenom,
+            'email' => $etudiant->email,
+            'code_apogee' => $etudiant->code_apogee
+        ],
+        'moyenne_generale' => $moyenne,
+        'moyennes_semestres' => $moyennesSemestres,
+        'decision' => $decision
     ];
-
 }
-
-     $moyenne = $this->moyenneService->calculerMoyenne($etudiant->notes);
-     $decision= $moyenne >= 10 ? 'Admis ':'Non Admis';
-    
-     return [
-    'etudiant' => [
-    'nom' => $etudiant->nom,
-    'prenom' => $etudiant->prenom,
-    'email' => $etudiant->email,
-    'code_apogee' => $etudiant->code_apogee
-     ],
-    'moyenne_generale' => $moyenne,
-    'moyennes_semestres' => $moyennesSemestres,
-    'decision'=>$decision
-];
-}
-
 
 }

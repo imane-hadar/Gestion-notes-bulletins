@@ -416,6 +416,15 @@ function GestionModule(props) {
                                     <td>{module.semestre || 'Non défini'}</td>
 
                                     <td>
+                                        <button
+                                            type="button"
+                                            className="bouton-modifier"
+                                            onClick={function () {
+                                                preparerModification(module);
+                                            }}
+                                        >
+                                            Modifier
+                                        </button>
 
                                         <button
                                             type="button"
@@ -425,16 +434,6 @@ function GestionModule(props) {
                                             }}
                                         >
                                             Supprimer
-                                        </button>
-
-
-                                        <button
-                                            type="button"
-                                            onClick={function () {
-                                                preparerModification(module);
-                                            }}
-                                        >
-                                            Modifier
                                         </button>
 
                                     </td>

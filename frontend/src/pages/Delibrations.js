@@ -105,10 +105,10 @@ function Delibrations(props) {
 
     function obtenirDecision(moyenne) {
         if (moyenne >= 10) {
-            return 'Validé';
+            return 'Validé(e)';
         }
 
-        return 'Non validé';
+        return 'Non validé(e)';
     }
 
     function obtenirNomSemestre(idSemestre) {
