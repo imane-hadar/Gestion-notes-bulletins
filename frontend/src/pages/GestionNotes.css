@@ -1,67 +1,120 @@
-table {
+
+.gestion-notes {
     width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-    margin-top: 25px;
-}
-th, td {
-    padding: 15px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
-th {
-    background-color: #493047;
-    color: white;
-}
-td {
     color: #493047;
 }
-td button {
-    background-color: #92758D;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 6px;
-    cursor: pointer;
+
+.gestion-notes h1 {
+    color: #493047;
+    margin-bottom: 10px;
 }
+
+.gestion-notes > p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
 .formulaire-notes,
 .liste-notes {
     background-color: white;
     padding: 25px;
     border-radius: 12px;
-    margin-top: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(73, 48, 71, 0.08);
 }
+
 .formulaire-notes h2,
 .liste-notes h2 {
-    color: #493047;
+    color: #563B55;
     margin-bottom: 20px;
 }
+
+.formulaire-notes form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
 .formulaire-notes label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 8px;
     color: #493047;
     font-weight: bold;
 }
+
 .formulaire-notes input,
 .formulaire-notes select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #D9C8B9;
-    border-radius: 6px;
+    padding: 12px;
+    border: 1px solid #D8CBD8;
+    border-radius: 7px;
     box-sizing: border-box;
+    font-size: 14px;
 }
-.formulaire-notes button,
-.liste-notes button {
+
+.actions-notes {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.bouton-enregistrer-note,
+.bouton-annuler-note,
+.bouton-modifier-note,
+.bouton-supprimer-note {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.bouton-enregistrer-note,
+.bouton-modifier-note {
+    background-color: #704B70;
+    color: white;
+}
+
+.bouton-annuler-note {
+    background-color: #E9E1E8;
+    color: #493047;
+}
+
+.bouton-supprimer-note {
+    background-color: #F5E5E5;
+    color: #A12B2B;
+}
+
+.table-notes {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.liste-notes table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.liste-notes th {
     background-color: #493047;
     color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 7px;
-    margin-top: 20px;
-    cursor: pointer;
+    padding: 14px;
+    text-align: left;
 }
-.formulaire-notes button:hover,
-.liste-notes button:hover {
-    background-color: #92758D;
+
+.liste-notes td {
+    padding: 14px;
+    border-bottom: 1px solid #E9E1E8;
+}
+
+.liste-notes tr:hover {
+    background-color: #FAF8F7;
+}
+
+.actions-table-notes {
+    display: flex;
+    gap: 8px;
+}
+
+.erreur-notes {
+    color: #B42318;
+    padding: 12px;
 }

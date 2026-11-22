@@ -1,53 +1,94 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './NotificationsEnseignant.css';
 
-function NotificationsEnseignant() {
+function NotificationsEnseignant(props) {
 
-    const [notifications] = useState([
-        {
-            id: 1,
-            titre: 'Nouveau module attribué',
-            message: 'Le module Programmation Web vous a été attribué.',
-            date: '17/11/2026'
-        },
-        {
-            id: 2,
-            titre: 'Rappel de saisie des notes',
-            message: 'Veuillez compléter la saisie des notes du semestre S5.',
-            date: '16/11/2026'
-        },
-        {
-            id: 3,
-            titre: 'Information administrative',
-            message: 'Les délibérations du semestre S5 sont à préparer.',
-            date: '15/11/2026'
+    const [notifications, setNotifications] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState('');
+
+    useEffect(function () {
+
+        async function chargerNotifications() {
+
+            try {
+                const reponse = await fetch(
+                    'http://127.0.0.1:8000/api/notifications',
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Authorization': 'Bearer ' + props.token
+                        }
+                    }
+                );
+
+                if (!reponse.ok) {
+                    throw new Error('Erreur HTTP : ' + reponse.status);
+                }
+
+                const donnees = await reponse.json();
+                setNotifications(donnees);
+
+            } catch (error) {
+                setErreur('Impossible de charger les notifications.');
+            } finally {
+                setChargement(false);
+            }
         }
-    ]);
+
+        if (props.token) {
+            chargerNotifications();
+        } else {
+            setErreur('Token de connexion introuvable.');
+            setChargement(false);
+        }
+
+    }, [props.token]);
+
+    if (chargement) {
+        return <p>Chargement des notifications...</p>;
+    }
+
+    if (erreur !== '') {
+        return <p>{erreur}</p>;
+    }
+
+    if (notifications.length === 0) {
+        return <p>Aucune notification pour le moment.</p>;
+    }
 
     return (
         <div className="page-notifications-enseignant">
 
-            <h1>Notifications</h1>
             <p>Consulter vos notifications et les informations importantes.</p>
 
             <div className="liste-notifications-enseignant">
 
-                <h2>Mes notifications</h2>
+                {notifications.map(function (notification) {
 
-                {notifications.map(function(notification) {
                     return (
                         <div
-                            className="notification-enseignant"
+                            className={notification.lu
+                                ? 'notification-enseignant notification-lue'
+                                : 'notification-enseignant'}
                             key={notification.id}
                         >
                             <h3>{notification.titre}</h3>
 
                             <p>{notification.message}</p>
 
-                            <span>{notification.date}</span>
+                            <span>
+                                {new Date(notification.created_at).toLocaleDateString('fr-FR')}
+                            </span>
+
+                            <p className="statut-notification">
+                                {notification.lu ? 'Lue' : 'Non lue'}
+                            </p>
                         </div>
                     );
+
                 })}
 
             </div>
@@ -57,3 +98,4 @@ function NotificationsEnseignant() {
 }
 
 export default NotificationsEnseignant;
+

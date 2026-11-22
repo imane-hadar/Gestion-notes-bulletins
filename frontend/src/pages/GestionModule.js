@@ -17,7 +17,6 @@ function GestionModule(props) {
 
     const [codeEnModification, setCodeEnModification] = useState('');
 
-    // 1. Récupérer les semestres depuis Laravel
     useEffect(function () {
 
         fetch('http://127.0.0.1:8000/api/semestres', {
@@ -45,9 +44,6 @@ function GestionModule(props) {
         });
 
     }, [props.token]);
-
-
-    // 2. Récupérer les modules depuis Laravel
     useEffect(function () {
 
         fetch('http://127.0.0.1:8000/api/modules', {
@@ -83,9 +79,6 @@ function GestionModule(props) {
         });
 
     }, [props.token]);
-
-
-    // 3. Préparer la modification d'un module
     function preparerModification(module) {
 
         setCode(module.code);
@@ -96,9 +89,6 @@ function GestionModule(props) {
         setCodeEnModification(module.code);
         setAfficherFormulaire(true);
     }
-
-
-    // 4. Ajouter ou modifier un module
     function ajouterModule(e) {
 
         e.preventDefault();
@@ -112,8 +102,6 @@ function GestionModule(props) {
 
         let url = 'http://127.0.0.1:8000/api/modules';
         let methode = 'POST';
-
-        // Si on modifie un module
         if (codeEnModification !== '') {
 
             const moduleAModifier = modules.find(function (module) {
@@ -161,8 +149,6 @@ function GestionModule(props) {
                 semestre_id: donnees.semestre_id,
                 semestre: semestreChoisi ? semestreChoisi.nom : ''
             };
-
-            // Mise à jour de la liste après modification
             if (codeEnModification !== '') {
 
                 const nouvelleListe = modules.map(function (module) {
@@ -177,12 +163,8 @@ function GestionModule(props) {
                 setModules(nouvelleListe);
 
             } else {
-
-                // Ajout du nouveau module
                 setModules(modules.concat(moduleReact));
             }
-
-            // Vider le formulaire
             setCode('');
             setIntitule('');
             setCoefficient('');
@@ -196,9 +178,6 @@ function GestionModule(props) {
             console.log('Erreur enregistrement :', erreur);
         });
     }
-
-
-    // 5. Supprimer un module
     function supprimerModule(code) {
 
         const moduleASupprimer = modules.find(function (module) {
@@ -236,9 +215,6 @@ function GestionModule(props) {
             console.log('Erreur suppression :', erreur);
         });
     }
-
-
-    // 6. Rechercher un module
     const modulesFiltres = modules.filter(function (module) {
 
         const texte = recherche.toLowerCase();
@@ -250,9 +226,6 @@ function GestionModule(props) {
             module.semestre.toLowerCase().includes(texte)
         );
     });
-
-
-    // 7. Affichage de la page
     return (
 
         <div className="page-modules">
@@ -280,9 +253,6 @@ function GestionModule(props) {
                 </button>
 
             </div>
-
-
-            {/* Formulaire d'ajout et de modification */}
             {afficherFormulaire && (
 
                 <form className="form-module" onSubmit={ajouterModule}>
@@ -383,9 +353,6 @@ function GestionModule(props) {
                 </form>
 
             )}
-
-
-            {/* Barre de recherche */}
             <input
                 type="text"
                 className="champ-recherche"
@@ -395,9 +362,6 @@ function GestionModule(props) {
                     setRecherche(e.target.value);
                 }}
             />
-
-
-            {/* Tableau des modules */}
             <div className="table-modules">
 
                 <table>

@@ -1,26 +1,46 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './MesMoyennes.css';
 
-function MesMoyennes() {
+function MesMoyennes(props) {
 
-    const [moyennes] = useState([
-        {
-            id: 1,
-            semestre: 'S3',
-            moyenne: 13.50
-        },
-        {
-            id: 2,
-            semestre: 'S4',
-            moyenne: 14.25
-        },
-        {
-            id: 3,
-            semestre: 'S5',
-            moyenne: 15.00
+    const [moyennes, setMoyennes] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState('');
+
+    useEffect(function () {
+
+        async function chargerMoyennes() {
+
+            try {
+                const reponse = await fetch(
+                    'http://127.0.0.1:8000/api/mes-moyennes',
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Authorization': 'Bearer ' + props.token
+                        }
+                    }
+                );
+
+                if (!reponse.ok) {
+                    throw new Error('Impossible de récupérer les moyennes.');
+                }
+
+                const donnees = await reponse.json();
+                setMoyennes(donnees);
+
+            } catch (error) {
+                setErreur(error.message);
+            } finally {
+                setChargement(false);
+            }
         }
-    ]);
+
+        chargerMoyennes();
+
+    }, [props.token]);
 
     return (
         <div className="page-moyennes-etudiant">
@@ -33,25 +53,35 @@ function MesMoyennes() {
 
                 <h2>Mes résultats</h2>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Semestre</th>
-                            <th>Moyenne générale</th>
-                        </tr>
-                    </thead>
+                {chargement ? (
+                    <p>Chargement des moyennes...</p>
+                ) : erreur !== '' ? (
+                    <p>{erreur}</p>
+                ) : moyennes.length === 0 ? (
+                    <p>Aucune moyenne disponible pour le moment.</p>
+                ) : (
 
-                    <tbody>
-                        {moyennes.map(function(element) {
-                            return (
-                                <tr key={element.id}>
-                                    <td>{element.semestre}</td>
-                                    <td>{element.moyenne}/20</td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Semestre</th>
+                                <th>Moyenne générale</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {moyennes.map(function(element) {
+                                return (
+                                    <tr key={element.id}>
+                                        <td>{element.semestre}</td>
+                                        <td>{Number(element.moyenne).toFixed(2)}/20</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+
+                )}
 
             </div>
 

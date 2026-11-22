@@ -1,25 +1,93 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './GestionNotes.css';
 
-function GestionNotes() {
+function GestionNotes(props) {
 
     const [notes, setNotes] = useState([]);
-    const [nouvelleNote, setNouvelleNote] = useState('');
+    const [etudiants, setEtudiants] = useState([]);
+    const [modules, setModules] = useState([]);
+
     const [etudiantSelectionne, setEtudiantSelectionne] = useState('');
     const [moduleSelectionne, setModuleSelectionne] = useState('');
-    const [noteEnModification, setNoteEnModification] = useState(null);
+    const [nouvelleNote, setNouvelleNote] = useState('');
 
-    // Fonction pour préparer la modification
-    function modifierNote(note) {
-        setNoteEnModification(note);
-        setNouvelleNote(note.valeur);
-        setEtudiantSelectionne(note.etudiant_id);
-        setModuleSelectionne(note.module_id);
+    const [noteEnModification, setNoteEnModification] = useState(null);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState('');
+
+    function chargerDonnees() {
+
+        const entetes = {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + props.token
+        };
+
+        Promise.all([
+            fetch('http://127.0.0.1:8000/api/etudiants', {
+                headers: entetes
+            }),
+            fetch('http://127.0.0.1:8000/api/modules', {
+                headers: entetes
+            }),
+            fetch('http://127.0.0.1:8000/api/notes', {
+                headers: entetes
+            })
+        ])
+        .then(function (reponses) {
+
+            if (reponses.some(function (r) {
+                return !r.ok;
+            })) {
+                throw new Error('Erreur lors du chargement des données.');
+            }
+
+            return Promise.all(reponses.map(function (r) {
+                return r.json();
+            }));
+
+        })
+        .then(function (donnees) {
+
+            setEtudiants(donnees[0]);
+            setModules(donnees[1]);
+            setNotes(donnees[2]);
+
+            setChargement(false);
+            setErreur('');
+
+        })
+        .catch(function (error) {
+
+            setErreur(error.message);
+            setChargement(false);
+
+        });
     }
 
-    // Fonction pour enregistrer une note
-    function enregistrerNote() {
+    useEffect(function () {
+        chargerDonnees();
+    }, [props.token]);
+
+    function modifierNote(note) {
+
+        setNoteEnModification(note);
+        setNouvelleNote(note.note);
+        setEtudiantSelectionne(String(note.etudiant_id));
+        setModuleSelectionne(String(note.module_id));
+    }
+
+    function annulerModification() {
+
+        setNoteEnModification(null);
+        setNouvelleNote('');
+        setEtudiantSelectionne('');
+        setModuleSelectionne('');
+    }
+
+    function enregistrerNote(event) {
+
+        event.preventDefault();
 
         if (
             etudiantSelectionne === '' ||
@@ -30,59 +98,151 @@ function GestionNotes() {
             return;
         }
 
-        // Récupérer les noms sélectionnés
-        const etudiantNom = document.querySelector(
-            '.etudiant-select'
-        ).selectedOptions[0].text;
+        const moduleChoisi = modules.find(function (module) {
+            return String(module.id) === moduleSelectionne;
+        });
 
-        const moduleNom = document.querySelector(
-            '.module-select'
-        ).selectedOptions[0].text;
-
-        // Créer la nouvelle note
-        const nouvelleLigne = {
-            id: noteEnModification === null
-                ? Date.now()
-                : noteEnModification.id,
-
-            etudiant_id: etudiantSelectionne,
-            module_id: moduleSelectionne,
-            etudiant: etudiantNom,
-            module: moduleNom,
-            valeur: nouvelleNote
-        };
-
-        // Ajouter ou modifier la note
-        if (noteEnModification === null) {
-
-            setNotes(function(anciennesNotes) {
-                return [...anciennesNotes, nouvelleLigne];
-            });
-
-        } else {
-
-            setNotes(function(anciennesNotes) {
-                return anciennesNotes.map(function(note) {
-                    if (note.id === noteEnModification.id) {
-                        return nouvelleLigne;
-                    }
-                    return note;
-                });
-            });
-
+        if (!moduleChoisi || !moduleChoisi.semestre_id) {
+            alert('Le semestre de ce module est introuvable.');
+            return;
         }
 
-        // Vider le formulaire
-        setNouvelleNote('');
-        setEtudiantSelectionne('');
-        setModuleSelectionne('');
-        setNoteEnModification(null);
+        const valeur = Number(nouvelleNote);
+
+        if (valeur < 0 || valeur > 20) {
+            alert('La note doit être comprise entre 0 et 20.');
+            return;
+        }
+
+        const donnees = {
+            etudiant_id: Number(etudiantSelectionne),
+            module_id: Number(moduleSelectionne),
+            semestre_id: Number(moduleChoisi.semestre_id),
+            note: valeur
+        };
+
+        const modification = noteEnModification !== null;
+
+        const url = modification
+            ? 'http://127.0.0.1:8000/api/notes/' + noteEnModification.id
+            : 'http://127.0.0.1:8000/api/notes';
+
+        fetch(url, {
+            method: modification ? 'PUT' : 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Bearer ' + props.token
+            },
+            body: JSON.stringify(donnees)
+        })
+        .then(function (response) {
+
+            if (!response.ok) {
+                return response.json().then(function (data) {
+                    throw data;
+                });
+            }
+
+            return response.json();
+
+        })
+        .then(function () {
+
+            alert(modification
+                ? 'Note modifiée avec succès.'
+                : 'Note enregistrée avec succès.'
+            );
+
+            annulerModification();
+            chargerDonnees();
+
+        })
+        .catch(function (error) {
+
+            console.log('Erreur :', error);
+            alert('Erreur lors de l’enregistrement. Vérifiez les informations.');
+
+        });
+    }
+
+    function supprimerNote(id) {
+
+        if (!window.confirm('Voulez-vous vraiment supprimer cette note ?')) {
+            return;
+        }
+
+        fetch('http://127.0.0.1:8000/api/notes/' + id, {
+            method: 'DELETE',
+            headers: {
+                'Accept': 'application/json',
+                'Authorization': 'Bearer ' + props.token
+            }
+        })
+        .then(function (response) {
+
+            if (!response.ok) {
+                throw new Error('Erreur lors de la suppression.');
+            }
+
+            return response.json();
+
+        })
+        .then(function () {
+
+            alert('Note supprimée avec succès.');
+            chargerDonnees();
+
+        })
+        .catch(function (error) {
+
+            alert(error.message);
+
+        });
+    }
+
+    function obtenirNomEtudiant(id) {
+
+        const etudiant = etudiants.find(function (e) {
+            return e.id === id;
+        });
+
+        return etudiant
+            ? etudiant.nom + ' ' + etudiant.prenom
+            : 'Étudiant inconnu';
+    }
+
+    function obtenirNomModule(id) {
+
+        const module = modules.find(function (m) {
+            return m.id === id;
+        });
+
+        return module ? module.nom : 'Module inconnu';
+    }
+
+    function obtenirSemestre(id) {
+
+        const module = modules.find(function (m) {
+            return m.id === id;
+        });
+
+        if (!module) {
+            return 'Non défini';
+        }
+
+        return module.semestre
+            ? module.semestre.nom
+            : 'Semestre ' + (module.semestre_id || 'non défini');
     }
 
     return (
-        <div>
-            <h1>Gestion des notes</h1>
-            <p>Consulter et gérer les notes des étudiants.</p>
+
+        <div className="gestion-notes">
+
+            <h1>Gestion des notes 📝</h1>
+
+            <p>Ajouter, consulter et modifier les notes des étudiants.</p>
 
             <div className="formulaire-notes">
 
@@ -92,57 +252,86 @@ function GestionNotes() {
                         : 'Modifier une note'}
                 </h2>
 
-                <label>Étudiant :</label>
+                <form onSubmit={enregistrerNote}>
 
-                <select
-                    className="etudiant-select"
-                    value={etudiantSelectionne}
-                    onChange={function(event) {
-                        setEtudiantSelectionne(event.target.value);
-                    }}
-                >
-                    <option value="">Choisir un étudiant</option>
-                    <option value="1">Alice</option>
-                    <option value="2">Bob</option>
-                    <option value="3">Sara</option>
-                </select>
+                    <label>Étudiant :</label>
 
-                <label>Module :</label>
+                    <select
+                        value={etudiantSelectionne}
+                        onChange={function (event) {
+                            setEtudiantSelectionne(event.target.value);
+                        }}
+                        required
+                    >
+                        <option value="">Choisir un étudiant</option>
 
-                <select
-                    className="module-select"
-                    value={moduleSelectionne}
-                    onChange={function(event) {
-                        setModuleSelectionne(event.target.value);
-                    }}
-                >
-                    <option value="">Choisir un module</option>
-                    <option value="1">Programmation Web</option>
-                    <option value="2">Java</option>
-                    <option value="3">Base de données</option>
-                </select>
+                        {etudiants.map(function (etudiant) {
+                            return (
+                                <option key={etudiant.id} value={etudiant.id}>
+                                    {etudiant.nom} {etudiant.prenom}
+                                </option>
+                            );
+                        })}
 
-                <label>Note :</label>
+                    </select>
 
-                <input
-                    type="number"
-                    min="0"
-                    max="20"
-                    value={nouvelleNote}
-                    onChange={function(event) {
-                        setNouvelleNote(event.target.value);
-                    }}
-                    placeholder="Saisir une note"
-                />
+                    <label>Module :</label>
 
-                <button
-                    type="button"
-                    onClick={enregistrerNote}
-                >
-                    {noteEnModification === null
-                        ? 'Enregistrer'
-                        : 'Modifier'}
-                </button>
+                    <select
+                        value={moduleSelectionne}
+                        onChange={function (event) {
+                            setModuleSelectionne(event.target.value);
+                        }}
+                        required
+                    >
+                        <option value="">Choisir un module</option>
+
+                        {modules.map(function (module) {
+                            return (
+                                <option key={module.id} value={module.id}>
+                                    {module.nom} ({module.code})
+                                </option>
+                            );
+                        })}
+
+                    </select>
+
+                    <label>Note sur 20 :</label>
+
+                    <input
+                        type="number"
+                        min="0"
+                        max="20"
+                        step="0.01"
+                        value={nouvelleNote}
+                        onChange={function (event) {
+                            setNouvelleNote(event.target.value);
+                        }}
+                        placeholder="Saisir une note"
+                        required
+                    />
+
+                    <div className="actions-notes">
+
+                        <button type="submit" className="bouton-enregistrer-note">
+                            {noteEnModification === null
+                                ? 'Enregistrer'
+                                : 'Modifier'}
+                        </button>
+
+                        {noteEnModification !== null && (
+                            <button
+                                type="button"
+                                className="bouton-annuler-note"
+                                onClick={annulerModification}
+                            >
+                                Annuler
+                            </button>
+                        )}
+
+                    </div>
+
+                </form>
 
             </div>
 
@@ -150,42 +339,101 @@ function GestionNotes() {
 
                 <h2>Liste des notes</h2>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Étudiant</th>
-                            <th>Module</th>
-                            <th>Note</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                {chargement && <p>Chargement des notes...</p>}
 
-                    <tbody>
-                        {notes.map(function(note) {
-                            return (
-                                <tr key={note.id}>
-                                    <td>{note.etudiant}</td>
-                                    <td>{note.module}</td>
-                                    <td>{note.valeur}</td>
-                                    <td>
-                                        <button
-                                            type="button"
-                                            onClick={function() {
-                                                modifierNote(note);
-                                            }}
-                                        >
-                                            Modifier
-                                        </button>
-                                    </td>
+                {erreur && <p className="erreur-notes">{erreur}</p>}
+
+                {!chargement && !erreur && (
+
+                    <div className="table-notes">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>Module</th>
+                                    <th>Semestre</th>
+                                    <th>Note / 20</th>
+                                    <th>Actions</th>
                                 </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                            </thead>
+
+                            <tbody>
+
+                                {notes.length === 0 && (
+                                    <tr>
+                                        <td colSpan="5">
+                                            Aucune note enregistrée.
+                                        </td>
+                                    </tr>
+                                )}
+
+                                {notes.map(function (note) {
+
+                                    return (
+
+                                        <tr key={note.id}>
+
+                                            <td>
+                                                {obtenirNomEtudiant(note.etudiant_id)}
+                                            </td>
+
+                                            <td>
+                                                {obtenirNomModule(note.module_id)}
+                                            </td>
+
+                                            <td>
+                                                {obtenirSemestre(note.module_id)}
+                                            </td>
+
+                                            <td>{note.note}</td>
+
+                                            <td className="actions-table-notes">
+
+                                                <button
+                                                    type="button"
+                                                    className="bouton-modifier-note"
+                                                    onClick={function () {
+                                                        modifierNote(note);
+                                                    }}
+                                                >
+                                                    Modifier
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    className="bouton-supprimer-note"
+                                                    onClick={function () {
+                                                        supprimerNote(note.id);
+                                                    }}
+                                                >
+                                                    Supprimer
+                                                </button>
+
+                                            </td>
+
+                                        </tr>
+
+                                    );
+
+                                })}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                )}
 
             </div>
+
         </div>
+
     );
+
 }
 
 export default GestionNotes;
+

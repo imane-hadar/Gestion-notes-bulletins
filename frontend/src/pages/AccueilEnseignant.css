@@ -3,18 +3,32 @@
     min-height: 100vh;
     background-color: #F7F3EF;
 }
+
 .menu-enseignant {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 250px;
+    height: 100vh;
     flex-shrink: 0;
-    min-height: 100vh;
     background-color: #493047;
     color: white;
     padding: 25px 15px;
     box-sizing: border-box;
+    overflow-y: auto;
 }
+
 .menu-enseignant h2 {
     color: white;
     margin-bottom: 8px;
+}
+
+.contenu-enseignant {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
 }
 .menu-sous-titre {
     color: #D9C8B9;
@@ -41,12 +55,6 @@
     border: none;
     border-top: 1px solid #92758D;
     margin: 25px 0;
-}
-.contenu-enseignant {
-    flex: 1;
-    min-width: 0;
-    padding: 35px;
-    color: #493047;
 }
 .contenu-enseignant h1 {
     color: #493047;

@@ -1,38 +1,76 @@
+
+.page-modules {
+    width: 100%;
+    color: #493047;
+}
+
 .page-modules h1 {
     color: #493047;
     margin-bottom: 10px;
 }
-.page-modules p {
-    color: #493047;
+
+.page-modules > p {
+    color: #777;
+    margin-bottom: 30px;
 }
+
 .liste-modules {
     background-color: white;
     padding: 25px;
     border-radius: 12px;
-    margin-top: 25px;
+    box-shadow: 0 3px 10px rgba(73, 48, 71, 0.08);
 }
+
 .liste-modules h2 {
-    color: #493047;
-    margin-bottom: 20px;
+    color: #563B55;
+    margin-bottom: 25px;
 }
+
+.resume-modules {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.resume-modules > div {
+    background-color: #F3EDF3;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 180px;
+}
+
+.resume-modules h3 {
+    color: #704B70;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.resume-modules p {
+    color: #777;
+}
+
 .liste-modules table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
 }
-.liste-modules th,
-.liste-modules td {
-    padding: 14px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
+
 .liste-modules th {
     background-color: #493047;
     color: white;
+    padding: 15px;
+    text-align: left;
 }
+
 .liste-modules td {
-    color: #493047;
+    padding: 15px;
+    border-bottom: 1px solid #E9E1E8;
 }
-.liste-modules tbody tr:hover {
-    background-color: #F7F3EF;
+
+.liste-modules tr:hover {
+    background-color: #FAF8F7;
 }
+
+.erreur-modules {
+    color: #B42318;
+    padding: 15px;
+}
+

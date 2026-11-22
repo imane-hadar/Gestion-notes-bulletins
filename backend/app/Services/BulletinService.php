@@ -54,7 +54,7 @@ foreach ($notesParSemestre as $semestreId => $notes) {
      ],
     'moyenne_generale' => $moyenne,
     'moyennes_semestres' => $moyennesSemestres,
-    'decison'=>$decision
+    'decision'=>$decision
 ];
 }
 

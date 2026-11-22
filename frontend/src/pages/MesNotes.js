@@ -1,38 +1,49 @@
-import React,{useState} from 'react';
+
+import React, { useState, useEffect } from 'react';
 import './MesNotes.css';
 
-function MesNotes() {
+function MesNotes(props) {
 
-    const [notes] = useState([
-        {
-            id: 1,
-            module: 'Programmation Web',
-            semestre: 'S5',
-            note: 16
-        },
-        {
-            id: 2,
-            module: 'Java',
-            semestre: 'S5',
-            note: 14
-        },
-        {
-            id: 3,
-            module: 'Base de données',
-            semestre: 'S5',
-            note: 12
-        },
-        {
-            id: 4,
-            module: 'Programmation C',
-            semestre: 'S5',
-            note: 15
+    const [notes, setNotes] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState('');
+
+    useEffect(function () {
+
+        async function chargerNotes() {
+
+            try {
+                const reponse = await fetch(
+                    'http://127.0.0.1:8000/api/mes-notes',
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Authorization': 'Bearer ' + props.token
+                        }
+                    }
+                );
+
+                if (!reponse.ok) {
+                    throw new Error('Impossible de récupérer les notes.');
+                }
+
+                const donnees = await reponse.json();
+                setNotes(donnees);
+
+            } catch (error) {
+                setErreur(error.message);
+            } finally {
+                setChargement(false);
+            }
         }
-    ]);
 
+        chargerNotes();
 
-return(
- <div className="page-mes-notes">
+    }, [props.token]);
+
+    return (
+        <div className="page-mes-notes">
 
             <h1>Mes notes</h1>
 
@@ -42,31 +53,52 @@ return(
 
                 <h2>Liste de mes notes</h2>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Module</th>
-                            <th>Semestre</th>
-                            <th>Note</th>
-                        </tr>
-                    </thead>
+                {chargement ? (
+                    <p>Chargement des notes...</p>
+                ) : erreur !== '' ? (
+                    <p>{erreur}</p>
+                ) : notes.length === 0 ? (
+                    <p>Aucune note disponible pour le moment.</p>
+                ) : (
 
-                    <tbody>
-                        {notes.map(function(note) {
-                            return (
-                                <tr key={note.id}>
-                                    <td>{note.module}</td>
-                                    <td>{note.semestre}</td>
-                                    <td>{note.note}/20</td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Semestre</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {notes.map(function(note) {
+                                return (
+                                    <tr key={note.id}>
+                                        <td>
+                                            {note.module
+                                                ? note.module.nom
+                                                : 'Non renseigné'}
+                                        </td>
+
+                                        <td>
+                                            {note.semestre
+                                                ? note.semestre.nom
+                                                : 'Non renseigné'}
+                                        </td>
+
+                                        <td>{note.note}/20</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+
+                )}
 
             </div>
 
-</div>
-);
+        </div>
+    );
 }
+
 export default MesNotes;

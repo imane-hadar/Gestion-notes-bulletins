@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect } from 'react';
-import './Notifications.css';
 
 function Notifications(props) {
 

@@ -1,45 +1,59 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import './TableauDeBordEtudiant.css';
+import NotificationsEtudiant from './NotificationsEtudiant';
 
-function TableauDeBordEtudiant() {
-
-    const [statistiques] = useState({
-        nombreModules: 6,
-        nombreNotes: 8,
-        moyenne: 14.50,
-        semestre: 'S5'
-    });
+function TableauDeBordEtudiant(props) {
 
     return (
-        <div className="dashboard-etudiant">
+        <div className="tableau-bord-etudiant">
 
-            <h1>Tableau de bord</h1>
+            <h1>Espace Étudiant</h1>
 
-            <p>Bienvenue dans votre espace étudiant.</p>
+            <p className="bienvenue-etudiant">
+                Bienvenue dans votre espace étudiant.
+            </p>
 
             <div className="cartes-etudiant">
 
-                <div className="carte-etudiant">
-                    <h3>Mes modules</h3>
-                    <p>{statistiques.nombreModules}</p>
+                <div
+                    className="carte-etudiant"
+                    onClick={function () {
+                        props.changerPage('Mes notes');
+                    }}
+                >
+                    <h3>📝 Mes notes</h3>
+                    <p>Consulter mes notes</p>
+                    <span>Accéder →</span>
                 </div>
 
-                <div className="carte-etudiant">
-                    <h3>Notes disponibles</h3>
-                    <p>{statistiques.nombreNotes}</p>
+                <div
+                    className="carte-etudiant"
+                    onClick={function () {
+                        props.changerPage('Mes moyennes');
+                    }}
+                >
+                    <h3>📊 Mes moyennes</h3>
+                    <p>Consulter mes moyennes</p>
+                    <span>Accéder →</span>
                 </div>
 
-                <div className="carte-etudiant">
-                    <h3>Moyenne générale</h3>
-                    <p>{statistiques.moyenne}/20</p>
+                <div
+                    className="carte-etudiant"
+                    onClick={function () {
+                        props.changerPage('Mes bulletins');
+                    }}
+                >
+                    <h3>📄 Mes bulletins</h3>
+                    <p>Consulter et télécharger mes bulletins</p>
+                    <span>Accéder →</span>
                 </div>
 
-                <div className="carte-etudiant">
-                    <h3>Semestre actuel</h3>
-                    <p>{statistiques.semestre}</p>
-                </div>
+            </div>
 
+            <div className="notifications-tableau-etudiant">
+                <h2>🔔 Notifications récentes</h2>
+                <NotificationsEtudiant token={props.token} />
             </div>
 
         </div>
@@ -47,3 +61,4 @@ function TableauDeBordEtudiant() {
 }
 
 export default TableauDeBordEtudiant;
+

@@ -64,8 +64,13 @@ function connecter(donnees) {
     }
 
     if (utilisateur.role === 'etudiant') {
-        return <AccueilEtudiant onLogout={seDeconnecter} />;
-    }
+    return (
+        <AccueilEtudiant
+            onLogout={seDeconnecter}
+            token={utilisateur.token}
+        />
+    );
+}
 
     return <Login onLogin={connecter} />;
 }

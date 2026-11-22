@@ -57,9 +57,13 @@ Route::get('/notes/{id}',[NoteController::class,'show']);
 
 Route::put('/notes/{id}',[NoteController::class,'update']);
 
-Route::delete('/notes/{id}',[NoteController::class,'delete']);
+Route::delete('/notes/{id}', [NoteController::class, 'destroy']);
 
-Route::get('/bulletins/{id}', [BulletinController::class, 'afficher']);
+Route::get('/mes-bulletins', [BulletinController::class, 'mesBulletins'])
+    ->middleware('auth:sanctum');
+
+Route::get('/bulletins/{id}', [BulletinController::class, 'afficher'])
+    ->middleware('auth:sanctum');
 
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -77,7 +81,21 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
 });    
 
-Route::get('/notifications', [NotificationController::class, 'index']);
-Route::post('/notifications', [NotificationController::class, 'store']);
-Route::put('/notifications/{id}/lue', [NotificationController::class, 'marquerCommeLue']);
-Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
+// Notifications
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+
+    Route::put('/notifications/{id}/lue', [NotificationController::class, 'marquerCommeLue']);
+
+    Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
+
+});
+Route::post('/notifications', [NotificationController::class, 'store'])
+    ->middleware(['auth:sanctum', 'admin']);
+
+Route::get('/mes-notes', [NoteController::class, 'mesNotes'])
+    ->middleware('auth:sanctum');   
+ 
+Route::get('/mes-moyennes', [NoteController::class, 'mesMoyennes'])
+    ->middleware('auth:sanctum');    
