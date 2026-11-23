@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './MesMoyennes.css';
+import API_URL from '../api';
 
 function MesMoyennes(props) {
 
@@ -14,7 +15,7 @@ function MesMoyennes(props) {
 
             try {
                 const reponse = await fetch(
-                    'http://127.0.0.1:8000/api/mes-moyennes',
+                    API_URL + '/mes-moyennes',
                     {
                         method: 'GET',
                         headers: {

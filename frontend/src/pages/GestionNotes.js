@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './GestionNotes.css';
+import API_URL from '../api';
 
 function GestionNotes(props) {
 
@@ -48,13 +49,13 @@ function GestionNotes(props) {
         };
 
         Promise.all([
-            fetch('http://127.0.0.1:8000/api/etudiants', {
+            fetch(API_URL + '/etudiants', {
                 headers: entetes
             }),
-            fetch('http://127.0.0.1:8000/api/modules', {
+            fetch(API_URL + '/modules', {
                 headers: entetes
             }),
-            fetch('http://127.0.0.1:8000/api/notes', {
+            fetch(API_URL + '/notes', {
                 headers: entetes
             })
         ])

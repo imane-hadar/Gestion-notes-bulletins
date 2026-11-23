@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './GestionSemestres.css';
+import API_URL from '../api';
 
 function GestionSemestres(props) {
     const [afficherFormulaire, setAfficherFormulaire] = useState(false);
@@ -17,7 +18,7 @@ function GestionSemestres(props) {
     const token = props.token;
 
     function chargerSemestres() {
-        fetch('http://127.0.0.1:8000/api/semestres', {
+        fetch(API_URL + '/semestres', {
             headers: {
                 'Authorization': 'Bearer ' + token,
                 'Accept': 'application/json'
@@ -65,8 +66,8 @@ function GestionSemestres(props) {
         };
 
         const url = codeEnModification !== ''
-            ? 'http://127.0.0.1:8000/api/semestres/' + codeEnModification
-            : 'http://127.0.0.1:8000/api/semestres';
+            ? API_URL + '/semestres' + codeEnModification
+            : API_URL + '/semestres';
 
         const methode = codeEnModification !== '' ? 'PUT' : 'POST';
 
@@ -100,7 +101,7 @@ function GestionSemestres(props) {
     function supprimerSemestre(id) {
     
 
-        fetch('http://127.0.0.1:8000/api/semestres/' + id, {
+        fetch(API_URL + '/semestres'+ id, {
             method: 'DELETE',
             headers: {
                 'Authorization': 'Bearer ' + token,

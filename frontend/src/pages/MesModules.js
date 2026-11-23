@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './MesModules.css';
+import API_URL from '../api';
 
 function MesModules(props) {
 
@@ -10,7 +11,7 @@ function MesModules(props) {
 
     useEffect(function () {
 
-        fetch('http://127.0.0.1:8000/api/modules', {
+        fetch(API_URL + '/modules', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',

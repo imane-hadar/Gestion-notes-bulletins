@@ -1,5 +1,6 @@
 import React, { useState,useEffect } from 'react';
 import './GestionEtudiants.css';
+import API_URL from '../api';
 
 function GestionEtudiants(props) {
 
@@ -16,7 +17,7 @@ function GestionEtudiants(props) {
     const [telephone, setTelephone] = useState('');
     useEffect(function () {
 
-    fetch('http://127.0.0.1:8000/api/etudiants', {
+    fetch(API_URL + '/etudiants', {
         method: 'GET',
         headers: {
             'Accept': 'application/json',
@@ -78,7 +79,7 @@ function ajouterEtudiant(e) {
             return;
         }
 
-        url = 'http://127.0.0.1:8000/api/etudiants/' + etudiantAModifier.id;
+        url = API_URL + '/logout' + etudiantAModifier.id;
         methode = 'PUT';
     }
 
@@ -163,7 +164,7 @@ function supprimerEtudiant(matricule) {
         return;
     }
 
-    fetch('http://127.0.0.1:8000/api/etudiants/' + etudiant.id, {
+    fetch(API_URL + '/logout' + etudiant.id, {
         method: 'DELETE',
         headers: {
             'Accept': 'application/json',

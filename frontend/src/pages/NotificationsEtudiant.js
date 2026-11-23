@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import API_URL from '../api';
 
 function NotificationsEtudiant(props) {
 
@@ -9,7 +10,7 @@ function NotificationsEtudiant(props) {
 
     useEffect(function () {
 
-        fetch('http://127.0.0.1:8000/api/notifications', {
+        fetch(API_URL + '/notifications', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',

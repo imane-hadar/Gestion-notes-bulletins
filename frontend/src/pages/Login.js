@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import './Login.css';
-
+import API_URL from '../api';
 function Login(props) {
 
     const [email, setEmail] = useState('');
@@ -15,7 +15,7 @@ function Login(props) {
         setErreur('');
 
         try {
-            const reponse = await fetch('http://127.0.0.1:8000/api/login', {
+            const reponse = await fetch(API_URL + '/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

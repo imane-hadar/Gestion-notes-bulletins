@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import AccueilAdmin from './pages/AccueilAdmin';
 import AccueilEnseignant from './pages/AccueilEnseignant';
 import AccueilEtudiant from './pages/AccueilEtudiant';
+import API_URL from './api';
 
 function App() {
 
@@ -25,7 +26,7 @@ function connecter(donnees) {
     async function seDeconnecter() {
 
         try {
-            const reponse = await fetch('http://127.0.0.1:8000/api/logout', {
+            const reponse = await fetch(API_URL + '/logout', {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json',

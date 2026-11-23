@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './MesBulletins.css';
+import API_URL from '../api';
 
 function MesBulletins(props) {
 
@@ -12,7 +13,7 @@ function MesBulletins(props) {
         async function chargerBulletins() {
             try {
                 const reponse = await fetch(
-                    'http://127.0.0.1:8000/api/mes-bulletins',
+                    API_URL + '/mes-bulletins',
                     {
                         headers: {
                             'Accept': 'application/json',
@@ -42,7 +43,7 @@ function MesBulletins(props) {
     async function telechargerBulletin(bulletin) {
         try {
             const reponse = await fetch(
-                'http://127.0.0.1:8000/api/mes-bulletins/' + bulletin.id + '/pdf',
+                API_URL + '/mes-bulletins/' + bulletin.id + '/pdf',
                 {
                     headers: {
                         'Accept': 'application/pdf',

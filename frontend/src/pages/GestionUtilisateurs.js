@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './GestionUtilisateurs.css';
+import API_URL from '../api';
 
 function GestionUtilisateurs(props) {
     const [utilisateurs, setUtilisateurs] = useState([]);
@@ -13,7 +14,6 @@ function GestionUtilisateurs(props) {
     const [motDePasse, setMotDePasse] = useState('');
     const [role, setRole] = useState('etudiant');
 
-    // Informations scolaires de l'étudiant
     const [nomEtudiant, setNomEtudiant] = useState('');
     const [prenomEtudiant, setPrenomEtudiant] = useState('');
     const [codeApogee, setCodeApogee] = useState('');
@@ -21,7 +21,7 @@ function GestionUtilisateurs(props) {
     const [erreur, setErreur] = useState('');
 
     const token = props.token;
-    const url = 'http://127.0.0.1:8000/api/users';
+    const url = API_URL + '/users';
 
     function chargerUtilisateurs() {
         fetch(url, {
@@ -78,8 +78,7 @@ function GestionUtilisateurs(props) {
             donnees.password = motDePasse;
         }
 
-        // Ajouter les informations scolaires uniquement
-        // lors de la création d'un étudiant.
+    
         if (idEnModification === null && role === 'etudiant') {
             donnees.etudiant = {
                 nom: nomEtudiant,

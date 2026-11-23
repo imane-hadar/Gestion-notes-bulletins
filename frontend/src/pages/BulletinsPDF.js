@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './BulletinsPDF.css';
+import API_URL from '../api';
 
 function BulletinsPDF(props) {
 
@@ -11,7 +12,7 @@ function BulletinsPDF(props) {
 
     useEffect(function () {
 
-        fetch('http://127.0.0.1:8000/api/etudiants', {
+        fetch(API_URL + '/etudiants', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',
@@ -41,7 +42,7 @@ function genererBulletin(etudiant) {
 
     setTelechargement(etudiant.id);
 
-    fetch('http://127.0.0.1:8000/api/bulletins/' + etudiant.id, {
+    fetch(API_URL + '/bulletins/' + etudiant.id, {
         method: 'GET',
         headers: {
             'Authorization': 'Bearer ' + props.token,

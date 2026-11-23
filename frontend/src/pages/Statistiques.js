@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './Statistiques.css';
+import API_URL from '../api';
 
 function Statistiques(props) {
     const [statistiques, setStatistiques] = useState({
@@ -19,10 +20,10 @@ function Statistiques(props) {
         };
 
         Promise.all([
-            fetch('http://127.0.0.1:8000/api/etudiants', { headers: headers }),
-            fetch('http://127.0.0.1:8000/api/users', { headers: headers }),
-            fetch('http://127.0.0.1:8000/api/modules', { headers: headers }),
-            fetch('http://127.0.0.1:8000/api/semestres', { headers: headers })
+            fetch(API_URL + '/etudiants', { headers: headers }),
+            fetch(API_URL + '/users', { headers: headers }),
+            fetch(API_URL + '/modules', { headers: headers }),
+            fetch(API_URL + '/semestres', { headers: headers })
         ])
         .then(function (reponses) {
             const noms = ['Étudiants', 'Utilisateurs', 'Modules', 'Semestres'];

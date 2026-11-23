@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './GestionModule.css';
+import API_URL from '../api';
 
 function GestionModule(props) {
 
@@ -19,7 +20,7 @@ function GestionModule(props) {
 
     useEffect(function () {
 
-        fetch('http://127.0.0.1:8000/api/semestres', {
+        fetch(API_URL + '/semestres', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',
@@ -46,7 +47,7 @@ function GestionModule(props) {
     }, [props.token]);
     useEffect(function () {
 
-        fetch('http://127.0.0.1:8000/api/modules', {
+        fetch(API_URL + '/modules', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',
@@ -100,7 +101,7 @@ function GestionModule(props) {
             semestre_id: Number(semestre)
         };
 
-        let url = 'http://127.0.0.1:8000/api/modules';
+        let url = API_URL + '/modules';
         let methode = 'POST';
         if (codeEnModification !== '') {
 
@@ -112,7 +113,7 @@ function GestionModule(props) {
                 return;
             }
 
-            url = 'http://127.0.0.1:8000/api/modules/' + moduleAModifier.id;
+            url = API_URL + '/modules' + moduleAModifier.id;
             methode = 'PUT';
         }
 
@@ -188,7 +189,7 @@ function GestionModule(props) {
             return;
         }
 
-        fetch('http://127.0.0.1:8000/api/modules/' + moduleASupprimer.id, {
+        fetch(API_URL + '/modules' + moduleASupprimer.id, {
             method: 'DELETE',
             headers: {
                 'Accept': 'application/json',

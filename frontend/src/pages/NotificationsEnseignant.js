@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './NotificationsEnseignant.css';
+import API_URL from '../api';
 
 function NotificationsEnseignant(props) {
 
@@ -14,7 +15,7 @@ function NotificationsEnseignant(props) {
 
             try {
                 const reponse = await fetch(
-                    'http://127.0.0.1:8000/api/notifications',
+                    API_URL + '/notifications',
                     {
                         method: 'GET',
                         headers: {

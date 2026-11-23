@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './Moyennes.css';
+import API_URL from '../api';
 
 function Moyennes(props) {
 
@@ -12,19 +13,19 @@ function Moyennes(props) {
 
     useEffect(function () {
         Promise.all([
-            fetch('http://127.0.0.1:8000/api/notes', {
+            fetch(API_URL + '/notes', {
                 headers: {
                     'Accept': 'application/json',
                     'Authorization': 'Bearer ' + props.token
                 }
             }),
-            fetch('http://127.0.0.1:8000/api/etudiants', {
+            fetch(API_URL + '/etudiants', {
                 headers: {
                     'Accept': 'application/json',
                     'Authorization': 'Bearer ' + props.token
                 }
             }),
-            fetch('http://127.0.0.1:8000/api/modules', {
+            fetch(API_URL + '/modules', {
                 headers: {
                     'Accept': 'application/json',
                     'Authorization': 'Bearer ' + props.token
