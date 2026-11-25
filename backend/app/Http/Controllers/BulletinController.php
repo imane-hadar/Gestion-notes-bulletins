@@ -38,24 +38,12 @@ class BulletinController extends Controller
     }
 
     
+
 public function afficher(Request $request, BulletinService $bulletinService, $id)
 {
     $utilisateur = $request->user();
-    if ($utilisateur->role === 'etudiant') {
 
-        $etudiant = $utilisateur->etudiant;
-
-        if (!$etudiant || $etudiant->id != $id) {
-            return response()->json([
-                'message' => 'Vous ne pouvez pas accéder à ce bulletin.'
-            ], 403);
-        }
-
-    }
-    elseif (
-        $utilisateur->role === 'enseignant' ||
-        $utilisateur->role === 'administrateur'
-    ) {
+    if ($utilisateur->role === 'administrateur') {
 
         $etudiant = Etudiant::find($id);
 
@@ -63,6 +51,18 @@ public function afficher(Request $request, BulletinService $bulletinService, $id
             return response()->json([
                 'message' => 'Étudiant introuvable.'
             ], 404);
+        }
+
+    }
+
+    elseif ($utilisateur->role === 'etudiant') {
+
+        $etudiant = $utilisateur->etudiant;
+
+        if (!$etudiant || $etudiant->id != $id) {
+            return response()->json([
+                'message' => 'Vous ne pouvez pas accéder à ce bulletin.'
+            ], 403);
         }
 
     }
@@ -82,6 +82,7 @@ public function afficher(Request $request, BulletinService $bulletinService, $id
         'Bulletin_' . $bulletin['etudiant']['nom'] . '.pdf'
     );
 }
+
 public function monBulletin(Request $request, BulletinService $bulletinService, $semestreId)
 {
     $etudiant = $request->user()->etudiant;

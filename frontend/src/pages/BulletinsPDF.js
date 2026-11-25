@@ -132,7 +132,7 @@ function BulletinsPDF(props) {
                     <p>Consulter et générer les bulletins des étudiants.</p>
                 </div>
 
-                <span className="badge-role">Enseignant</span>
+                <span className="badge-role">Administrateur</span>
             </div>
 
             {message && (

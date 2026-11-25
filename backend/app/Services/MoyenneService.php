@@ -11,8 +11,8 @@ public function calculerMoyenne($notes){
       $total+=$note->note*$note->module->coefficient;  
       $totalCoefficient+=$note->module->coefficient;
     }
-    if ($totalCoefficient == 0){
-        return 0;
+    if ($totalCoefficient <= 0) {
+    return 0;
     }
 
 

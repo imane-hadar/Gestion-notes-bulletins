@@ -1,6 +1,5 @@
 import React from 'react';
 import './TableauDeBordEnseignant.css';
-import NotificationsEnseignant from './NotificationsEnseignant';
 
 function TableauDeBordEnseignant(props) {
 
@@ -80,59 +79,13 @@ function TableauDeBordEnseignant(props) {
                         <span>Consulter les moyennes →</span>
                     </button>
 
-                    <button
-                        type="button"
-                        className="carte-enseignant"
-                        onClick={function () {
-                            props.changerPage('Délibérations');
-                        }}
-                    >
-                        <div className="icone-carte-enseignant">⚖️</div>
-
-                        <h3>Délibérations</h3>
-
-                        <p>Consulter les résultats et les décisions.</p>
-
-                        <span>Accéder aux délibérations →</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        className="carte-enseignant"
-                        onClick={function () {
-                            props.changerPage('Bulletins PDF');
-                        }}
-                    >
-                        <div className="icone-carte-enseignant">📄</div>
-
-                        <h3>Bulletins PDF</h3>
-
-                        <p>Générer et télécharger les bulletins.</p>
-
-                        <span>Générer les bulletins →</span>
-                    </button>
+                    
 
                 </div>
 
             </div>
 
-            <div className="notifications-tableau-enseignant">
-
-                <div className="entete-notifications-enseignant">
-
-                    <div>
-                        <h2>Notifications récentes</h2>
-
-                        <p>
-                            Les dernières informations concernant votre activité.
-                        </p>
-                    </div>
-
-                </div>
-
-                <NotificationsEnseignant token={props.token} />
-
-            </div>
+           
 
         </div>
     );

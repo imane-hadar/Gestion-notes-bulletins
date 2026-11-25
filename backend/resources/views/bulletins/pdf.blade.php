@@ -5,75 +5,100 @@
     <meta charset="UTF-8">
 
     <title>Bulletin de notes</title>
+<style>
+    @page {
+        margin: 35px;
+    }
 
-    <style>
-        body {
-            font-family: DejaVu Sans, sans-serif;
-            color: #493047;
-            font-size: 12px;
-        }
+    body {
+        font-family: DejaVu Sans, sans-serif;
+        color: #44354F;
+        font-size: 12px;
+        line-height: 1.6;
+    }
 
-        .entete {
-            text-align: center;
-            border-bottom: 3px solid #493047;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-        }
+    .entete {
+        text-align: center;
+        border-bottom: 3px solid #493047;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
 
-        .entete h1 {
-            color: #493047;
-            font-size: 23px;
-        }
+    .entete h1 {
+        color: #493047;
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
 
-        .informations {
-            margin-bottom: 25px;
-            line-height: 2;
-        }
+    .entete p {
+        color: #735B85;
+        font-size: 13px;
+    }
 
-        h2 {
-            color: #493047;
-            font-size: 16px;
-            margin-top: 25px;
-        }
+    .informations {
+        background-color: #F8F6FA;
+        border: 1px solid #DDD3E5;
+        padding: 15px;
+        margin-bottom: 25px;
+        line-height: 2;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-        }
+    h2 {
+        color: #493047;
+        font-size: 16px;
+        border-left: 4px solid #735B85;
+        padding-left: 10px;
+        margin-top: 25px;
+    }
 
-        th {
-            background-color: #493047;
-            color: white;
-            padding: 10px;
-        }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+    }
 
-        td {
-            border: 1px solid #ddd;
-            padding: 9px;
-            text-align: center;
-        }
+    th {
+        background-color: #493047;
+        color: white;
+        padding: 10px;
+    }
 
-        .resultat {
-            margin-top: 25px;
-            padding: 15px;
-            border: 1px solid #493047;
-            text-align: center;
-            font-size: 15px;
-        }
+    td {
+        border: 1px solid #DDD3E5;
+        padding: 9px;
+        text-align: center;
+    }
 
-        .decision {
-            font-weight: bold;
-            color: #493047;
-        }
+    .moyenne-semestre {
+        text-align: right;
+        color: #493047;
+        font-weight: bold;
+        margin-top: 10px;
+    }
 
-        .pied {
-            text-align: center;
-            margin-top: 45px;
-            color: #777;
-            font-size: 10px;
-        }
-    </style>
+    .resultat {
+        margin-top: 30px;
+        padding: 15px;
+        border: 2px solid #493047;
+        background-color: #F8F6FA;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .decision {
+        font-weight: bold;
+        color: #493047;
+    }
+
+    .pied {
+        text-align: center;
+        margin-top: 40px;
+        border-top: 1px solid #DDD3E5;
+        padding-top: 10px;
+        color: #777;
+        font-size: 10px;
+    }
+</style>
 </head>
 
 <body>
@@ -117,10 +142,10 @@
             </tbody>
         </table>
 
-        <p>
-            <strong>Moyenne du semestre :</strong>
-            {{ number_format($semestre['moyenne'], 2) }}/20
-        </p>
+        <p class="moyenne-semestre">
+    Moyenne du semestre :
+    {{ number_format($semestre['moyenne'], 2) }}/20
+</p>
 
     @endforeach
 

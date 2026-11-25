@@ -50,7 +50,11 @@ public function genererBulletin($etudiantId, $semestreId = null)
 
     $moyenne = $this->moyenneService->calculerMoyenne($notes);
 
+    if ($notes->isEmpty()) {
+    $decision = 'Non calculée';
+} else {
     $decision = $moyenne >= 10 ? 'Admis' : 'Non Admis';
+}
 
     return [
         'etudiant' => [

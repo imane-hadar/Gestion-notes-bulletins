@@ -6,8 +6,6 @@ import TableauDeBordEnseignant from './TableauDeBordEnseignant';
 import GestionNotes from './GestionNotes';
 import MesModules from './MesModules';
 import Moyennes from './Moyennes';
-import Delibrations from './Delibrations';
-import BulletinsPDF from './BulletinsPDF';
 
 function AccueilEnseignant(props) {
 
@@ -34,14 +32,6 @@ function AccueilEnseignant(props) {
 
         if (pageActive === 'Moyennes') {
             return <Moyennes token={props.token} />;
-        }
-
-        if (pageActive === 'Délibérations') {
-            return <Delibrations token={props.token} />;
-        }
-
-        if (pageActive === 'Bulletins PDF') {
-            return <BulletinsPDF token={props.token} />;
         }
 
         return null;
@@ -103,30 +93,8 @@ function AccueilEnseignant(props) {
                         }}
                     >
                         <span>📊</span> Moyennes
-                    </button>
-
-                    <button
-                        type="button"
-                        className={pageActive === 'Délibérations' ? 'menu-bouton actif' : 'menu-bouton'}
-                        onClick={function () {
-                            changerPage('Délibérations');
-                        }}
-                    >
-                        <span>📋</span> Délibérations
-                    </button>
-
-                    <button
-                        type="button"
-                        className={pageActive === 'Bulletins PDF' ? 'menu-bouton actif' : 'menu-bouton'}
-                        onClick={function () {
-                            changerPage('Bulletins PDF');
-                        }}
-                    >
-                        <span>📄</span> Bulletins PDF
-                    </button>
-
+                    </button>                
                 </nav>
-
                 <div className="zone-deconnexion">
                     <button
                         type="button"

@@ -8,6 +8,8 @@ import GestionUtilisateurs from './GestionUtilisateurs';
 import Statistiques from './Statistiques';
 import Notifications from './Notifications';
 import GestionFilieres from './GestionFilieres';
+import Delibrations from './Delibrations';
+import BulletinsPDF from './BulletinsPDF';
 
 function AccueilAdmin(props) {
 
@@ -107,6 +109,18 @@ function AccueilAdmin(props) {
                             <p>Consulter les statistiques</p>
                             <span className="lien-carte">Accéder →</span>
                         </button>
+                        <button
+    type="button"
+    className="carte-stat"
+    onClick={function () {
+        setPageActive('Bulletins PDF');
+    }}
+>
+    <span className="icone-carte">📄</span>
+    <h3>Bulletins PDF</h3>
+    <p>Générer les bulletins des étudiants</p>
+    <span className="lien-carte">Accéder →</span>
+</button>
 
                     </div>
 
@@ -141,7 +155,12 @@ function AccueilAdmin(props) {
         if (pageActive === 'Statistiques') {
             return <Statistiques token={props.token} />;
         }
-
+        if (pageActive === 'Délibérations') {
+            return <Delibrations token={props.token} />;
+        }
+        if (pageActive === 'Bulletins PDF') {
+        return <BulletinsPDF token={props.token} />;
+        }      
         return null;
     }
 
@@ -231,7 +250,23 @@ function AccueilAdmin(props) {
                     >
                         <span>📊</span> Statistiques
                     </button>
-
+                <button
+                type="button"
+                className={pageActive === 'Délibérations' ? 'menu-bouton actif' : 'menu-bouton'}
+                onClick={function () {
+                changerPage('Délibérations');
+                }}>
+                <span>📋</span> Délibérations 
+                </button>
+                <button
+    type="button"
+    className={pageActive === 'Bulletins PDF' ? 'menu-bouton actif' : 'menu-bouton'}
+    onClick={function () {
+        changerPage('Bulletins PDF');
+    }}
+>
+    <span>📄</span> Bulletins PDF
+</button>
                 </nav>
 
                 <div className="zone-deconnexion">

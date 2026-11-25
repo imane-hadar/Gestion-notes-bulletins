@@ -223,3 +223,29 @@
         max-width: 100%;
     }
 }
+
+.recherche-bulletins input:focus {
+    outline: none;
+}
+
+.bouton-generer-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.bouton-generer-pdf:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.chargement-bulletins {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.aucun-bulletin {
+    text-align: center;
+    background-color: #FAF8FC;
+    border-radius: 8px;
+}

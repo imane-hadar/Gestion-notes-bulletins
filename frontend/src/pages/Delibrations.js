@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect } from 'react';
 import './Delibrations.css';
 import API_URL from '../api';
@@ -10,6 +9,10 @@ function Delibrations(props) {
     const [etudiants, setEtudiants] = useState([]);
     const [modules, setModules] = useState([]);
     const [semestres, setSemestres] = useState([]);
+
+    const [semestreSelectionne, setSemestreSelectionne] = useState('');
+    const [deliberationsLancees, setDeliberationsLancees] = useState(false);
+
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
 
@@ -130,6 +133,35 @@ function Delibrations(props) {
         return semestre ? semestre.nom : 'Semestre ' + idSemestre;
     }
 
+    function lancerDeliberations() {
+        setDeliberationsLancees(true);
+    }
+
+    function obtenirEtudiantsDuSemestre() {
+
+        return etudiants.filter(function (etudiant) {
+
+            return notes.some(function (note) {
+                return String(note.etudiant_id) === String(etudiant.id) &&
+                       String(note.semestre_id) === String(semestreSelectionne);
+            });
+
+        });
+    }
+
+    function changerSemestre(valeur) {
+        setSemestreSelectionne(valeur);
+        setDeliberationsLancees(false);
+    }
+
+    const listeEtudiants = obtenirEtudiantsDuSemestre();
+
+    const nombreValides = listeEtudiants.filter(function (etudiant) {
+        return calculerMoyenne(etudiant.id, semestreSelectionne) >= 10;
+    }).length;
+
+    const nombreNonValides = listeEtudiants.length - nombreValides;
+
     return (
         <div className="page-deliberations">
 
@@ -139,7 +171,7 @@ function Delibrations(props) {
                     <p>Consulter les résultats et les décisions des étudiants.</p>
                 </div>
 
-                <span className="badge-role">Enseignant</span>
+                <span className="badge-role">Administrateur</span>
             </div>
 
             {chargement && (
@@ -154,104 +186,150 @@ function Delibrations(props) {
 
             {!chargement && !erreur && (
 
-                <div className="tableau-deliberations">
+                <>
+                    <div className="tableau-deliberations">
 
-                    <div className="titre-tableau-deliberations">
-                        <div>
-                            <h2>Résultats des étudiants</h2>
-                            <p>Résultats calculés à partir des notes enregistrées.</p>
+                        <div className="titre-tableau-deliberations">
+                            <div>
+                                <h2>Préparation des délibérations</h2>
+                                <p>Choisissez un semestre pour consulter les résultats.</p>
+                            </div>
                         </div>
 
-                        <span className="nombre-resultats">
-                            {notes.length} note(s)
-                        </span>
+                        <div className="selection-semestre">
+                            <label htmlFor="semestre-deliberation">
+                                Choisir un semestre :
+                            </label>
+
+                            <select
+                                id="semestre-deliberation"
+                                value={semestreSelectionne}
+                                onChange={function (event) {
+                                    changerSemestre(event.target.value);
+                                }}
+                            >
+                                <option value="">-- Sélectionner un semestre --</option>
+
+                                {semestres.map(function (semestre) {
+                                    return (
+                                        <option key={semestre.id} value={semestre.id}>
+                                            {semestre.nom}
+                                        </option>
+                                    );
+                                })}
+                            </select>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="bouton-lancer-deliberations"
+                            disabled={!semestreSelectionne}
+                            onClick={lancerDeliberations}
+                        >
+                            Lancer les délibérations
+                        </button>
+
                     </div>
 
-                    {notes.length === 0 ? (
+                    {deliberationsLancees && (
 
-                        <p className="aucun-resultat">
-                            Aucune note enregistrée pour le moment.
-                        </p>
+                        <div className="tableau-deliberations">
 
-                    ) : (
+                            <div className="titre-tableau-deliberations">
+                                <div>
+                                    <h2>Résultats des étudiants</h2>
+                                    <p>
+                                        {obtenirNomSemestre(semestreSelectionne)}
+                                    </p>
+                                </div>
 
-                        <div className="tableau-deliberations-scroll">
+                                <span className="nombre-resultats">
+                                    {listeEtudiants.length} étudiant(s)
+                                </span>
+                            </div>
 
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Étudiant</th>
-                                        <th>Semestre</th>
-                                        <th>Moyenne générale</th>
-                                        <th>Décision</th>
-                                    </tr>
-                                </thead>
+                            <div className="resume-deliberations">
+                                <div>
+                                    <h3>{nombreValides}</h3>
+                                    <p>Étudiants validés</p>
+                                </div>
 
-                                <tbody>
-                                    {etudiants.map(function (etudiant) {
+                                <div>
+                                    <h3>{nombreNonValides}</h3>
+                                    <p>Étudiants non validés</p>
+                                </div>
+                            </div>
 
-                                        const sesSemestres = [];
+                            {listeEtudiants.length === 0 ? (
 
-                                        notes.forEach(function (note) {
+                                <p className="aucun-resultat">
+                                    Aucun résultat disponible pour ce semestre.
+                                </p>
 
-                                            if (
-                                                String(note.etudiant_id) === String(etudiant.id) &&
-                                                !sesSemestres.some(function (id) {
-                                                    return String(id) === String(note.semestre_id);
-                                                })
-                                            ) {
-                                                sesSemestres.push(note.semestre_id);
-                                            }
-                                        });
+                            ) : (
 
-                                        return sesSemestres.map(function (idSemestre) {
+                                <div className="tableau-deliberations-scroll">
 
-                                            const moyenne = calculerMoyenne(
-                                                etudiant.id,
-                                                idSemestre
-                                            );
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Étudiant</th>
+                                                <th>Moyenne générale</th>
+                                                <th>Décision</th>
+                                            </tr>
+                                        </thead>
 
-                                            const decision = obtenirDecision(moyenne);
+                                        <tbody>
+                                            {listeEtudiants.map(function (etudiant) {
 
-                                            return (
-                                                <tr key={etudiant.id + '-' + idSemestre}>
+                                                const moyenne = calculerMoyenne(
+                                                    etudiant.id,
+                                                    semestreSelectionne
+                                                );
 
-                                                    <td className="nom-etudiant-deliberation">
-                                                        {etudiant.nom} {etudiant.prenom}
-                                                    </td>
+                                                const decision = obtenirDecision(moyenne);
 
-                                                    <td>
-                                                        {obtenirNomSemestre(idSemestre)}
-                                                    </td>
+                                                return (
+                                                    <tr key={etudiant.id}>
 
-                                                    <td>
-                                                        {moyenne === null
-                                                            ? '—'
-                                                            : moyenne.toFixed(2) + '/20'}
-                                                    </td>
+                                                        <td className="nom-etudiant-deliberation">
+                                                            {etudiant.nom} {etudiant.prenom}
+                                                        </td>
 
-                                                    <td>
-                                                        <span className={
-                                                            moyenne === null
-                                                                ? 'decision-non-calculee'
-                                                                : moyenne >= 10
+                                                        <td>
+                                                            {moyenne === null
+                                                                ? '—'
+                                                                : moyenne.toFixed(2) + ' / 20'}
+                                                        </td>
+
+                                                        <td>
+                                                            <span className={
+                                                                moyenne >= 10
                                                                     ? 'decision-validee'
                                                                     : 'decision-non-validee'
-                                                        }>
-                                                            {decision}
-                                                        </span>
-                                                    </td>
+                                                            }>
+                                                                {decision}
+                                                            </span>
+                                                        </td>
 
-                                                </tr>
-                                            );
-                                        });
-                                    })}
-                                </tbody>
-                            </table>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            )}
+
+                            <p className="note-deliberations">
+                                Règle appliquée : une moyenne supérieure ou égale à 10/20
+                                permet de valider le semestre.
+                            </p>
 
                         </div>
                     )}
-                </div>
+
+                </>
             )}
 
         </div>
@@ -259,3 +337,4 @@ function Delibrations(props) {
 }
 
 export default Delibrations;
+
