@@ -1,4 +1,3 @@
-
 import React from 'react';
 import './TableauDeBordEtudiant.css';
 import NotificationsEtudiant from './NotificationsEtudiant';
@@ -8,52 +7,117 @@ function TableauDeBordEtudiant(props) {
     return (
         <div className="tableau-bord-etudiant">
 
-            <h1>Espace Étudiant</h1>
 
-            <p className="bienvenue-etudiant">
-                Bienvenue dans votre espace étudiant.
-            </p>
+            <div className="entete-tableau-etudiant">
 
-            <div className="cartes-etudiant">
+                <div>
+                    <h1>Bienvenue dans votre espace étudiant</h1>
 
-                <div
-                    className="carte-etudiant"
-                    onClick={function () {
-                        props.changerPage('Mes notes');
-                    }}
-                >
-                    <h3>📝 Mes notes</h3>
-                    <p>Consulter mes notes</p>
-                    <span>Accéder →</span>
+                    <p>
+                        Consultez vos résultats, vos moyennes et vos bulletins.
+                    </p>
                 </div>
 
-                <div
-                    className="carte-etudiant"
-                    onClick={function () {
-                        props.changerPage('Mes moyennes');
-                    }}
-                >
-                    <h3>📊 Mes moyennes</h3>
-                    <p>Consulter mes moyennes</p>
-                    <span>Accéder →</span>
-                </div>
+                <span className="badge-role">
+                    Étudiant
+                </span>
 
-                <div
-                    className="carte-etudiant"
-                    onClick={function () {
-                        props.changerPage('Mes bulletins');
-                    }}
-                >
-                    <h3>📄 Mes bulletins</h3>
-                    <p>Consulter et télécharger mes bulletins</p>
-                    <span>Accéder →</span>
+            </div>
+
+            <div className="section-cartes-etudiant">
+
+                <h2 className="titre-section-etudiant">
+                    Mon espace académique
+                </h2>
+
+                <div className="cartes-etudiant">
+
+                    <button
+                        type="button"
+                        className="carte-etudiant"
+                        onClick={function () {
+                            props.changerPage('Mes notes');
+                        }}
+                    >
+                        <div className="icone-carte-etudiant">
+                            📝
+                        </div>
+
+                        <h3>Mes notes</h3>
+
+                        <p>
+                            Consulter les notes obtenues dans mes modules.
+                        </p>
+
+                        <span>Consulter mes notes →</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="carte-etudiant"
+                        onClick={function () {
+                            props.changerPage('Mes moyennes');
+                        }}
+                    >
+                        <div className="icone-carte-etudiant">
+                            📊
+                        </div>
+
+                        <h3>Mes moyennes</h3>
+
+                        <p>
+                            Suivre mes moyennes et mes résultats par semestre.
+                        </p>
+
+                        <span>Consulter mes moyennes →</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="carte-etudiant"
+                        onClick={function () {
+                            props.changerPage('Mes bulletins');
+                        }}
+                    >
+                        <div className="icone-carte-etudiant">
+                            📄
+                        </div>
+
+                        <h3>Mes bulletins</h3>
+
+                        <p>
+                            Consulter et télécharger mes bulletins PDF.
+                        </p>
+
+                        <span>Accéder aux bulletins →</span>
+                    </button>
+
                 </div>
 
             </div>
 
             <div className="notifications-tableau-etudiant">
-                <h2>🔔 Notifications récentes</h2>
+
+                <div className="entete-notifications-etudiant">
+
+                    <div>
+                        <h2>Notifications récentes</h2>
+                        <p>Les dernières informations concernant mes résultats.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={function () {
+                            props.changerPage('Notifications');
+                        }}
+                    >
+                        Voir tout →
+                    </button>
+
+                </div>
+
                 <NotificationsEtudiant token={props.token} />
+
             </div>
 
         </div>
@@ -61,4 +125,3 @@ function TableauDeBordEtudiant(props) {
 }
 
 export default TableauDeBordEtudiant;
-

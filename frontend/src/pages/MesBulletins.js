@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import './MesBulletins.css';
 import API_URL from '../api';
@@ -7,6 +8,8 @@ function MesBulletins(props) {
     const [bulletins, setBulletins] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
+    const [message, setMessage] = useState('');
+    const [telechargementId, setTelechargementId] = useState(null);
 
     useEffect(function () {
 
@@ -41,6 +44,10 @@ function MesBulletins(props) {
     }, [props.token]);
 
     async function telechargerBulletin(bulletin) {
+
+        setMessage('');
+        setTelechargementId(bulletin.id);
+
         try {
             const reponse = await fetch(
                 API_URL + '/mes-bulletins/' + bulletin.id + '/pdf',
@@ -57,68 +64,141 @@ function MesBulletins(props) {
             }
 
             const fichier = await reponse.blob();
+
+            if (fichier.type !== 'application/pdf') {
+                throw new Error('Le fichier reçu n’est pas un PDF valide.');
+            }
+
             const url = window.URL.createObjectURL(fichier);
 
             const lien = document.createElement('a');
             lien.href = url;
             lien.download = 'Bulletin_' + bulletin.semestre + '.pdf';
-            lien.click();
 
-            window.URL.revokeObjectURL(url);
+            document.body.appendChild(lien);
+            lien.click();
+            document.body.removeChild(lien);
+
+            window.setTimeout(function () {
+                window.URL.revokeObjectURL(url);
+            }, 1000);
+
+            setMessage('Le téléchargement du bulletin a été lancé.');
 
         } catch (error) {
-            alert(error.message);
+            setMessage(error.message);
+        } finally {
+            setTelechargementId(null);
         }
     }
 
     return (
         <div className="page-bulletins-etudiant">
 
-            <h1>Mes bulletins</h1>
+            <div className="entete-bulletins-etudiant">
+                <div>
+                    <h1>Mes bulletins</h1>
+                    <p>Consultez et téléchargez vos bulletins scolaires.</p>
+                </div>
 
-            <p>Consulter et télécharger vos bulletins.</p>
+                <span className="badge-role">Étudiant</span>
+            </div>
+
+            <div className="resume-bulletins-etudiant">
+
+                <div className="icone-resume-bulletins">
+                    📄
+                </div>
+
+                <div>
+                    <span>Bulletins disponibles</span>
+                    <strong>{bulletins.length}</strong>
+                </div>
+
+            </div>
 
             <div className="tableau-bulletins-etudiant">
 
-                <h2>Liste de mes bulletins</h2>
+                <div className="entete-tableau-bulletins">
+                    <h2>Liste de mes bulletins</h2>
+                    <p>Retrouvez les bulletins disponibles pour chaque semestre.</p>
+                </div>
 
-                {chargement && <p>Chargement des bulletins...</p>}
-
-                {erreur && <p>{erreur}</p>}
-
-                {!chargement && !erreur && bulletins.length === 0 && (
-                    <p>Aucun bulletin disponible pour le moment.</p>
+                {message !== '' && (
+                    <p className="message-bulletins">
+                        {message}
+                    </p>
                 )}
 
-                {!chargement && !erreur && bulletins.length > 0 && (
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Semestre</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                {chargement ? (
 
-                        <tbody>
-                            {bulletins.map(function (bulletin) {
-                                return (
-                                    <tr key={bulletin.id}>
-                                        <td>{bulletin.semestre}</td>
-                                        <td>
-                                            <button
-                                                type="button"
-                                                onClick={function () {
-                                                    telechargerBulletin(bulletin);
-                                                }}
-                                            >
-                                                Télécharger PDF
-                                            </button>
-                                        </td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                    <p className="message-bulletins">
+                        Chargement des bulletins...
+                    </p>
+
+                ) : erreur !== '' ? (
+
+                    <p className="message-erreur-bulletins">
+                        {erreur}
+                    </p>
+
+                ) : bulletins.length === 0 ? (
+
+                    <p className="message-bulletins">
+                        Aucun bulletin disponible pour le moment.
+                    </p>
+
+                ) : (
+
+                    <div className="conteneur-tableau-bulletins">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Semestre</th>
+                                    <th>Document</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {bulletins.map(function (bulletin) {
+                                    return (
+                                        <tr key={bulletin.id}>
+
+                                            <td className="nom-semestre-bulletin">
+                                                {bulletin.semestre}
+                                            </td>
+
+                                            <td>
+                                                <span className="type-document">
+                                                    PDF
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    className="bouton-telecharger"
+                                                    disabled={telechargementId !== null}
+                                                    onClick={function () {
+                                                        telechargerBulletin(bulletin);
+                                                    }}
+                                                >
+                                                    {telechargementId === bulletin.id
+                                                        ? 'Téléchargement...'
+                                                        : '↓ Télécharger'}
+                                                </button>
+                                            </td>
+
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+
+                    </div>
+
                 )}
 
             </div>

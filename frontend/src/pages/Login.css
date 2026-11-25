@@ -1,88 +1,274 @@
+
 .page-login {
     min-height: 100vh;
-    width: 100%;
+    display: flex;
+    background-color: #F8F6FA;
+    font-family: Arial, sans-serif;
+}
+
+.formulaire-login {
+    width: 50%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #F7F3EF;
+    padding: 30px;
     box-sizing: border-box;
-    padding: 20px;
 }
-.formulaire-login {
+
+.carte-login {
     width: 100%;
     max-width: 480px;
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
+    padding: 35px;
     box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(57, 42, 70, 0.10);
 }
-.formulaire-login h2 {
-    color: #493047;
+
+.logo-login {
+    width: 60px;
+    height: 60px;
+    background-color: #E5DDEE;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
     margin-bottom: 20px;
-    text-align: center;
 }
+
 .formulaire-login h1 {
-    color: #493047;
-    text-align: center;
-    margin-bottom: 10px;
+    color: #392A46;
+    font-size: 25px;
+    margin: 0 0 7px;
 }
-.formulaire-login p {
-    color: #92758D;
-    text-align: center;
+
+.sous-titre-login {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
 }
+
+.separateur-login {
+    height: 1px;
+    background-color: #E7E0EC;
+    margin: 25px 0;
+}
+
+.formulaire-login h2 {
+    color: #392A46;
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.description-login {
+    color: #81778A;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
 .onglets-login {
     display: flex;
-    margin-top: 25px;
+    gap: 5px;
+    padding: 5px;
+    background-color: #F8F6FA;
+    border-radius: 9px;
     margin-bottom: 25px;
-    border-bottom: 1px solid #D9C8B9;
 }
+
 .onglets-login button {
     flex: 1;
     padding: 12px 5px;
-    background-color: white;
-    color: #493047;
     border: none;
-    cursor: pointer;
-    font-size: 14px;
-}
-.onglets-login button.actif {
-    color: #92758D;
-    border-bottom: 3px solid #92758D;
-    font-weight: bold;
-}
-.formulaire-login h2 {
-    color: #493047;
-    margin-bottom: 20px;
-}
-.formulaire-login form label {
-    display: block;
-    color: #493047;
-    margin-bottom: 8px;
-}
-.formulaire-login form input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 18px;
-    border: 1px solid #D9C8B9;
     border-radius: 7px;
-    box-sizing: border-box;
+    background: transparent;
+    color: #81778A;
+    font-size: 12px;
+    cursor: pointer;
 }
-.formulaire-login form button {
-    width: 100%;
-    padding: 13px;
-    background-color: #493047;
+
+.onglets-login button:hover {
+    background-color: #E5DDEE;
+}
+
+.onglets-login button.actif {
+    background-color: #735B85;
     color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 16px;
-}
-.formulaire-login form button:hover {
-    background-color: #92758D;
-}
-.onglets-login button.actif {
-    color: #92758D;
-    border-bottom: 3px solid #92758D;
     font-weight: bold;
 }
 
+.champ-login {
+    margin-bottom: 20px;
+}
+
+.champ-login label {
+    display: block;
+    color: #44354F;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.champ-login input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #E7E0EC;
+    border-radius: 8px;
+    background-color: #FCFBFD;
+    outline: none;
+}
+
+.champ-login input:focus {
+    border-color: #735B85;
+    box-shadow: 0 0 0 3px rgba(115, 91, 133, 0.12);
+}
+.erreur-login {
+    color: #B34D5A;
+    background-color: #FCEFF0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+.bouton-login {
+    width: 100%;
+    height: 50px;
+    padding: 14px;
+    background-color: #735B85;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bouton-login:hover {
+    background-color: #554365;
+}
+
+.bouton-login span {
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+.pied-login {
+    color: #A39AAA;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 25px;
+}
+.illustration-login {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #392A46, #735B85);
+    position: relative;
+    overflow: hidden;
+}
+
+.illustration-login::before,
+.illustration-login::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(229, 221, 238, 0.10);
+}
+
+.illustration-login::before {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+}
+
+.illustration-login::after {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    left: -80px;
+}
+
+.contenu-illustration {
+    position: relative;
+    z-index: 1;
+    max-width: 430px;
+    color: white;
+}
+
+.petit-titre-illustration {
+    color: #D9CBE5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.contenu-illustration h2 {
+    font-size: 40px;
+    line-height: 1.3;
+    margin: 25px 0;
+}
+
+.contenu-illustration p {
+    color: #E0D8E8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.illustration-livres {
+    margin-top: 45px;
+    font-size: 65px;
+    letter-spacing: 12px;
+}
+
+
+@media (max-width: 650px) {
+    .page-login {
+        flex-direction: column;
+    }
+
+    .formulaire-login {
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .illustration-login {
+        display: none;
+    }
+}
+.carte-login {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-login {
+    margin-bottom: 12px;
+}
+
+.formulaire-login h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.formulaire-login h2,
+.description-login {
+    text-align: center;
+}
+
+.formulaire-login h2 {
+    margin-top: 35px;
+    margin-bottom: 10px;
+}
+
+.description-login {
+    margin-bottom: 25px;
+}

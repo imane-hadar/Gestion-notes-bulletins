@@ -1,42 +1,193 @@
-.page-deliberations h1 {
-    color: #493047;
-    margin-bottom: 10px;
+
+.page-deliberations {
+    width: 100%;
+    color: #44354F;
+    font-family: Arial, sans-serif;
 }
-.page-deliberations p {
-    color: #493047;
+
+
+.entete-deliberations {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
 }
+
+.entete-deliberations h1 {
+    color: #392A46;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.entete-deliberations p {
+    color: #81778A;
+    margin: 0;
+    font-size: 14px;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
 .tableau-deliberations {
     background-color: white;
     padding: 25px;
-    border-radius: 12px;
-    margin-top: 25px;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(57, 42, 70, 0.05);
 }
-.tableau-deliberations h2 {
-    color: #493047;
-    margin-bottom: 20px;
+
+.titre-tableau-deliberations {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
 }
+
+.titre-tableau-deliberations h2 {
+    color: #392A46;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.titre-tableau-deliberations p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
+}
+
+.nombre-resultats {
+    background-color: #F0EAF5;
+    color: #59446E;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Tableau HTML */
+
+.tableau-deliberations-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E7E0EC;
+    border-radius: 9px;
+}
+
 .tableau-deliberations table {
     width: 100%;
+    min-width: 650px;
     border-collapse: collapse;
 }
-.tableau-deliberations th,
-.tableau-deliberations td {
-    padding: 14px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
+
 .tableau-deliberations th {
-    background-color: #493047;
+    background-color: #392A46;
     color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
 }
+
 .tableau-deliberations td {
-    color: #493047;
+    padding: 15px;
+    color: #44354F;
+    font-size: 13px;
+    border-bottom: 1px solid #E7E0EC;
 }
+
+.tableau-deliberations tbody tr:nth-child(even) {
+    background-color: #FAF8FC;
+}
+
+.tableau-deliberations tbody tr:hover {
+    background-color: #F0EAF5;
+}
+
+.tableau-deliberations tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nom-etudiant-deliberation {
+    font-weight: 600;
+    color: #392A46;
+}
+
+
+.decision-validee,
+.decision-non-validee,
+.decision-non-calculee {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
 .decision-validee {
-    color: #26734D;
-    font-weight: bold;
+    background-color: #E5DDEE;
+    color: #59446E;
 }
+
 .decision-non-validee {
-    color: #B04444;
-    font-weight: bold;
+    background-color: #F9E8EA;
+    color: #B34D5A;
+}
+
+.decision-non-calculee {
+    background-color: #F0EDF2;
+    color: #81778A;
+}
+
+.chargement-deliberations,
+.aucun-resultat {
+    color: #81778A;
+    padding: 20px 0;
+}
+
+.erreur-deliberations {
+    background-color: #F9E8EA;
+    color: #B34D5A;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.note-deliberations {
+    margin-top: 18px;
+    color: #81778A;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .entete-deliberations {
+        align-items: flex-start;
+    }
+
+    .entete-deliberations h1 {
+        font-size: 23px;
+    }
+
+    .tableau-deliberations {
+        padding: 15px;
+    }
+
+    .titre-tableau-deliberations {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

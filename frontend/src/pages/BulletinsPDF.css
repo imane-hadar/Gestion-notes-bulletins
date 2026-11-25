@@ -1,45 +1,225 @@
-.page-bulletins h1 {
-    color: #493047;
-    margin-bottom: 10px;
+
+.page-bulletins {
+    width: 100%;
+    color: #44354F;
+    font-family: Arial, sans-serif;
 }
-.page-bulletins p {
-    color: #493047;
+
+
+.entete-bulletins {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.entete-bulletins h1 {
+    color: #392A46;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.entete-bulletins p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.message-bulletin {
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.message-bulletin.succes {
+    background-color: #E5DDEE;
+    color: #59446E;
+}
+
+.message-bulletin.erreur,
+.erreur-bulletins {
+    background-color: #F9E8EA;
+    color: #B34D5A;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
 }
 .liste-bulletins {
     background-color: white;
     padding: 25px;
-    border-radius: 12px;
-    margin-top: 25px;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(57, 42, 70, 0.05);
 }
-.liste-bulletins h2 {
-    color: #493047;
-    margin-bottom: 20px;
+
+.titre-liste-bulletins {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
 }
+
+.titre-liste-bulletins h2 {
+    color: #392A46;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.titre-liste-bulletins p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
+}
+
+.nombre-bulletins {
+    background-color: #F0EAF5;
+    color: #59446E;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.recherche-bulletins {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
+    padding: 0 14px;
+    margin-bottom: 22px;
+    border: 1px solid #E7E0EC;
+    border-radius: 8px;
+    background-color: #FAF8FC;
+}
+
+.icone-recherche {
+    color: #81778A;
+    font-size: 22px;
+}
+
+.recherche-bulletins input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #44354F;
+    font-size: 13px;
+}
+
+.recherche-bulletins:focus-within {
+    border-color: #BBA9CC;
+}
+
+
+.tableau-bulletins-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E7E0EC;
+    border-radius: 9px;
+}
+
 .liste-bulletins table {
     width: 100%;
+    min-width: 650px;
     border-collapse: collapse;
 }
-.liste-bulletins th,
-.liste-bulletins td {
-    padding: 14px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
+
 .liste-bulletins th {
-    background-color: #493047;
+    background-color: #392A46;
     color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
 }
+
 .liste-bulletins td {
-    color: #493047;
+    padding: 14px 15px;
+    color: #44354F;
+    font-size: 13px;
+    border-bottom: 1px solid #E7E0EC;
 }
-.liste-bulletins button {
-    background-color: #493047;
+
+.liste-bulletins tbody tr:nth-child(even) {
+    background-color: #FAF8FC;
+}
+
+.liste-bulletins tbody tr:hover {
+    background-color: #F0EAF5;
+}
+
+.liste-bulletins tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nom-bulletin {
+    color: #392A46;
+    font-weight: 600;
+}
+.bouton-generer-pdf {
+    background-color: #735B85;
     color: white;
     border: none;
     padding: 10px 15px;
     border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
 }
-.liste-bulletins button:hover {
-    background-color: #92758D;
+
+.bouton-generer-pdf:hover:not(:disabled) {
+    background-color: #554365;
+}
+
+.bouton-generer-pdf:disabled {
+    background-color: #BBA9CC;
+    cursor: not-allowed;
+}
+
+
+.chargement-bulletins,
+.aucun-bulletin {
+    color: #81778A;
+    padding: 20px 0;
+    font-size: 14px;
+}
+@media screen and (max-width: 600px) {
+
+    .entete-bulletins {
+        align-items: flex-start;
+    }
+
+    .entete-bulletins h1 {
+        font-size: 23px;
+    }
+
+    .liste-bulletins {
+        padding: 15px;
+    }
+
+    .titre-liste-bulletins {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .recherche-bulletins {
+        max-width: 100%;
+    }
 }

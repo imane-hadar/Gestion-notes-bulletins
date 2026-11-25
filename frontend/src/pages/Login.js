@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import './Login.css';
 import API_URL from '../api';
+
 function Login(props) {
 
     const [email, setEmail] = useState('');
@@ -11,7 +12,6 @@ function Login(props) {
 
     async function seConnecter(event) {
         event.preventDefault();
-
         setErreur('');
 
         try {
@@ -22,16 +22,16 @@ function Login(props) {
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                email: email,
-                password: password,
-                role: role 
+                    email: email,
+                    password: password,
+                    role: role
                 })
             });
 
             const donnees = await reponse.json();
 
             if (!reponse.ok) {
-                setErreur(donnees.message || 'Identifiants incorrects');
+                setErreur(donnees.message || 'Identifiants incorrects.');
                 return;
             }
 
@@ -44,83 +44,125 @@ function Login(props) {
 
     return (
         <div className="page-login">
+
             <div className="formulaire-login">
+                 <div className="carte-login">
 
-                <h1>Gestion des notes et bulletins</h1>
+                <h2>Bienvenue !</h2>
 
-                <h2>Connexion</h2>
+                <p className="description-login">
+                    Connectez-vous à votre espace personnel.
+                </p>
+
                 <div className="onglets-login">
 
-    <button
-        type="button"
-        className={role === 'administrateur' ? 'actif' : ''}
-        onClick={function () {
-            setRole('administrateur');
-        }}
-    >
-        Administrateur
-    </button>
+                    <button
+                        type="button"
+                        className={role === 'administrateur' ? 'actif' : ''}
+                        onClick={function () {
+                            setRole('administrateur');
+                            setErreur('');
+                        }}
+                    >
+                        Administrateur
+                    </button>
 
-    <button
-        type="button"
-        className={role === 'enseignant' ? 'actif' : ''}
-        onClick={function () {
-            setRole('enseignant');
-        }}
-    >
-        Enseignant
-    </button>
+                    <button
+                        type="button"
+                        className={role === 'enseignant' ? 'actif' : ''}
+                        onClick={function () {
+                            setRole('enseignant');
+                            setErreur('');
+                        }}
+                    >
+                        Enseignant
+                    </button>
 
-    <button
-        type="button"
-        className={role === 'etudiant' ? 'actif' : ''}
-        onClick={function () {
-            setRole('etudiant');
-        }}
-    >
-        Étudiant
-    </button>
+                    <button
+                        type="button"
+                        className={role === 'etudiant' ? 'actif' : ''}
+                        onClick={function () {
+                            setRole('etudiant');
+                            setErreur('');
+                        }}
+                    >
+                        Étudiant
+                    </button>
 
-</div>
+                </div>
 
                 <form onSubmit={seConnecter}>
 
-                    <label>Adresse Gmail</label>
+                    <div className="champ-login">
+                        <label htmlFor="email-login">Adresse e-mail</label>
+                        <input
+                            id="email-login"
+                            type="email"
+                            value={email}
+                            onChange={function (event) {
+                                setEmail(event.target.value);
+                            }}
+                            placeholder="exemple@email.com"
+                            required
+                        />
+                    </div>
+                    
 
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={function(event) {
-                            setEmail(event.target.value);
-                        }}
-                        placeholder="Votre adresse Gmail"
-                        required
-                    />
+                    <div className="champ-login">
+                        <label htmlFor="password-login">Mot de passe</label>
+                        <input
+                            id="password-login"
+                            type="password"
+                            value={password}
+                            onChange={function (event) {
+                                setPassword(event.target.value);
+                            }}
+                            placeholder="Votre mot de passe"
+                            required
+                        />
+                    </div>
 
-                    <label>Mot de passe</label>
+                    {erreur !== '' && (
+                        <div className="erreur-login">
+                            ⚠ {erreur}
+                        </div>
+                    )}
 
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={function(event) {
-                            setPassword(event.target.value);
-                        }}
-                        placeholder="Votre mot de passe"
-                        required
-                    />
-
-                    <button type="submit">
-                        Se connecter
+                    <button type="submit" className="bouton-login">
+                        Se connecter <span>→</span>
                     </button>
 
-                    {erreur !== '' && <p>{erreur}</p>}
-
                 </form>
+                </div>
+
 
             </div>
+
+            <div className="illustration-login">
+
+                <div className="contenu-illustration">
+                    <span className="petit-titre-illustration">
+                        ESPACE ACADÉMIQUE
+                    </span>
+
+                    <h2>
+                        Votre réussite,
+                        <br />
+                        notre priorité.
+                    </h2>
+
+                    <p>
+                        Consultez vos résultats, suivez vos moyennes
+                        et accédez facilement à vos bulletins.
+                    </p>
+                </div>
+
+            </div>
+
         </div>
     );
 }
 
 export default Login;
+
 

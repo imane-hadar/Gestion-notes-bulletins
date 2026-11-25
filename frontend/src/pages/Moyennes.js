@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import './Moyennes.css';
 import API_URL from '../api';
@@ -8,10 +9,13 @@ function Moyennes(props) {
     const [notes, setNotes] = useState([]);
     const [etudiants, setEtudiants] = useState([]);
     const [modules, setModules] = useState([]);
+    const [semestres, setSemestres] = useState([]);
+
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
 
     useEffect(function () {
+
         Promise.all([
             fetch(API_URL + '/notes', {
                 headers: {
@@ -30,44 +34,58 @@ function Moyennes(props) {
                     'Accept': 'application/json',
                     'Authorization': 'Bearer ' + props.token
                 }
+            }),
+            fetch(API_URL + '/semestres', {
+                headers: {
+                    'Accept': 'application/json',
+                    'Authorization': 'Bearer ' + props.token
+                }
             })
         ])
         .then(function (reponses) {
-            if (!reponses[0].ok || !reponses[1].ok || !reponses[2].ok) {
+
+            if (reponses.some(function (response) {
+                return !response.ok;
+            })) {
                 throw new Error('Impossible de charger les données.');
             }
 
-            return Promise.all([
-                reponses[0].json(),
-                reponses[1].json(),
-                reponses[2].json()
-            ]);
+            return Promise.all(reponses.map(function (response) {
+                return response.json();
+            }));
+
         })
         .then(function (donnees) {
+
             setNotes(donnees[0]);
             setEtudiants(donnees[1]);
             setModules(donnees[2]);
+            setSemestres(donnees[3]);
+
             setChargement(false);
         })
         .catch(function (error) {
+
             setErreur(error.message);
             setChargement(false);
+
         });
+
     }, [props.token]);
 
     function obtenirNomEtudiant(id) {
+
         const etudiant = etudiants.find(function (e) {
             return e.id === id;
         });
 
-        if (etudiant) {
-            return etudiant.nom + ' ' + etudiant.prenom;
-        }
-
-        return 'Étudiant inconnu';
+        return etudiant
+            ? etudiant.nom + ' ' + etudiant.prenom
+            : 'Étudiant inconnu';
     }
 
     function obtenirNomModule(id) {
+
         const module = modules.find(function (m) {
             return m.id === id;
         });
@@ -76,11 +94,21 @@ function Moyennes(props) {
     }
 
     function obtenirCoefficient(id) {
+
         const module = modules.find(function (m) {
             return m.id === id;
         });
 
         return module ? Number(module.coefficient) : 1;
+    }
+
+    function obtenirNomSemestre(id) {
+
+        const semestre = semestres.find(function (s) {
+            return s.id === id;
+        });
+
+        return semestre ? semestre.nom : 'Semestre ' + id;
     }
 
     function calculerMoyenne(idEtudiant, idSemestre) {
@@ -98,10 +126,12 @@ function Moyennes(props) {
         let totalCoefficients = 0;
 
         notesEtudiant.forEach(function (note) {
+
             const coefficient = obtenirCoefficient(note.module_id);
 
             total += Number(note.note) * coefficient;
             totalCoefficients += coefficient;
+
         });
 
         if (totalCoefficients === 0) {
@@ -112,68 +142,124 @@ function Moyennes(props) {
     }
 
     function obtenirSemestresEtudiant(idEtudiant) {
-        const semestres = [];
+
+        const listeSemestres = [];
 
         notes.forEach(function (note) {
-            if (note.etudiant_id === idEtudiant &&
-                !semestres.includes(note.semestre_id)) {
-                semestres.push(note.semestre_id);
+
+            if (
+                note.etudiant_id === idEtudiant &&
+                !listeSemestres.includes(note.semestre_id)
+            ) {
+                listeSemestres.push(note.semestre_id);
             }
+
         });
 
-        return semestres;
+        return listeSemestres;
     }
 
     return (
+
         <div className="page-moyennes">
 
-            <h1>Calcul des moyennes</h1>
-            <p>Consulter les notes et les moyennes des étudiants.</p>
+            <div className="entete-moyennes">
+                <div>
+                    <h1>Calcul des moyennes</h1>
+                    <p>Consulter les notes et les moyennes des étudiants.</p>
+                </div>
 
-            {chargement && <p>Chargement des données...</p>}
+                <span className="badge-role">Enseignant</span>
+            </div>
+
+            {chargement && (
+                <p className="chargement-moyennes">
+                    Chargement des données...
+                </p>
+            )}
 
             {erreur && (
                 <p className="erreur-moyennes">{erreur}</p>
             )}
 
             {!chargement && !erreur && (
+
                 <>
+
+                    <div className="resume-moyennes">
+
+                        <div className="icone-resume-moyennes">📊</div>
+
+                        <div>
+                            <h3>{notes.length}</h3>
+                            <p>Notes enregistrées</p>
+                        </div>
+
+                    </div>
+
                     <div className="tableau-moyennes">
 
                         <h2>Liste des notes</h2>
 
                         {notes.length === 0 ? (
-                            <p>Aucune note enregistrée.</p>
-                        ) : (
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Étudiant</th>
-                                        <th>Module</th>
-                                        <th>Coefficient</th>
-                                        <th>Note</th>
-                                    </tr>
-                                </thead>
 
-                                <tbody>
-                                    {notes.map(function (note) {
-                                        return (
-                                            <tr key={note.id}>
-                                                <td>
-                                                    {obtenirNomEtudiant(note.etudiant_id)}
-                                                </td>
-                                                <td>
-                                                    {obtenirNomModule(note.module_id)}
-                                                </td>
-                                                <td>
-                                                    {obtenirCoefficient(note.module_id)}
-                                                </td>
-                                                <td>{note.note}/20</td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
+                            <p className="aucune-moyenne">
+                                Aucune note enregistrée.
+                            </p>
+
+                        ) : (
+
+                            <div className="table-moyennes">
+
+                                <table>
+
+                                    <thead>
+                                        <tr>
+                                            <th>Étudiant</th>
+                                            <th>Module</th>
+                                            <th>Coefficient</th>
+                                            <th>Note / 20</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        {notes.map(function (note) {
+
+                                            return (
+
+                                                <tr key={note.id}>
+
+                                                    <td>
+                                                        {obtenirNomEtudiant(note.etudiant_id)}
+                                                    </td>
+
+                                                    <td>
+                                                        {obtenirNomModule(note.module_id)}
+                                                    </td>
+
+                                                    <td>
+                                                        {obtenirCoefficient(note.module_id)}
+                                                    </td>
+
+                                                    <td>
+                                                        <span className="note-moyenne">
+                                                            {note.note} / 20
+                                                        </span>
+                                                    </td>
+
+                                                </tr>
+
+                                            );
+
+                                        })}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
                         )}
 
                     </div>
@@ -182,48 +268,90 @@ function Moyennes(props) {
 
                         <h2>Moyenne par étudiant et par semestre</h2>
 
-                        {etudiants.map(function (etudiant) {
-                            const semestres = obtenirSemestresEtudiant(etudiant.id);
+                        <div className="conteneur-cartes-moyennes">
 
-                            if (semestres.length === 0) {
-                                return null;
-                            }
+                            {etudiants.map(function (etudiant) {
 
-                            return semestres.map(function (idSemestre) {
-                                return (
-                                    <div
-                                        className="carte-moyenne"
-                                        key={etudiant.id + '-' + idSemestre}
-                                    >
-                                        <h3>
-                                            {etudiant.nom} {etudiant.prenom}
-                                        </h3>
+                                const listeSemestres =
+                                    obtenirSemestresEtudiant(etudiant.id);
 
-                                        <p>Semestre : {idSemestre}</p>
+                                if (listeSemestres.length === 0) {
+                                    return null;
+                                }
 
-                                        <p>
-                                            Moyenne :
-                                            <strong>
-                                                {' '}
-                                                {calculerMoyenne(
-                                                    etudiant.id,
-                                                    idSemestre
-                                                )}/20
-                                            </strong>
-                                        </p>
-                                    </div>
-                                );
-                            });
-                        })}
+                                return listeSemestres.map(function (idSemestre) {
+
+                                    const moyenne = Number(
+                                        calculerMoyenne(etudiant.id, idSemestre)
+                                    );
+
+                                    return (
+
+                                        <div
+                                            className="carte-moyenne"
+                                            key={etudiant.id + '-' + idSemestre}
+                                        >
+
+                                            <div className="entete-carte-moyenne">
+                                                <div className="icone-etudiant-moyenne">
+                                                    👤
+                                                </div>
+
+                                                <div>
+                                                    <h3>
+                                                        {etudiant.nom} {etudiant.prenom}
+                                                    </h3>
+
+                                                    <p>
+                                                        {obtenirNomSemestre(idSemestre)}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="resultat-moyenne">
+                                                <span>Moyenne générale</span>
+
+                                                <strong className={
+                                                    moyenne >= 10
+                                                        ? 'moyenne-admise'
+                                                        : 'moyenne-faible'
+                                                }>
+                                                    {moyenne.toFixed(2)} / 20
+                                                </strong>
+                                            </div>
+
+                                            <div className="barre-moyenne">
+                                                <div
+                                                    className="progression-moyenne"
+                                                    style={{
+                                                        width: Math.min(
+                                                            Math.max(moyenne, 0),
+                                                            20
+                                                        ) / 20 * 100 + '%'
+                                                    }}
+                                                ></div>
+                                            </div>
+
+                                        </div>
+
+                                    );
+
+                                });
+
+                            })}
+
+                        </div>
 
                     </div>
+
                 </>
+
             )}
 
         </div>
+
     );
+
 }
 
 export default Moyennes;
-
-

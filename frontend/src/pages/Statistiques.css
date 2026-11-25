@@ -1,75 +1,197 @@
+
 .statistiques {
-  padding: 30px;
+    width: 100%;
+    color: #44354F;
 }
-.statistiques h1 {
-  color: #333;
-  margin-bottom: 35px;
+
+.entete-statistiques {
+    margin-bottom: 30px;
 }
-.cercles-statistiques {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-bottom: 45px;
+
+.entete-statistiques h1 {
+    color: #392A46;
+    font-size: 27px;
+    margin-bottom: 8px;
 }
-.cercle {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: white;
+
+.entete-statistiques p {
+    color: #81778A;
+    font-size: 14px;
 }
-.cercle h2 {
-  font-size: 30px;
-  margin: 0;
+
+.cartes-statistiques {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
 }
-.cercle p {
-  margin-top: 8px;
+
+.carte-statistique {
+    background: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 4px 12px rgba(57, 42, 70, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
-.violet {
-  background-color: #8B72C5;
+
+.carte-statistique:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(57, 42, 70, 0.09);
 }
-.bleu {
-  background-color: #5599C8;
+
+.information-carte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
-.vert {
-  background-color: #55A786;
+
+.nom-statistique {
+    color: #81778A;
+    font-size: 14px;
+    font-weight: 500;
 }
-.orange {
-  background-color: #D5A04D;
+
+.nombre-statistique {
+    color: #392A46;
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 15px;
 }
+
+.icone-statistique {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.icone-etudiants {
+    background: #EDE5F4;
+}
+
+.icone-enseignants {
+    background: #E5EAF4;
+}
+
+.icone-modules {
+    background: #E5F0EB;
+}
+
+.icone-semestres {
+    background: #F5EBDD;
+}
+
+.section-resultats {
+    background: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(57, 42, 70, 0.04);
+}
+
 .titre-resultats {
-  margin-bottom: 25px;
+    color: #392A46;
+    font-size: 20px;
+    margin-bottom: 12px;
 }
-.graphique {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  flex-wrap: wrap;
+
+.description-resultats {
+    color: #81778A;
+    font-size: 14px;
+    line-height: 1.7;
 }
-.cercle-resultats {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+.message-erreur {
+    color: #963B49;
+    background: #FCEBED;
+    border: 1px solid #F1C9CF;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
-.centre-cercle {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background-color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 25px;
-  font-weight: bold;
+
+@media (max-width: 1000px) {
+    .cartes-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
-.legende p {
-  font-size: 17px;
-  margin: 15px 0;
+
+@media (max-width: 550px) {
+    .cartes-statistiques {
+        grid-template-columns: 1fr;
+    }
+
+    .section-resultats {
+        padding: 18px;
+    }
 }
+
+.contenu-resultats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.graphique-resultats {
+    width: 100%;
+    max-width: 420px;
+    height: 300px;
+}
+
+.details-resultats {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.detail-resultat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.point-admis,
+.point-non-admis {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.point-admis {
+    background: #735B85;
+}
+
+.point-non-admis {
+    background: #D8C9E5;
+}
+
+.detail-resultat h3 {
+    margin: 0 0 5px;
+    color: #44354F;
+}
+
+.detail-resultat p {
+    margin: 0 0 5px;
+    color: #81778A;
+}
+
+.detail-resultat strong {
+    color: #735B85;
+    font-size: 20px;
+}
+
+.detail-non-evalues {
+    color: #81778A;
+    padding-top: 12px;
+    border-top: 1px solid #E5DDEE;
+}
+

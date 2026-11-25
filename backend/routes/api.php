@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EtudiantController;
@@ -10,6 +9,8 @@ use App\Http\Controllers\BulletinController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\FiliereController;
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -48,16 +49,13 @@ Route::get('/semestres/{id}', [SemestreController::class, 'show']);
 Route::put('/semestres/{id}', [SemestreController::class, 'update']);
 
 Route::delete('/semestres/{id}', [SemestreController::class, 'destroy']);
-
-Route::get('/notes',[NoteController::class,'index']);
-
-Route::post('/notes',[NoteController::class,'store']);
-
-Route::get('/notes/{id}',[NoteController::class,'show']);
-
-Route::put('/notes/{id}',[NoteController::class,'update']);
-
-Route::delete('/notes/{id}', [NoteController::class, 'destroy']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/notes', [NoteController::class, 'index']);
+    Route::post('/notes', [NoteController::class, 'store']);
+    Route::get('/notes/{id}', [NoteController::class, 'show']);
+    Route::put('/notes/{id}', [NoteController::class, 'update']);
+    Route::delete('/notes/{id}', [NoteController::class, 'destroy']);
+});
 
 Route::get('/mes-bulletins', [BulletinController::class, 'mesBulletins'])
     ->middleware('auth:sanctum');
@@ -70,8 +68,6 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum');
 
-Route::post('/users', [UserController::class, 'store'])
-    ->middleware(['auth:sanctum', 'admin']);
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/users', [UserController::class, 'index']);
@@ -79,6 +75,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/users/{id}', [UserController::class, 'show']);
     Route::put('/users/{id}', [UserController::class, 'update']);
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
+    Route::put('/users/{id}/modules', [UserController::class, 'affecterModules']);
 });    
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -100,4 +97,20 @@ Route::get('/mes-moyennes', [NoteController::class, 'mesMoyennes'])
     ->middleware('auth:sanctum');    
 
 Route::get('/mes-bulletins/{semestreId}/pdf', [BulletinController::class, 'monBulletin'])
+    ->middleware('auth:sanctum');
+
+
+Route::get('/filieres', [FiliereController::class, 'index']);
+
+Route::post('/filieres', [FiliereController::class, 'store']);
+
+Route::put('/filieres/{id}', [FiliereController::class, 'update']);
+
+Route::delete('/filieres/{id}', [FiliereController::class, 'destroy']); 
+
+Route::put('/filieres/{id}/modules', [FiliereController::class, 'associerModules']);
+
+Route::get('/statistiques/admissions', [NoteController::class, 'statistiquesAdmissions']);
+
+Route::get('/mes-modules', [UserController::class, 'mesModules'])
     ->middleware('auth:sanctum');

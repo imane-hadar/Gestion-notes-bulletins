@@ -15,6 +15,8 @@ function GestionModule(props) {
 
     const [semestres, setSemestres] = useState([]);
     const [modules, setModules] = useState([]);
+    const [enseignants, setEnseignants] = useState([]);
+    const [enseignantsSelectionnes, setEnseignantsSelectionnes] = useState([]);
 
     const [codeEnModification, setCodeEnModification] = useState('');
 
@@ -34,17 +36,43 @@ function GestionModule(props) {
             return response.json();
         })
         .then(function (data) {
-            if (Array.isArray(data)) {
-                setSemestres(data);
-            } else {
-                setSemestres([]);
-            }
+            setSemestres(Array.isArray(data) ? data : []);
         })
         .catch(function (error) {
             console.log('Erreur semestres :', error);
         });
 
     }, [props.token]);
+
+    useEffect(function () {
+
+        fetch(API_URL + '/users', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+                'Authorization': 'Bearer ' + props.token
+            }
+        })
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('Erreur lors du chargement des enseignants');
+            }
+            return response.json();
+        })
+        .then(function (donnees) {
+
+            const liste = donnees.filter(function (user) {
+                return user.role === 'enseignant';
+            });
+
+            setEnseignants(liste);
+        })
+        .catch(function (error) {
+            console.log('Erreur enseignants :', error);
+        });
+
+    }, [props.token]);
+
     useEffect(function () {
 
         fetch(API_URL + '/modules', {
@@ -63,14 +91,17 @@ function GestionModule(props) {
         .then(function (donnees) {
 
             const liste = donnees.map(function (module) {
+
                 return {
                     id: module.id,
                     code: module.code,
                     intitule: module.nom,
                     coefficient: module.coefficient,
                     semestre_id: module.semestre_id,
-                    semestre: module.semestre ? module.semestre.nom : ''
+                    semestre: module.semestre ? module.semestre.nom : '',
+                    enseignants: module.enseignants || []
                 };
+
             });
 
             setModules(liste);
@@ -80,6 +111,7 @@ function GestionModule(props) {
         });
 
     }, [props.token]);
+
     function preparerModification(module) {
 
         setCode(module.code);
@@ -87,9 +119,37 @@ function GestionModule(props) {
         setCoefficient(module.coefficient);
         setSemestre(String(module.semestre_id || ''));
 
+        const idsEnseignants = module.enseignants.map(function (enseignant) {
+            return String(enseignant.id);
+        });
+
+        setEnseignantsSelectionnes(idsEnseignants);
+
         setCodeEnModification(module.code);
         setAfficherFormulaire(true);
     }
+
+    function changerEnseignant(id) {
+
+        const idTexte = String(id);
+
+        if (enseignantsSelectionnes.includes(idTexte)) {
+
+            setEnseignantsSelectionnes(
+                enseignantsSelectionnes.filter(function (ancienId) {
+                    return ancienId !== idTexte;
+                })
+            );
+
+        } else {
+
+            setEnseignantsSelectionnes(
+                enseignantsSelectionnes.concat(idTexte)
+            );
+
+        }
+    }
+
     function ajouterModule(e) {
 
         e.preventDefault();
@@ -98,11 +158,15 @@ function GestionModule(props) {
             nom: intitule,
             code: code,
             coefficient: Number(coefficient),
-            semestre_id: Number(semestre)
+            semestre_id: Number(semestre),
+            enseignants: enseignantsSelectionnes.map(function (id) {
+                return Number(id);
+            })
         };
 
         let url = API_URL + '/modules';
         let methode = 'POST';
+
         if (codeEnModification !== '') {
 
             const moduleAModifier = modules.find(function (module) {
@@ -113,7 +177,7 @@ function GestionModule(props) {
                 return;
             }
 
-            url = API_URL + '/modules' + moduleAModifier.id;
+            url = API_URL + '/modules/' + moduleAModifier.id;
             methode = 'PUT';
         }
 
@@ -138,18 +202,16 @@ function GestionModule(props) {
         })
         .then(function (donnees) {
 
-            const semestreChoisi = semestres.find(function (s) {
-                return String(s.id) === String(donnees.semestre_id);
-            });
-
             const moduleReact = {
                 id: donnees.id,
                 code: donnees.code,
                 intitule: donnees.nom,
                 coefficient: donnees.coefficient,
                 semestre_id: donnees.semestre_id,
-                semestre: semestreChoisi ? semestreChoisi.nom : ''
+                semestre: donnees.semestre ? donnees.semestre.nom : '',
+                enseignants: donnees.enseignants || []
             };
+
             if (codeEnModification !== '') {
 
                 const nouvelleListe = modules.map(function (module) {
@@ -164,21 +226,30 @@ function GestionModule(props) {
                 setModules(nouvelleListe);
 
             } else {
+
                 setModules(modules.concat(moduleReact));
+
             }
+
             setCode('');
             setIntitule('');
             setCoefficient('');
             setSemestre('');
+            setEnseignantsSelectionnes([]);
 
             setCodeEnModification('');
             setAfficherFormulaire(false);
 
         })
         .catch(function (erreur) {
+
             console.log('Erreur enregistrement :', erreur);
+
+            alert('Erreur lors de l’ajout ou de la modification du module. Vérifie la console.');
+
         });
     }
+
     function supprimerModule(code) {
 
         const moduleASupprimer = modules.find(function (module) {
@@ -189,7 +260,7 @@ function GestionModule(props) {
             return;
         }
 
-        fetch(API_URL + '/modules' + moduleASupprimer.id, {
+        fetch(API_URL + '/modules/' + moduleASupprimer.id, {
             method: 'DELETE',
             headers: {
                 'Accept': 'application/json',
@@ -216,6 +287,7 @@ function GestionModule(props) {
             console.log('Erreur suppression :', erreur);
         });
     }
+
     const modulesFiltres = modules.filter(function (module) {
 
         const texte = recherche.toLowerCase();
@@ -227,6 +299,7 @@ function GestionModule(props) {
             module.semestre.toLowerCase().includes(texte)
         );
     });
+
     return (
 
         <div className="page-modules">
@@ -246,6 +319,7 @@ function GestionModule(props) {
                         setIntitule('');
                         setCoefficient('');
                         setSemestre('');
+                        setEnseignantsSelectionnes([]);
                         setCodeEnModification('');
                         setAfficherFormulaire(true);
                     }}
@@ -254,6 +328,7 @@ function GestionModule(props) {
                 </button>
 
             </div>
+
             {afficherFormulaire && (
 
                 <form className="form-module" onSubmit={ajouterModule}>
@@ -276,7 +351,6 @@ function GestionModule(props) {
                         required
                     />
 
-
                     <label>Intitulé</label>
 
                     <input
@@ -289,7 +363,6 @@ function GestionModule(props) {
                         required
                     />
 
-
                     <label>Coefficient</label>
 
                     <input
@@ -301,7 +374,6 @@ function GestionModule(props) {
                         }}
                         required
                     />
-
 
                     <label>Semestre</label>
 
@@ -329,31 +401,71 @@ function GestionModule(props) {
 
                     </select>
 
-<div className="actions-module">
+                    <label>Enseignants responsables</label>
 
-    <button
-        type="submit"
-        className="bouton-ajouter"
-    >
-        Enregistrer
-    </button>
+                    <div className="liste-enseignants">
 
-    <button
-        type="button"
-        className="bouton-annuler"
-        onClick={function () {
-            setAfficherFormulaire(false);
-            setCodeEnModification('');
-        }}
-    >
-        Annuler
-    </button>
+                        {enseignants.length === 0 && (
+                            <p>Aucun enseignant enregistré.</p>
+                        )}
 
-</div>
+                        {enseignants.map(function (enseignant) {
+
+                            return (
+
+                                <label
+                                    key={enseignant.id}
+                                    className="case-enseignant"
+                                >
+
+                                    <input
+                                        type="checkbox"
+                                        className="input-enseignant"
+                                        checked={enseignantsSelectionnes.includes(
+                                            String(enseignant.id)
+                                        )}
+                                        onChange={function () {
+                                            changerEnseignant(enseignant.id);
+                                        }}
+                                    />
+
+                                    <span>{enseignant.name}</span>
+
+                                </label>
+
+                            );
+
+                        })}
+
+                    </div>
+
+                    <div className="actions-module">
+
+                        <button
+                            type="submit"
+                            className="bouton-ajouter"
+                        >
+                            Enregistrer
+                        </button>
+
+                        <button
+                            type="button"
+                            className="bouton-annuler"
+                            onClick={function () {
+                                setAfficherFormulaire(false);
+                                setCodeEnModification('');
+                                setEnseignantsSelectionnes([]);
+                            }}
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
 
                 </form>
 
             )}
+
             <input
                 type="text"
                 className="champ-recherche"
@@ -363,6 +475,7 @@ function GestionModule(props) {
                     setRecherche(e.target.value);
                 }}
             />
+
             <div className="table-modules">
 
                 <table>
@@ -373,34 +486,32 @@ function GestionModule(props) {
                             <th>Intitulé</th>
                             <th>Coefficient</th>
                             <th>Semestre</th>
+                            <th>Enseignants</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
-
 
                     <tbody>
 
                         {modules.length === 0 && (
 
                             <tr>
-                                <td colSpan="5">
+                                <td colSpan="6">
                                     Aucun module enregistré.
                                 </td>
                             </tr>
 
                         )}
 
-
                         {modules.length > 0 && modulesFiltres.length === 0 && (
 
                             <tr>
-                                <td colSpan="5">
+                                <td colSpan="6">
                                     Aucun module ne correspond à votre recherche.
                                 </td>
                             </tr>
 
                         )}
-
 
                         {modulesFiltres.map(function (module) {
 
@@ -409,14 +520,20 @@ function GestionModule(props) {
                                 <tr key={module.id}>
 
                                     <td>{module.code}</td>
-
                                     <td>{module.intitule}</td>
-
                                     <td>{module.coefficient}</td>
-
                                     <td>{module.semestre || 'Non défini'}</td>
 
                                     <td>
+                                        {module.enseignants.length > 0
+                                            ? module.enseignants.map(function (enseignant) {
+                                                return enseignant.name;
+                                            }).join(', ')
+                                            : 'Aucun enseignant'}
+                                    </td>
+
+                                    <td>
+
                                         <button
                                             type="button"
                                             className="bouton-modifier"
@@ -457,4 +574,5 @@ function GestionModule(props) {
 }
 
 export default GestionModule;
+
 

@@ -1,35 +1,201 @@
-.page-moyennes-etudiant h1 {
-    color: #493047;
-    margin-bottom: 10px;
+.page-moyennes-etudiant {
+    width: 100%;
+    color: #44354F;
+    font-family: Arial, sans-serif;
 }
-.page-moyennes-etudiant p {
-    color: #493047;
+
+.entete-moyennes-etudiant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
 }
+
+.entete-moyennes-etudiant h1 {
+    color: #392A46;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.entete-moyennes-etudiant p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.resume-moyennes-etudiant {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 25px;
+    max-width: 300px;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.04);
+}
+
+.icone-resume-moyennes {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background-color: #E5DDEE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.resume-moyennes-etudiant span {
+    display: block;
+    color: #81778A;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.resume-moyennes-etudiant strong {
+    color: #735B85;
+    font-size: 25px;
+}
+
 .tableau-moyennes-etudiant {
     background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 25px;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.04);
 }
-.tableau-moyennes-etudiant h2 {
-    color: #493047;
+
+.entete-tableau-moyennes {
     margin-bottom: 20px;
 }
+
+.entete-tableau-moyennes h2 {
+    color: #392A46;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.entete-tableau-moyennes p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
+}
+
+.conteneur-tableau-moyennes {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .tableau-moyennes-etudiant table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 500px;
 }
-.tableau-moyennes-etudiant th,
-.tableau-moyennes-etudiant td {
-    padding: 12px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
+
 .tableau-moyennes-etudiant th {
-    background-color: #493047;
+    background-color: #392A46;
     color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
 }
+
 .tableau-moyennes-etudiant td {
-    color: #493047;
+    padding: 15px;
+    border-bottom: 1px solid #E7E0EC;
+    color: #44354F;
+    font-size: 14px;
+}
+
+.tableau-moyennes-etudiant tbody tr:nth-child(even) {
+    background-color: #FAF8FC;
+}
+
+.tableau-moyennes-etudiant tbody tr:hover {
+    background-color: #F0EAF5;
+}
+
+.nom-semestre-moyenne {
+    font-weight: 600;
+    color: #392A46;
+}
+
+.badge-moyenne {
+    display: inline-block;
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.statut-moyenne {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.statut-moyenne.valide {
+    background-color: #E8F3EA;
+    color: #397348;
+}
+
+.statut-moyenne.non-valide {
+    background-color: #FCEFF0;
+    color: #B34D5A;
+}
+
+
+
+.message-moyennes {
+    color: #81778A;
+    background-color: #FAF8FC;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.message-erreur-moyennes {
+    color: #B34D5A;
+    background-color: #FCEFF0;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .entete-moyennes-etudiant {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .entete-moyennes-etudiant h1 {
+        font-size: 23px;
+    }
+
+    .tableau-moyennes-etudiant {
+        padding: 15px;
+    }
+
+    .resume-moyennes-etudiant {
+        max-width: none;
+    }
 }
 

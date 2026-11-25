@@ -18,5 +18,4 @@ public function calculerMoyenne($notes){
 
    return $total/$totalCoefficient;
 }
-
 }

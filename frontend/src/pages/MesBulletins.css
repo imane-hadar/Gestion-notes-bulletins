@@ -1,45 +1,202 @@
-.page-bulletins-etudiant h1 {
-    color: #493047;
-    margin-bottom: 10px;
+.page-bulletins-etudiant {
+    width: 100%;
+    color: #44354F;
+    font-family: Arial, sans-serif;
 }
-.page-bulletins-etudiant p {
-    color: #493047;
+
+.entete-bulletins-etudiant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
 }
+
+.entete-bulletins-etudiant h1 {
+    color: #392A46;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.entete-bulletins-etudiant p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.resume-bulletins-etudiant {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 25px;
+    max-width: 300px;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.04);
+}
+
+.icone-resume-bulletins {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background-color: #E5DDEE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.resume-bulletins-etudiant span {
+    display: block;
+    color: #81778A;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.resume-bulletins-etudiant strong {
+    color: #735B85;
+    font-size: 25px;
+}
+
 .tableau-bulletins-etudiant {
     background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 25px;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.04);
 }
-.tableau-bulletins-etudiant h2 {
-    color: #493047;
+
+.entete-tableau-bulletins {
     margin-bottom: 20px;
 }
+
+.entete-tableau-bulletins h2 {
+    color: #392A46;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.entete-tableau-bulletins p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
+}
+
+.conteneur-tableau-bulletins {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .tableau-bulletins-etudiant table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 500px;
 }
-.tableau-bulletins-etudiant th,
-.tableau-bulletins-etudiant td {
-    padding: 12px;
-    border: 1px solid #D9C8B9;
-    text-align: left;
-}
+
 .tableau-bulletins-etudiant th {
-    background-color: #493047;
+    background-color: #392A46;
     color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
 }
+
 .tableau-bulletins-etudiant td {
-    color: #493047;
+    padding: 15px;
+    border-bottom: 1px solid #E7E0EC;
+    color: #44354F;
+    font-size: 14px;
 }
-.tableau-bulletins-etudiant button {
-    background-color: #493047;
+
+.tableau-bulletins-etudiant tbody tr:nth-child(even) {
+    background-color: #FAF8FC;
+}
+
+.tableau-bulletins-etudiant tbody tr:hover {
+    background-color: #F0EAF5;
+}
+
+.nom-semestre-bulletin {
+    color: #392A46;
+    font-weight: 600;
+}
+
+.type-document {
+    display: inline-block;
+    background-color: #FCEFF0;
+    color: #B34D5A;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bouton-telecharger {
+    background-color: #735B85;
     color: white;
     border: none;
-    padding: 10px 15px;
+    padding: 10px 16px;
     border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
-.tableau-bulletins-etudiant button:hover {
-    background-color: #92758D;
+
+.bouton-telecharger:hover:not(:disabled) {
+    background-color: #554365;
+}
+
+.bouton-telecharger:disabled {
+    background-color: #BBAFC5;
+    cursor: not-allowed;
+}
+
+.message-bulletins {
+    color: #59446E;
+    background-color: #F0EAF5;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.message-erreur-bulletins {
+    color: #B34D5A;
+    background-color: #FCEFF0;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+@media (max-width: 600px) {
+
+    .entete-bulletins-etudiant {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .entete-bulletins-etudiant h1 {
+        font-size: 23px;
+    }
+
+    .tableau-bulletins-etudiant {
+        padding: 15px;
+    }
+
+    .resume-bulletins-etudiant {
+        max-width: none;
+    }
 }

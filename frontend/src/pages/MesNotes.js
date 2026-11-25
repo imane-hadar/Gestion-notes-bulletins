@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import './MesNotes.css';
 import API_URL from '../api';
@@ -46,53 +47,89 @@ function MesNotes(props) {
     return (
         <div className="page-mes-notes">
 
-            <h1>Mes notes</h1>
+            <div className="entete-mes-notes">
+                <div>
+                    <h1>Mes notes</h1>
+                    <p>Consultez vos résultats par module et par semestre.</p>
+                </div>
 
-            <p>Consulter vos notes par module.</p>
+                <span className="badge-role">Étudiant</span>
+            </div>
+
+            <div className="resume-notes-etudiant">
+                <div className="icone-resume-notes">📝</div>
+
+                <div>
+                    <span className="libelle-resume-notes">
+                        Nombre de notes
+                    </span>
+
+                    <strong>{notes.length}</strong>
+                </div>
+            </div>
 
             <div className="tableau-notes-etudiant">
 
-                <h2>Liste de mes notes</h2>
+                <div className="entete-tableau-notes">
+                    <div>
+                        <h2>Liste de mes notes</h2>
+                        <p>Retrouvez ici les notes enregistrées par vos enseignants.</p>
+                    </div>
+                </div>
 
                 {chargement ? (
-                    <p>Chargement des notes...</p>
+
+                    <p className="message-notes">Chargement des notes...</p>
+
                 ) : erreur !== '' ? (
-                    <p>{erreur}</p>
+
+                    <p className="message-erreur-notes">{erreur}</p>
+
                 ) : notes.length === 0 ? (
-                    <p>Aucune note disponible pour le moment.</p>
+
+                    <p className="message-notes">
+                        Aucune note disponible pour le moment.
+                    </p>
+
                 ) : (
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Module</th>
-                                <th>Semestre</th>
-                                <th>Note</th>
-                            </tr>
-                        </thead>
+                    <div className="conteneur-tableau-notes">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Semestre</th>
+                                    <th>Note</th>
+                                </tr>
+                            </thead>
 
-                        <tbody>
-                            {notes.map(function(note) {
-                                return (
-                                    <tr key={note.id}>
-                                        <td>
-                                            {note.module
-                                                ? note.module.nom
-                                                : 'Non renseigné'}
-                                        </td>
+                            <tbody>
+                                {notes.map(function(note) {
+                                    return (
+                                        <tr key={note.id}>
+                                            <td className="nom-module-note">
+                                                {note.module
+                                                    ? note.module.nom
+                                                    : 'Non renseigné'}
+                                            </td>
 
-                                        <td>
-                                            {note.semestre
-                                                ? note.semestre.nom
-                                                : 'Non renseigné'}
-                                        </td>
+                                            <td>
+                                                {note.semestre
+                                                    ? note.semestre.nom
+                                                    : 'Non renseigné'}
+                                            </td>
 
-                                        <td>{note.note}/20</td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                                            <td>
+                                                <span className="badge-note">
+                                                    {note.note}/20
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
 
                 )}
 

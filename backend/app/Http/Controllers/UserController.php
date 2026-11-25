@@ -129,4 +129,41 @@ public function store(Request $request)
             'message' => 'Utilisateur supprimé avec succès'
         ]);
     }
+    public function affecterModules(Request $request, $id)
+{
+    $enseignant = User::findOrFail($id);
+
+    if ($enseignant->role !== 'enseignant') {
+        return response()->json([
+            'message' => 'Cet utilisateur n’est pas un enseignant.'
+        ], 403);
+    }
+
+    $validated = $request->validate([
+        'modules' => 'present|array',
+        'modules.*' => 'required|integer|distinct|exists:modules,id'
+    ]);
+
+    $enseignant->modules()->sync($validated['modules']);
+
+    return response()->json([
+        'message' => 'Modules affectés avec succès.',
+        'modules' => $enseignant->modules()->get()
+    ]);
+}
+
+public function mesModules(Request $request)
+{
+    $user = $request->user();
+
+    if ($user->role !== 'enseignant') {
+        return response()->json([
+            'message' => 'Accès réservé aux enseignants.'
+        ], 403);
+    }
+
+    $modules = $user->modules()->with('semestre')->get();
+
+    return response()->json($modules);
+}
 }

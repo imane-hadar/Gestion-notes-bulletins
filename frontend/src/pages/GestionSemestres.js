@@ -66,7 +66,7 @@ function GestionSemestres(props) {
         };
 
         const url = codeEnModification !== ''
-            ? API_URL + '/semestres' + codeEnModification
+            ? API_URL + '/semestres/' + codeEnModification
             : API_URL + '/semestres';
 
         const methode = codeEnModification !== '' ? 'PUT' : 'POST';
@@ -101,7 +101,7 @@ function GestionSemestres(props) {
     function supprimerSemestre(id) {
     
 
-        fetch(API_URL + '/semestres'+ id, {
+        fetch(API_URL + '/semestres/'+ id, {
             method: 'DELETE',
             headers: {
                 'Authorization': 'Bearer ' + token,

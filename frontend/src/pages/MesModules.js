@@ -11,7 +11,7 @@ function MesModules(props) {
 
     useEffect(function () {
 
-        fetch(API_URL + '/modules', {
+        fetch(API_URL + '/mes-modules', {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',
@@ -21,7 +21,7 @@ function MesModules(props) {
         .then(function (response) {
 
             if (!response.ok) {
-                throw new Error('Impossible de charger les modules.');
+                throw new Error('Impossible de charger vos modules.');
             }
 
             return response.json();
@@ -59,9 +59,14 @@ function MesModules(props) {
 
         <div className="page-modules">
 
-            <h1>Mes modules 📚</h1>
+            <div className="entete-modules">
+                <div>
+                    <h1>Mes modules</h1>
+                    <p>Consulter les modules qui vous sont affectés.</p>
+                </div>
 
-            <p>Consulter les modules disponibles dans le système.</p>
+                <span className="badge-role">Enseignant</span>
+            </div>
 
             <div className="liste-modules">
 
@@ -69,13 +74,18 @@ function MesModules(props) {
 
                 <div className="resume-modules">
                     <div>
-                        <h3>{modules.length}</h3>
-                        <p>Modules disponibles</p>
+                        <span className="icone-resume">📚</span>
+                        <div>
+                            <h3>{modules.length}</h3>
+                            <p>Modules affectés</p>
+                        </div>
                     </div>
                 </div>
 
                 {chargement && (
-                    <p>Chargement des modules...</p>
+                    <p className="message-chargement">
+                        Chargement des modules...
+                    </p>
                 )}
 
                 {erreur && (
@@ -83,47 +93,57 @@ function MesModules(props) {
                 )}
 
                 {!chargement && !erreur && modules.length === 0 && (
-                    <p>Aucun module disponible.</p>
+                    <p className="message-vide">
+                        Aucun module ne vous a été affecté pour le moment.
+                    </p>
                 )}
 
                 {!chargement && !erreur && modules.length > 0 && (
 
-                    <table>
+                    <div className="tableau-modules">
 
-                        <thead>
-                            <tr>
-                                <th>Code</th>
-                                <th>Nom du module</th>
-                                <th>Coefficient</th>
-                                <th>Semestre</th>
-                            </tr>
-                        </thead>
+                        <table>
 
-                        <tbody>
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Nom du module</th>
+                                    <th>Coefficient</th>
+                                    <th>Semestre</th>
+                                </tr>
+                            </thead>
 
-                            {modules.map(function (module) {
+                            <tbody>
 
-                                return (
+                                {modules.map(function (module) {
 
-                                    <tr key={module.id}>
+                                    return (
 
-                                        <td>{module.code}</td>
+                                        <tr key={module.id}>
 
-                                        <td>{module.nom}</td>
+                                            <td>
+                                                <span className="code-module">
+                                                    {module.code}
+                                                </span>
+                                            </td>
 
-                                        <td>{module.coefficient}</td>
+                                            <td>{module.nom}</td>
 
-                                        <td>{module.semestre}</td>
+                                            <td>{module.coefficient}</td>
 
-                                    </tr>
+                                            <td>{module.semestre}</td>
 
-                                );
+                                        </tr>
 
-                            })}
+                                    );
 
-                        </tbody>
+                                })}
 
-                    </table>
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 )}
 
@@ -136,4 +156,6 @@ function MesModules(props) {
 }
 
 export default MesModules;
+
+
 

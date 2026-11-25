@@ -1,115 +1,256 @@
+
 .page-etudiants {
-    color: #493047;
+    color: #44354F;
+    width: 100%;
 }
+
 .entete-etudiants {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    gap: 20px;
+    margin-bottom: 28px;
 }
+
+.entete-etudiants h1 {
+    color: #392A46;
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.entete-etudiants p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
 .bouton-ajouter {
-    background-color: #493047;
+    background-color: #392A46;
     color: white;
     padding: 12px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
 }
-.recherche-etudiants {
-    margin-bottom: 20px;
+
+.bouton-ajouter:hover {
+    background-color: #59446E;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(57, 42, 70, 0.15);
 }
-.recherche-etudiants input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #D9C8B9;
-    border-radius: 8px;
-    box-sizing: border-box;
-}
-.table-etudiants {
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    overflow-x: auto;
-}
-.table-etudiants table {
-    width: 100%;
-    border-collapse: collapse;
-}
-.table-etudiants th,
-.table-etudiants td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid #D9C8B9;
-}
-.table-etudiants th {
-    background-color: #493047;
-    color: white;
-}
-.form-etudiant {
-    background-color: white;
-    width: 100%;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    box-sizing: border-box;
-}
-.form-etudiant label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-.form-etudiant input {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #D9C8B9;
-    border-radius: 8px;
-    box-sizing: border-box;
-}
-.bouton-supprimer {
-    background-color: #A64B55;
-    color: white;
-    padding: 8px 12px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
+
 .recherche-etudiants {
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
+
 .champ-recherche {
     display: block;
     width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #D9C8B9;
-    border-radius: 8px;
+    padding: 14px 17px;
+    border: 1px solid #D9CEDF;
+    border-radius: 10px;
     background-color: white;
-    color: #493047;
+    color: #44354F;
     font-size: 14px;
     box-sizing: border-box;
+    transition: 0.3s;
 }
+
+.champ-recherche::placeholder {
+    color: #A095AA;
+}
+
 .champ-recherche:focus {
     outline: none;
-    border-color: #92758D;
-    box-shadow: 0 0 0 3px rgba(146, 117, 141, 0.15);
+    border-color: #735B85;
+    box-shadow: 0 0 0 3px rgba(115, 91, 133, 0.13);
 }
+
+.table-etudiants {
+    width: 100%;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #E7E0EC;
+    border-radius: 15px;
+    overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(57, 42, 70, 0.05);
+}
+
+.table-etudiants table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-etudiants th,
+.table-etudiants td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid #EEE8F2;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.table-etudiants th {
+    background-color: #392A46;
+    color: white;
+    font-weight: 600;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.table-etudiants th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.table-etudiants th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.table-etudiants tbody tr:nth-child(even) {
+    background-color: #FAF8FC;
+}
+
+.table-etudiants tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table-etudiants tbody tr:hover {
+    background-color: #F0EAF4;
+}
+
+.table-etudiants tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .bouton-modifier {
     background-color: #92758D;
     color: white;
-    padding: 8px 12px;
+    padding: 9px 13px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
-    margin-right: 8px;
+    margin-right: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
 }
+
+.bouton-modifier:hover {
+    background-color: #735B85;
+    transform: translateY(-1px);
+}
+
+.bouton-supprimer {
+    background-color: #B34D5A;
+    color: white;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.bouton-supprimer:hover {
+    background-color: #963B49;
+    transform: translateY(-1px);
+}
+
+.form-etudiant {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #E7E0EC;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 4px 14px rgba(57, 42, 70, 0.05);
+    box-sizing: border-box;
+}
+
+.form-etudiant h2 {
+    color: #392A46;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.form-etudiant label {
+    display: block;
+    margin-bottom: 8px;
+    color: #44354F;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-etudiant input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #D9CEDF;
+    border-radius: 8px;
+    background-color: #FFFEFF;
+    color: #44354F;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.form-etudiant input:focus {
+    outline: none;
+    border-color: #735B85;
+    box-shadow: 0 0 0 3px rgba(115, 91, 133, 0.12);
+}
+
 .bouton-annuler {
-    background-color: #D9C8B9;
-    color: #493047;
+    background-color: #E5DDEE;
+    color: #59446E;
     padding: 12px 20px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     margin-left: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.bouton-annuler:hover {
+    background-color: #D5C7E0;
+}
+
+.bouton-ajouter:focus-visible,
+.bouton-modifier:focus-visible,
+.bouton-supprimer:focus-visible,
+.bouton-annuler:focus-visible {
+    outline: 3px solid #A58AB9;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .entete-etudiants {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-etudiants {
+        padding: 12px;
+    }
+
+    .form-etudiant {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .bouton-annuler {
+        margin: 10px 0 0;
+    }
 }

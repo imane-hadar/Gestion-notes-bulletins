@@ -15,6 +15,7 @@ function GestionEtudiants(props) {
     const [matriculeEnModification, setMatriculeEnModification] = useState('');
     const [dateNaissance, setDateNaissance] = useState('');
     const [telephone, setTelephone] = useState('');
+    const [motDePasse, setMotDePasse] = useState('');
     useEffect(function () {
 
     fetch(API_URL + '/etudiants', {
@@ -57,14 +58,15 @@ function ajouterEtudiant(e) {
     e.preventDefault();
 
     const nouvelEtudiant = {
-        nom: nom,
-        prenom: prenom,
-        email: email,
-        code_apogee: matricule,
-        date_naissance: dateNaissance || null,
-        telephone: telephone || null,
-        filiere: filiere || null
-    };
+    nom: nom,
+    prenom: prenom,
+    email: email,
+    code_apogee: matricule,
+    date_naissance: dateNaissance || null,
+    telephone: telephone || null,
+    filiere: filiere || null,
+    password: motDePasse
+};
     let url = 'http://127.0.0.1:8000/api/etudiants';
     let methode = 'POST';
 
@@ -79,7 +81,7 @@ function ajouterEtudiant(e) {
             return;
         }
 
-        url = API_URL + '/logout' + etudiantAModifier.id;
+        url = API_URL + '/etudiants/' + etudiantAModifier.id;
         methode = 'PUT';
     }
 
@@ -140,6 +142,7 @@ function ajouterEtudiant(e) {
         setTelephone('');
         setFiliere('');
         setMatriculeEnModification('');
+        setMotDePasse('');
         setAfficherFormulaire(false);
     })
     .catch(function (erreur) {
@@ -160,11 +163,8 @@ function supprimerEtudiant(matricule) {
         return;
     }
 
-    if (!window.confirm('Voulez-vous vraiment supprimer cette étudiante ?')) {
-        return;
-    }
 
-    fetch(API_URL + '/logout' + etudiant.id, {
+    fetch(API_URL + '/etudiants/' + etudiant.id, {
         method: 'DELETE',
         headers: {
             'Accept': 'application/json',
@@ -172,12 +172,9 @@ function supprimerEtudiant(matricule) {
         }
     })
     .then(function (reponse) {
-        if (!reponse.ok) {
-            throw new Error('Erreur lors de la suppression');
-        }
-
-        return reponse.json();
-    })
+    if (!reponse.ok) {
+        throw new Error('Erreur lors de la suppression');
+    }})
     .then(function () {
         const nouvelleListe = etudiants.filter(function (e) {
             return e.id !== etudiant.id;
@@ -210,9 +207,11 @@ function annuler() {
     setNom('');
     setPrenom('');
     setEmail('');
+    setMotDePasse('');
     setDateNaissance('');
     setTelephone('');
     setFiliere('');
+
 
 
     setMatriculeEnModification('');
@@ -289,6 +288,15 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                     onChange={function (e) {
                     setEmail(e.target.value);
                     }}
+                    />
+                    <label>Mot de passe temporaire</label>
+                    <input
+                    type="password"
+                    placeholder="Mot de passe (minimum 8 caractères)"
+                    value={motDePasse}
+                    onChange={function (e) {
+                    setMotDePasse(e.target.value);}}
+                    required={matriculeEnModification === ''}
                     />
                     <label>Date de naissance</label>
                     <input

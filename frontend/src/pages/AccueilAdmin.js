@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import './AccueilAdmin.css';
 
@@ -8,6 +7,7 @@ import GestionSemestres from './GestionSemestres';
 import GestionUtilisateurs from './GestionUtilisateurs';
 import Statistiques from './Statistiques';
 import Notifications from './Notifications';
+import GestionFilieres from './GestionFilieres';
 
 function AccueilAdmin(props) {
 
@@ -17,79 +17,96 @@ function AccueilAdmin(props) {
 
         if (pageActive === 'Tableau de bord') {
             return (
-                <div>
-                    <h1>Espace Administrateur</h1>
-                    <p>Bienvenue dans votre espace de gestion.</p>
+                <div className="tableau-bord">
 
-                    <h2>Accès rapide</h2>
+                    <div className="entete-page">
+                        <div>
+                            <h1>Tableau de bord</h1>
+                            <p>Bienvenue dans votre espace de gestion académique.</p>
+                        </div>
+
+                        <span className="badge-role">
+                            Administrateur
+                        </span>
+                    </div>
+
+                    <h2 className="titre-section">Accès rapide</h2>
 
                     <div className="cartes-statistiques">
 
-                        <div
+                        <button
+                            type="button"
                             className="carte-stat"
                             onClick={function () {
                                 setPageActive('Étudiants');
                             }}
                         >
-                            <h3>🎓 Étudiants</h3>
+                            <span className="icone-carte">🎓</span>
+                            <h3>Étudiants</h3>
                             <p>Gérer les étudiants</p>
-                            <span>Accéder →</span>
-                        </div>
+                            <span className="lien-carte">Accéder →</span>
+                        </button>
 
-                        <div
-                            className="carte-stat"
-                            onClick={function () {
-                                setPageActive('Utilisateurs');
-                            }}
-                        >
-                            <h3>👨‍🏫 Enseignants</h3>
-                            <p>Gérer les enseignants</p>
-                            <span>Accéder →</span>
-                        </div>
 
-                        <div
+                        <button
+                            type="button"
                             className="carte-stat"
                             onClick={function () {
                                 setPageActive('Modules');
                             }}
                         >
-                            <h3>📚 Modules</h3>
+                            <span className="icone-carte">📚</span>
+                            <h3>Modules</h3>
                             <p>Gérer les modules</p>
-                            <span>Accéder →</span>
-                        </div>
-
-                        <div
+                            <span className="lien-carte">Accéder →</span>
+                        </button>
+                        <button
+                       type="button"
+                       className="carte-stat"
+                       onClick={function () {setPageActive('Filières');}}> 
+                       <span className="icone-carte">🎓</span>
+                       <h3>Filières</h3>
+                       <p>Gérer les filières et leurs modules</p>
+                        <span className="lien-carte">Accéder →</span>
+                        </button>
+                        <button
+                            type="button"
                             className="carte-stat"
                             onClick={function () {
                                 setPageActive('Semestres');
                             }}
                         >
-                            <h3>📅 Semestres</h3>
+                            <span className="icone-carte">📅</span>
+                            <h3>Semestres</h3>
                             <p>Gérer les semestres</p>
-                            <span>Accéder →</span>
-                        </div>
+                            <span className="lien-carte">Accéder →</span>
+                        </button>
 
-                        <div
+                        <button
+                            type="button"
                             className="carte-stat"
                             onClick={function () {
                                 setPageActive('Utilisateurs');
                             }}
                         >
-                            <h3>👥 Utilisateurs</h3>
+                            <span className="icone-carte">👥</span>
+                            <h3>Utilisateurs</h3>
                             <p>Gérer les comptes et les rôles</p>
-                            <span>Accéder →</span>
-                        </div>
+                            <span className="lien-carte">Accéder →</span>
+                        </button>
 
-                        <div
+                        <button
+                            type="button"
                             className="carte-stat"
                             onClick={function () {
                                 setPageActive('Statistiques');
                             }}
                         >
-                            <h3>📊 Statistiques</h3>
+                            <span className="icone-carte">📊</span>
+                            <h3>Statistiques</h3>
                             <p>Consulter les statistiques</p>
-                            <span>Accéder →</span>
-                        </div>
+                            <span className="lien-carte">Accéder →</span>
+                        </button>
 
                     </div>
 
@@ -97,6 +114,7 @@ function AccueilAdmin(props) {
                         <h2>Notifications récentes</h2>
                         <Notifications token={props.token} />
                     </div>
+
                 </div>
             );
         }
@@ -104,6 +122,9 @@ function AccueilAdmin(props) {
         if (pageActive === 'Étudiants') {
             return <GestionEtudiants token={props.token} />;
         }
+        if (pageActive === 'Filières') {
+        return <GestionFilieres token={props.token} />;
+        }   
 
         if (pageActive === 'Modules') {
             return <GestionModule token={props.token} />;
@@ -124,84 +145,110 @@ function AccueilAdmin(props) {
         return null;
     }
 
+    function changerPage(nomPage) {
+        setPageActive(nomPage);
+    }
+
     return (
         <div className="admin">
 
-            <div className="menu-admin">
+            <aside className="menu-admin">
 
-                <h2>Gestion des notes et bulletins</h2>
-                <p className="menu-sous-titre">
-                    ESPACE ADMINISTRATEUR
-                </p>
+                <div className="identite-application">
+                    <h2>Gestion académique</h2>
+                    <p className="menu-sous-titre">
+                        ESPACE ADMINISTRATEUR
+                    </p>
+                </div>
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Tableau de bord');
-                    }}
-                >
-                    Tableau de bord
-                </button>
+                <nav className="navigation-admin">
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Étudiants');
-                    }}
-                >
-                    Étudiants
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Tableau de bord' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Tableau de bord');
+                        }}
+                    >
+                        <span>▦</span> Tableau de bord
+                    </button>
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Modules');
-                    }}
-                >
-                    Modules
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Étudiants' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Étudiants');
+                        }}
+                    >
+                        <span>🎓</span> Étudiants
+                    </button>
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Semestres');
-                    }}
-                >
-                    Semestres
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Modules' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Modules');
+                        }}
+                    >
+                        <span>📚</span> Modules
+                    </button>
+                   <button
+    type="button"
+    className={pageActive === 'Filières' ? 'menu-bouton actif' : 'menu-bouton'}
+    onClick={function () {
+        changerPage('Filières');
+    }}
+>
+    <span>🎓</span> Filières
+</button>
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Utilisateurs');
-                    }}
-                >
-                    Utilisateurs et rôles
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Semestres' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Semestres');
+                        }}
+                    >
+                        <span>📅</span> Semestres
+                    </button>
 
-                <button
-                    className="menu-bouton"
-                    onClick={function () {
-                        setPageActive('Statistiques');
-                    }}
-                >
-                    Statistiques
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Utilisateurs' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Utilisateurs');
+                        }}
+                    >
+                        <span>👥</span> Utilisateurs et rôles
+                    </button>
 
-                <hr className="menu-separation" />
+                    <button
+                        type="button"
+                        className={pageActive === 'Statistiques' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Statistiques');
+                        }}
+                    >
+                        <span>📊</span> Statistiques
+                    </button>
 
-                <button
-                    className="menu-bouton"
-                    onClick={props.onLogout}
-                >
-                    Déconnexion
-                </button>
+                </nav>
 
-            </div>
+                <div className="zone-deconnexion">
+                    <button
+                        type="button"
+                        className="menu-bouton bouton-deconnexion"
+                        onClick={props.onLogout}
+                    >
+                        <span>↪</span> Déconnexion
+                    </button>
+                </div>
 
-            <div className="contenu-admin">
+            </aside>
+
+            <main className="contenu-admin">
                 {afficherContenu()}
-            </div>
+            </main>
 
         </div>
     );

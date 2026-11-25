@@ -15,13 +15,18 @@ class Etudiant extends Model
         'code_apogee',
         'date_naissance',
         'telephone',
-        'filiere'
+        'filiere',
+        'filiere_id'
     ];
     public function notes(){
         return $this->hasMany(Note::class);
     }
     public function user()
-{
+   {
     return $this->belongsTo(User::class);
-}
+   }
+ public function filiere()
+    {
+        return $this->belongsTo(Filiere::class);
+    }
 }

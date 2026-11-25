@@ -4,34 +4,48 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Etudiant;
+use App\Models\User;
 use App\Models\Notification;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class EtudiantController extends Controller
 {
-    // Afficher tous les étudiants
     public function index()
     {
-        $etudiants = Etudiant::all();
-
-        return response()->json($etudiants);
+        return response()->json(Etudiant::all());
     }
 
-    // Ajouter un étudiant
     public function store(Request $request)
     {
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
-            'email' => 'required|email|unique:etudiants,email',
+            'email' => 'required|email|unique:etudiants,email|unique:users,email',
+            'password' => 'required|string|min:8',
             'code_apogee' => 'required|unique:etudiants,code_apogee',
             'date_naissance' => 'nullable|date',
             'telephone' => 'nullable|string',
             'filiere' => 'nullable|string|max:255'
         ]);
 
-        $etudiant = Etudiant::create($validated);
+        $etudiant = DB::transaction(function () use ($validated) {
 
-        // Créer une notification
+            $user = User::create([
+                'name' => $validated['prenom'] . ' ' . $validated['nom'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password']),
+                'role' => 'etudiant'
+            ]);
+
+            $donneesEtudiant = $validated;
+            unset($donneesEtudiant['password']);
+
+            $donneesEtudiant['user_id'] = $user->id;
+
+            return Etudiant::create($donneesEtudiant);
+        });
+
         Notification::create([
             'titre' => 'Nouvel étudiant ajouté',
             'message' => 'L’étudiant ' . $etudiant->prenom . ' ' . $etudiant->nom . ' a été ajouté.',
@@ -41,51 +55,90 @@ class EtudiantController extends Controller
         return response()->json($etudiant, 201);
     }
 
-    // Afficher un étudiant
     public function show($id)
     {
-        $etudiant = Etudiant::findOrFail($id);
-
-        return response()->json($etudiant);
+        return response()->json(Etudiant::findOrFail($id));
     }
 
-    // Modifier un étudiant
-    public function update(Request $request, $id)
-    {
-        $etudiant = Etudiant::findOrFail($id);
 
-        $validated = $request->validate([
-            'nom' => 'sometimes|required|string|max:255',
-            'prenom' => 'sometimes|required|string|max:255',
-            'email' => 'sometimes|required|email|unique:etudiants,email,' . $id,
-            'code_apogee' => 'sometimes|required|unique:etudiants,code_apogee,' . $id,
-            'date_naissance' => 'sometimes|nullable|date',
-            'telephone' => 'sometimes|nullable|string',
-            'filiere' => 'sometimes|nullable|string|max:255'
-        ]);
+public function update(Request $request, $id)
+{
+    $etudiant = Etudiant::findOrFail($id);
+
+    $validated = $request->validate([
+        'nom' => 'sometimes|required|string|max:255',
+        'prenom' => 'sometimes|required|string|max:255',
+        'email' => 'sometimes|required|email|unique:etudiants,email,' . $id,
+        'code_apogee' => 'sometimes|required|unique:etudiants,code_apogee,' . $id,
+        'date_naissance' => 'sometimes|nullable|date',
+        'telephone' => 'sometimes|nullable|string',
+        'filiere' => 'sometimes|nullable|string|max:255',
+        'password' => 'sometimes|nullable|string|min:8'
+    ]);
+
+    DB::transaction(function () use ($etudiant, $validated) {
+
+        $motDePasse = $validated['password'] ?? null;
+
+        unset($validated['password']);
 
         $etudiant->update($validated);
 
-        // Créer une notification
-        Notification::create([
-            'titre' => 'Étudiant modifié',
-            'message' => 'Les informations de l’étudiant ' . $etudiant->prenom . ' ' . $etudiant->nom . ' ont été modifiées.',
-            'type' => 'Étudiant'
-        ]);
+        if ($etudiant->user) {
 
-        return response()->json($etudiant);
-    }
+            $donneesUser = [
+                'name' => $etudiant->prenom . ' ' . $etudiant->nom,
+                'email' => $etudiant->email
+            ];
 
-    // Supprimer un étudiant
+            if ($motDePasse !== null && $motDePasse !== '') {
+                $donneesUser['password'] = Hash::make($motDePasse);
+            }
+
+            $etudiant->user->update($donneesUser);
+
+        } elseif ($motDePasse !== null && $motDePasse !== '') {
+
+            $user = User::create([
+                'name' => $etudiant->prenom . ' ' . $etudiant->nom,
+                'email' => $etudiant->email,
+                'password' => Hash::make($motDePasse),
+                'role' => 'etudiant'
+            ]);
+
+            $etudiant->user_id = $user->id;
+            $etudiant->save();
+        }
+    });
+
+    $etudiant->refresh();
+
+    Notification::create([
+        'titre' => 'Étudiant modifié',
+        'message' => 'Les informations de l’étudiant ' . $etudiant->prenom . ' ' . $etudiant->nom . ' ont été modifiées.',
+        'type' => 'Étudiant'
+    ]);
+
+    return response()->json($etudiant);
+}
+
+
     public function destroy($id)
     {
         $etudiant = Etudiant::findOrFail($id);
 
         $nomComplet = $etudiant->prenom . ' ' . $etudiant->nom;
 
-        $etudiant->delete();
+        DB::transaction(function () use ($etudiant) {
+            $user = $etudiant->user;
 
-        // Créer une notification
+            $etudiant->delete();
+
+            if ($user && $user->role === 'etudiant') {
+                $user->delete();
+            }
+        });
+
         Notification::create([
             'titre' => 'Étudiant supprimé',
             'message' => 'L’étudiant ' . $nomComplet . ' a été supprimé.',
@@ -97,4 +150,3 @@ class EtudiantController extends Controller
         ]);
     }
 }
-

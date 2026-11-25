@@ -21,4 +21,8 @@ class User extends Authenticatable
 {
     return $this->hasOne(Etudiant::class);
 }
+public function modules()
+{
+    return $this->belongsToMany(Module::class, 'enseignant_module');
+}
 }

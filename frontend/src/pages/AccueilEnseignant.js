@@ -13,7 +13,7 @@ function AccueilEnseignant(props) {
 
     const [pageActive, setPageActive] = useState('Tableau de bord');
 
-    function AfficherContenu() {
+    function afficherContenu() {
 
         if (pageActive === 'Tableau de bord') {
             return (
@@ -27,6 +27,7 @@ function AccueilEnseignant(props) {
         if (pageActive === 'Mes modules') {
             return <MesModules token={props.token} />;
         }
+
         if (pageActive === 'Gestion des notes') {
             return <GestionNotes token={props.token} />;
         }
@@ -46,65 +47,106 @@ function AccueilEnseignant(props) {
         return null;
     }
 
+    function changerPage(nomPage) {
+        setPageActive(nomPage);
+    }
+
     return (
         <div className="enseignant">
 
-            <div className="menu-enseignant">
+            <aside className="menu-enseignant">
 
-                <h2>Gestion des notes et bulletins</h2>
-                <p className="menu-sous-titre">ESPACE ENSEIGNANT</p>
+                <div className="identite-application">
+                    <h2>Gestion académique</h2>
+                    <p className="menu-sous-titre">
+                        ESPACE ENSEIGNANT
+                    </p>
+                </div>
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Tableau de bord');
-                }}>
-                    Tableau de bord
-                </button>
+                <nav className="navigation-enseignant">
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Mes modules');
-                }}>
-                    Mes modules
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Tableau de bord' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Tableau de bord');
+                        }}
+                    >
+                        <span>▦</span> Tableau de bord
+                    </button>
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Gestion des notes');
-                }}>
-                    Gestion des notes
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Mes modules' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Mes modules');
+                        }}
+                    >
+                        <span>📚</span> Mes modules
+                    </button>
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Moyennes');
-                }}>
-                    Moyennes
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Gestion des notes' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Gestion des notes');
+                        }}
+                    >
+                        <span>📝</span> Gestion des notes
+                    </button>
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Délibérations');
-                }}>
-                    Délibérations
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Moyennes' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Moyennes');
+                        }}
+                    >
+                        <span>📊</span> Moyennes
+                    </button>
 
-                <button className="menu-bouton" onClick={function () {
-                    setPageActive('Bulletins PDF');
-                }}>
-                    Bulletins PDF
-                </button>
+                    <button
+                        type="button"
+                        className={pageActive === 'Délibérations' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Délibérations');
+                        }}
+                    >
+                        <span>📋</span> Délibérations
+                    </button>
 
-                <hr className="menu-separation" />
+                    <button
+                        type="button"
+                        className={pageActive === 'Bulletins PDF' ? 'menu-bouton actif' : 'menu-bouton'}
+                        onClick={function () {
+                            changerPage('Bulletins PDF');
+                        }}
+                    >
+                        <span>📄</span> Bulletins PDF
+                    </button>
 
-                <button className="menu-bouton" onClick={props.onLogout}>
-                    Déconnexion
-                </button>
+                </nav>
 
-            </div>
+                <div className="zone-deconnexion">
+                    <button
+                        type="button"
+                        className="menu-bouton bouton-deconnexion"
+                        onClick={props.onLogout}
+                    >
+                        <span>↪</span> Déconnexion
+                    </button>
+                </div>
 
-            <div className="contenu-enseignant">
-                {AfficherContenu()}
-            </div>
+            </aside>
+
+            <main className="contenu-enseignant">
+                {afficherContenu()}
+            </main>
 
         </div>
     );
 }
 
 export default AccueilEnseignant;
+
 

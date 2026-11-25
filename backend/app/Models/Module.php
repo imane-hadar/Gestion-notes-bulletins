@@ -22,5 +22,13 @@ class Module extends Model
     {
         return $this->belongsTo(Semestre::class);
     }
+     public function filieres()
+    {
+        return $this->belongsToMany(Filiere::class);
+    }
+    public function enseignants()
+   {
+    return $this->belongsToMany(User::class, 'enseignant_module');
+   }
 }
 

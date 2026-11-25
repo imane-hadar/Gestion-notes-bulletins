@@ -1,62 +1,250 @@
+
 .enseignant {
     display: flex;
     min-height: 100vh;
-    background-color: #F7F3EF;
+    background-color: #F8F6FA;
+    font-family: Arial, sans-serif;
 }
 
 .menu-enseignant {
+    width: 260px;
+    flex-shrink: 0;
+    height: 100vh;
     position: fixed;
     top: 0;
     left: 0;
-    width: 250px;
-    height: 100vh;
-    flex-shrink: 0;
-    background-color: #493047;
+    background: linear-gradient(180deg, #392A46, #2C2037);
     color: white;
-    padding: 25px 15px;
+    padding: 28px 18px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
+}
+
+.identite-application {
+    padding: 0 8px;
+    margin-bottom: 35px;
 }
 
 .menu-enseignant h2 {
     color: white;
-    margin-bottom: 8px;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.menu-sous-titre {
+    color: #D8C9E5;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.navigation-enseignant {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-bouton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    background-color: transparent;
+    color: #E0D8E8;
+    border: none;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-bouton:hover {
+    background-color: #554365;
+    color: white;
+}
+
+.menu-bouton.actif {
+    background-color: #735B85;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.menu-bouton span {
+    font-size: 17px;
+}
+
+.zone-deconnexion {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid #59496A;
+}
+
+.bouton-deconnexion:hover {
+    background-color: #81778A;
+    color: white;
 }
 
 .contenu-enseignant {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-height: 100vh;
-    padding: 30px;
+    flex: 1;
+    min-width: 0;
+    margin-left: 260px;
+    padding: 35px;
+    color: #352C3D;
     box-sizing: border-box;
 }
-.menu-sous-titre {
-    color: #D9C8B9;
-    font-size: 12px;
-    margin-bottom: 30px;
+
+.entete-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
 }
-.menu-enseignant button {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 8px;
-    background-color: transparent;
-    color: white;
-    border: none;
-    border-radius: 8px;
+
+.entete-page h1 {
+    color: #392A46;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.entete-page p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.titre-section {
+    color: #392A46;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.cartes-statistiques {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.carte-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     text-align: left;
-    font-size: 15px;
+    background-color: white;
+    min-height: 185px;
+    padding: 22px;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    box-sizing: border-box;
     cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.05);
 }
-.menu-enseignant button:hover {
-    background-color: #92758D;
+
+.carte-stat:hover {
+    transform: translateY(-5px);
+    border-color: #BBA9CC;
+    box-shadow: 0 8px 20px rgba(115, 91, 133, 0.12);
 }
-.menu-separation {
-    border: none;
-    border-top: 1px solid #92758D;
-    margin: 25px 0;
+
+.carte-stat:focus-visible,
+.menu-bouton:focus-visible {
+    outline: 3px solid #A58AB9;
+    outline-offset: 3px;
 }
-.contenu-enseignant h1 {
-    color: #493047;
+
+.icone-carte {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: #E5DDEE;
+    border-radius: 10px;
+    font-size: 23px;
     margin-bottom: 15px;
 }
+
+.carte-stat h3 {
+    color: #44354F;
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.carte-stat p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0 0 15px;
+}
+
+.lien-carte {
+    color: #735B85;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+@media (max-width: 1000px) {
+    .cartes-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .menu-enseignant {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .identite-application {
+        margin-bottom: 20px;
+    }
+
+    .navigation-enseignant {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .zone-deconnexion {
+        margin-top: 20px;
+    }
+
+    .contenu-enseignant {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .enseignant {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .cartes-statistiques {
+        grid-template-columns: 1fr;
+    }
+
+    .entete-page {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+

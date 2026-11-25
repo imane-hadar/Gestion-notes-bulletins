@@ -1,89 +1,175 @@
-
 .tableau-bord-etudiant {
     width: 100%;
-    color: #493047;
+    color: #44354F;
+    font-family: Arial, sans-serif;
 }
 
-.tableau-bord-etudiant h1 {
-    color: #493047;
-    margin-bottom: 10px;
+.entete-tableau-etudiant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
 }
 
-.bienvenue-etudiant {
-    color: #777;
-    margin-bottom: 30px;
+.entete-tableau-etudiant h1 {
+    color: #392A46;
+    font-size: 27px;
+    margin: 0 0 10px;
 }
+
+.entete-tableau-etudiant p {
+    color: #81778A;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-role {
+    background-color: #E5DDEE;
+    color: #59446E;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.section-cartes-etudiant {
+    margin-bottom: 35px;
+}
+
+.titre-section-etudiant {
+    color: #392A46;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
 .cartes-etudiant {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 30px;
-    margin-bottom: 35px;
 }
 
 .carte-etudiant {
-    background-color: white;
-    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    min-height: 205px;
     padding: 22px;
-    border-radius: 12px;
     box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(57, 42, 70, 0.05);
     cursor: pointer;
-    border-left: 5px solid #92758D;
-    box-shadow: 0 3px 10px rgba(73, 48, 71, 0.08);
-    transition: 0.3s;
+    transition: 0.25s;
 }
 
 .carte-etudiant:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(73, 48, 71, 0.15);
-    background-color: #FAF8F7;
+    transform: translateY(-4px);
+    border-color: #BBA9CC;
+    box-shadow: 0 6px 16px rgba(57, 42, 70, 0.10);
+}
+
+.carte-etudiant:focus-visible {
+    outline: 2px solid #735B85;
+    outline-offset: 3px;
+}
+
+.icone-carte-etudiant {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 17px;
+    background-color: #E5DDEE;
+    border-radius: 12px;
+    font-size: 23px;
 }
 
 .carte-etudiant h3 {
-    color: #493047;
-    margin-bottom: 12px;
-    font-size: 18px;
+    color: #392A46;
+    font-size: 17px;
+    margin: 0 0 10px;
 }
 
 .carte-etudiant p {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 15px;
-    font-weight: normal;
+    color: #81778A;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 18px;
 }
 
 .carte-etudiant span {
-    color: #92758D;
-    font-size: 14px;
+    margin-top: auto;
+    color: #735B85;
+    font-size: 13px;
     font-weight: bold;
 }
 
-/* Notifications récentes du tableau de bord */
-
 .notifications-tableau-etudiant {
     margin-top: 35px;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #E7E0EC;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(57, 42, 70, 0.05);
 }
 
-.notifications-tableau-etudiant h2 {
-    color: #493047;
+.entete-notifications-etudiant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 20px;
 }
 
-/* Page des notifications */
+.entete-notifications-etudiant h2 {
+    color: #392A46;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.entete-notifications-etudiant p {
+    color: #81778A;
+    font-size: 13px;
+    margin: 0;
+}
+
+.entete-notifications-etudiant button {
+    background-color: #E5DDEE;
+    color: #59446E;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.entete-notifications-etudiant button:hover {
+    background-color: #D8C9E5;
+}
+
+/* Styles des notifications */
 
 .page-notifications-etudiant {
     padding: 30px;
-    background-color: #FAF8F7;
+    background-color: #F8F6FA;
     min-height: 100%;
 }
 
 .page-notifications-etudiant h1 {
-    color: #563B55;
+    color: #392A46;
     margin-bottom: 10px;
 }
 
 .page-notifications-etudiant > p {
-    color: #777;
+    color: #81778A;
     margin-bottom: 30px;
 }
 
@@ -94,7 +180,7 @@
 }
 
 .liste-notifications-etudiant h2 {
-    color: #493047;
+    color: #392A46;
     margin-bottom: 10px;
 }
 
@@ -102,37 +188,57 @@
     padding: 20px;
     background-color: white;
     border-radius: 10px;
-    border: 1px solid #E9E1E8;
-    border-left: 5px solid #704B70;
-    box-shadow: 0 3px 10px rgba(73, 48, 71, 0.05);
+    border: 1px solid #E7E0EC;
+    border-left: 5px solid #735B85;
+    box-shadow: 0 3px 10px rgba(57, 42, 70, 0.05);
 }
 
 .notification-etudiant h3 {
-    color: #563B55;
+    color: #392A46;
     margin: 0 0 8px;
 }
 
 .notification-etudiant p {
-    color: #666;
+    color: #44354F;
     margin: 0 0 8px;
 }
 
 .notification-etudiant span {
-    color: #999;
+    color: #81778A;
     font-size: 13px;
 }
 
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
+
     .cartes-etudiant {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
+
+    .entete-tableau-etudiant {
+        align-items: flex-start;
+    }
+
+    .entete-tableau-etudiant h1 {
+        font-size: 22px;
+    }
+
     .cartes-etudiant {
         grid-template-columns: 1fr;
     }
+
+    .notifications-tableau-etudiant {
+        padding: 17px;
+    }
+
+    .entete-notifications-etudiant {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-notifications-etudiant {
+        padding: 20px 12px;
+    }
 }
-
-
-

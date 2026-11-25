@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import './BulletinsPDF.css';
 import API_URL from '../api';
@@ -9,6 +10,9 @@ function BulletinsPDF(props) {
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState('');
     const [telechargement, setTelechargement] = useState(null);
+    const [recherche, setRecherche] = useState('');
+    const [message, setMessage] = useState('');
+    const [typeMessage, setTypeMessage] = useState('');
 
     useEffect(function () {
 
@@ -20,6 +24,7 @@ function BulletinsPDF(props) {
             }
         })
         .then(function (response) {
+
             if (!response.ok) {
                 throw new Error('Impossible de charger les étudiants.');
             }
@@ -37,127 +42,210 @@ function BulletinsPDF(props) {
 
     }, [props.token]);
 
-    
-function genererBulletin(etudiant) {
+    function genererBulletin(etudiant) {
 
-    setTelechargement(etudiant.id);
+        setTelechargement(etudiant.id);
+        setMessage('');
+        setTypeMessage('');
 
-    fetch(API_URL + '/bulletins/' + etudiant.id, {
-        method: 'GET',
-        headers: {
-            'Authorization': 'Bearer ' + props.token,
-            'Accept': 'application/json'
-        }
-    })
-    .then(async function (response) {
+        fetch(API_URL + '/bulletins/' + etudiant.id, {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + props.token,
+                'Accept': 'application/json'
+            }
+        })
+        .then(async function (response) {
 
-        if (!response.ok) {
+            if (!response.ok) {
 
-            const contenu = await response.text();
+                const contenu = await response.text();
+                let messageErreur = contenu;
 
-            let message = contenu;
+                try {
+                    const donnees = JSON.parse(contenu);
+                    messageErreur = donnees.message || contenu;
+                } catch (error) {
+                    // Le contenu reçu n'est pas du JSON.
+                }
 
-            try {
-                const donnees = JSON.parse(contenu);
-                message = donnees.message || contenu;
-            } catch (error) {
-              
+                throw new Error(
+                    'Erreur HTTP ' + response.status + ' : ' + messageErreur
+                );
             }
 
-            throw new Error(
-                'Erreur HTTP ' + response.status + ' : ' + message
-            );
-        }
+            const type = response.headers.get('content-type');
 
-        const type = response.headers.get('content-type');
+            if (!type || !type.includes('application/pdf')) {
+                throw new Error('Laravel n’a pas retourné un fichier PDF.');
+            }
 
-        if (!type || !type.includes('application/pdf')) {
-            throw new Error('Laravel n’a pas retourné un fichier PDF.');
-        }
+            return response.blob();
+        })
+        .then(function (fichier) {
 
-        return response.blob();
-    })
-    .then(function (fichier) {
+            const url = window.URL.createObjectURL(fichier);
 
-        const url = window.URL.createObjectURL(fichier);
+            const lien = document.createElement('a');
+            lien.href = url;
+            lien.download = 'Bulletin_' + etudiant.nom + '_' + etudiant.prenom + '.pdf';
 
-        const lien = document.createElement('a');
-        lien.href = url;
-        lien.download = 'Bulletin_' + etudiant.nom + '.pdf';
+            document.body.appendChild(lien);
+            lien.click();
+            document.body.removeChild(lien);
 
-        document.body.appendChild(lien);
-        lien.click();
+            window.setTimeout(function () {
+                window.URL.revokeObjectURL(url);
+            }, 1000);
 
-        document.body.removeChild(lien);
-        window.URL.revokeObjectURL(url);
+            setMessage('Le bulletin de ' + etudiant.prenom + ' ' + etudiant.nom + ' a été généré.');
+            setTypeMessage('succes');
 
-        setTelechargement(null);
-    })
-    .catch(function (error) {
-        alert(error.message);
-        setTelechargement(null);
+            setTelechargement(null);
+        })
+        .catch(function (error) {
+
+            setMessage(error.message);
+            setTypeMessage('erreur');
+
+            setTelechargement(null);
+        });
+    }
+
+    const etudiantsFiltres = etudiants.filter(function (etudiant) {
+
+        const texte = (
+            etudiant.nom + ' ' +
+            etudiant.prenom + ' ' +
+            etudiant.email
+        ).toLowerCase();
+
+        return texte.includes(recherche.toLowerCase());
     });
-}
 
     return (
         <div className="page-bulletins">
 
-            <h1>Bulletins PDF</h1>
+            <div className="entete-bulletins">
+                <div>
+                    <h1>Bulletins PDF</h1>
+                    <p>Consulter et générer les bulletins des étudiants.</p>
+                </div>
 
-            <p>Consulter et générer les bulletins des étudiants.</p>
+                <span className="badge-role">Enseignant</span>
+            </div>
+
+            {message && (
+                <div className={
+                    typeMessage === 'succes'
+                        ? 'message-bulletin succes'
+                        : 'message-bulletin erreur'
+                }>
+                    {message}
+                </div>
+            )}
+
+            {erreur && (
+                <p className="erreur-bulletins">{erreur}</p>
+            )}
 
             <div className="liste-bulletins">
 
-                <h2>Liste des étudiants</h2>
+                <div className="titre-liste-bulletins">
+                    <div>
+                        <h2>Liste des étudiants</h2>
+                        <p>Sélectionner un étudiant pour générer son bulletin.</p>
+                    </div>
+
+                    <span className="nombre-bulletins">
+                        {etudiants.length} étudiant(s)
+                    </span>
+                </div>
+
+                <div className="recherche-bulletins">
+                    <span className="icone-recherche">⌕</span>
+
+                    <input
+                        type="text"
+                        placeholder="Rechercher par nom, prénom ou email..."
+                        value={recherche}
+                        onChange={function (e) {
+                            setRecherche(e.target.value);
+                        }}
+                    />
+                </div>
 
                 {chargement && (
-                    <p>Chargement des étudiants...</p>
-                )}
-
-                {erreur && (
-                    <p className="erreur-bulletins">{erreur}</p>
+                    <p className="chargement-bulletins">
+                        Chargement des étudiants...
+                    </p>
                 )}
 
                 {!chargement && !erreur && etudiants.length === 0 && (
-                    <p>Aucun étudiant enregistré.</p>
+                    <p className="aucun-bulletin">
+                        Aucun étudiant enregistré.
+                    </p>
                 )}
 
                 {!chargement && !erreur && etudiants.length > 0 && (
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nom</th>
-                                <th>Prénom</th>
-                                <th>Email</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
 
-                        <tbody>
-                            {etudiants.map(function (etudiant) {
-                                return (
-                                    <tr key={etudiant.id}>
-                                        <td>{etudiant.nom}</td>
-                                        <td>{etudiant.prenom}</td>
-                                        <td>{etudiant.email}</td>
-                                        <td>
-                                            <button
-                                                type="button"
-                                                disabled={telechargement === etudiant.id}
-                                                onClick={function () {
-                                                    genererBulletin(etudiant);
-                                                }}
-                                            >
-                                                {telechargement === etudiant.id
-                                                    ? 'Génération...'
-                                                    : 'Générer PDF'}
-                                            </button>
-                                        </td>
+                    etudiantsFiltres.length === 0 ? (
+
+                        <p className="aucun-bulletin">
+                            Aucun étudiant ne correspond à votre recherche.
+                        </p>
+
+                    ) : (
+
+                        <div className="tableau-bulletins-scroll">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Prénom</th>
+                                        <th>Email</th>
+                                        <th>Action</th>
                                     </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                                </thead>
+
+                                <tbody>
+                                    {etudiantsFiltres.map(function (etudiant) {
+
+                                        return (
+                                            <tr key={etudiant.id}>
+
+                                                <td className="nom-bulletin">
+                                                    {etudiant.nom}
+                                                </td>
+
+                                                <td>{etudiant.prenom}</td>
+
+                                                <td>{etudiant.email}</td>
+
+                                                <td>
+                                                    <button
+                                                        type="button"
+                                                        className="bouton-generer-pdf"
+                                                        disabled={telechargement !== null}
+                                                        onClick={function () {
+                                                            genererBulletin(etudiant);
+                                                        }}
+                                                    >
+                                                        {telechargement === etudiant.id
+                                                            ? 'Génération...'
+                                                            : 'Générer PDF'}
+                                                    </button>
+                                                </td>
+
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+
+                        </div>
+                    )
                 )}
 
             </div>
@@ -167,4 +255,3 @@ function genererBulletin(etudiant) {
 }
 
 export default BulletinsPDF;
-

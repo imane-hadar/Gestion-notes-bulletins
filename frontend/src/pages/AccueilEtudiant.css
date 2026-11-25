@@ -1,65 +1,205 @@
-
 .etudiant {
     display: flex;
     min-height: 100vh;
-    background-color: #F7F3EF;
+    background-color: #F8F6FA;
+    font-family: Arial, sans-serif;
 }
 
+
 .menu-etudiant {
+    width: 260px;
+    flex-shrink: 0;
+    height: 100vh;
     position: fixed;
     top: 0;
     left: 0;
-    width: 250px;
-    height: 100vh;
-    flex-shrink: 0;
-    background-color: #493047;
+    background: linear-gradient(180deg, #392A46, #2C2037);
     color: white;
-    padding: 25px 15px;
+    padding: 25px 18px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
+    z-index: 100;
+}
+
+
+.identite-application {
+    padding: 5px 8px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 25px;
 }
 
 .menu-etudiant h2 {
     color: white;
-    margin-bottom: 8px;
-}
-
-.contenu-etudiant {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-height: 100vh;
-    padding: 30px;
-    box-sizing: border-box;
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 0 0 10px;
 }
 
 .menu-etudiant .menu-sous-titre {
-    color: #D9C8B9;
-    font-size: 12px;
-    margin-bottom: 30px;
+    color: #C9BBD4;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 0;
 }
-.menu-etudiant button {
-    display: block;
+
+.navigation-etudiant {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-etudiant .menu-bouton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     width: 100%;
-    padding: 12px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
     background-color: transparent;
-    color: white;
+    color: #E0D8E8;
     border: none;
     border-radius: 8px;
     text-align: left;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
-}
-.menu-etudiant button:hover {
-    background-color: #92758D;
-}
-.menu-etudiant .menu-separation {
-    border: none;
-    border-top: 1px solid #92758D;
-    margin: 25px 0;
+    transition: 0.2s;
 }
 
-.contenu-etudiant h1 {
-    color: #493047;
-    margin-bottom: 15px;
+.menu-etudiant .menu-bouton span {
+    width: 20px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.menu-etudiant .bouton-deconnexion:hover {
+    background-color: rgba(229, 221, 238, 0.2);
+    color: white;
+}
+
+.menu-etudiant .menu-bouton.actif {
+    background-color: #735B85;
+    color: white;
+    font-weight: bold;
+}
+
+.zone-deconnexion {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-etudiant .bouton-deconnexion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    background-color: transparent;
+    color: #E0D8E8;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-etudiant .bouton-deconnexion span {
+    font-size: 18px;
+}
+
+.menu-etudiant .bouton-deconnexion:hover {
+    background-color: rgba(179, 77, 90, 0.2);
+    color: white;
+}
+
+.contenu-etudiant {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 35px;
+    box-sizing: border-box;
+}
+.bouton-deconnexion:hover {
+    background-color: #81778A !important;
+    color: white !important;
+}
+
+@media screen and (max-width: 1000px) {
+
+    .menu-etudiant {
+        width: 230px;
+    }
+
+    .contenu-etudiant {
+        margin-left: 230px;
+        padding: 25px;
+    }
+}
+
+@media screen and (max-width: 760px) {
+
+    .menu-etudiant {
+        width: 200px;
+        padding: 20px 12px;
+    }
+
+    .menu-etudiant h2 {
+        font-size: 16px;
+    }
+
+    .menu-etudiant .menu-bouton {
+        font-size: 13px;
+        padding: 12px 10px;
+    }
+
+    .contenu-etudiant {
+        margin-left: 200px;
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .etudiant {
+        flex-direction: column;
+    }
+
+    .menu-etudiant {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .identite-application {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .navigation-etudiant {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .menu-etudiant .menu-bouton {
+        font-size: 12px;
+        padding: 11px 8px;
+    }
+
+    .zone-deconnexion {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .contenu-etudiant {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 15px;
+    }
 }
