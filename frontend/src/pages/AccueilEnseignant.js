@@ -92,7 +92,7 @@ function AccueilEnseignant(props) {
                             changerPage('Moyennes');
                         }}
                     >
-                        <span>📊</span> Moyennes
+                        <span>📊</span> Notes
                     </button>                
                 </nav>
                 <div className="zone-deconnexion">

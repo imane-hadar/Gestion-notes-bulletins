@@ -25,11 +25,5 @@ Application web destinée à faciliter la gestion des étudiants, des modules, d
 - Gestion des notes et des bulletins.
 - Recherche et filtres.
 
-## État du projet
-Développement du frontend en cours. L'intégration avec Laravel et MySQL reste à réaliser.
 
-## Installation
-Les instructions d'installation seront ajoutées après la finalisation de la configuration du projet.
-
-## Auteurs
 

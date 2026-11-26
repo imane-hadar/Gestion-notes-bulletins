@@ -104,16 +104,6 @@ function TableauDeBordEtudiant(props) {
                         <h2>Notifications récentes</h2>
                         <p>Les dernières informations concernant mes résultats.</p>
                     </div>
-
-                    <button
-                        type="button"
-                        onClick={function () {
-                            props.changerPage('Notifications');
-                        }}
-                    >
-                        Voir tout →
-                    </button>
-
                 </div>
 
                 <NotificationsEtudiant token={props.token} />
