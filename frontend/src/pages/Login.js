@@ -124,7 +124,7 @@ function Login(props) {
 
                     {erreur !== '' && (
                         <div className="erreur-login">
-                            ⚠ {erreur}
+                            ⚠{erreur}
                         </div>
                     )}
 

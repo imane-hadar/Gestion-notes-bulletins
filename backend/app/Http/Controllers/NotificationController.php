@@ -7,20 +7,14 @@ use App\Models\Notification;
 
 class NotificationController extends Controller
 {
-   public function index(Request $request)
+public function index(Request $request)
 {
-    if ($request->user()->role === 'administrateur') {
-
-        $notifications = Notification::with('user')
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-    } else {
-
-        $notifications = Notification::where('user_id', $request->user()->id)
-            ->orderBy('created_at', 'desc')
-            ->get();
-    }
+    $notifications = Notification::where(
+        'user_id',
+        $request->user()->id
+    )
+    ->orderBy('created_at', 'desc')
+    ->get();
 
     return response()->json($notifications);
 }
@@ -49,18 +43,10 @@ class NotificationController extends Controller
 
 public function marquerCommeLue(Request $request, $id)
 {
-    if ($request->user()->role === 'administrateur') {
-
-        $notification = Notification::findOrFail($id);
-
-    } else {
-
-        $notification = Notification::where(
-            'user_id',
-            $request->user()->id
-        )->findOrFail($id);
-
-    }
+    $notification = Notification::where(
+        'user_id',
+        $request->user()->id
+    )->findOrFail($id);
 
     $notification->update([
         'lu' => true
