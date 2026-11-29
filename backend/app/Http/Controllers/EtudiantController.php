@@ -26,7 +26,7 @@ class EtudiantController extends Controller
             'code_apogee' => 'required|unique:etudiants,code_apogee',
             'date_naissance' => 'nullable|date',
             'telephone' => 'nullable|string',
-            'filiere' => 'nullable|string|max:255'
+            'filiere_id' => 'required|exists:filieres,id'
         ]);
 
         $etudiant = DB::transaction(function () use ($validated) {
@@ -42,6 +42,8 @@ class EtudiantController extends Controller
             unset($donneesEtudiant['password']);
 
             $donneesEtudiant['user_id'] = $user->id;
+            $donneesEtudiant['filiere_id'] = $validated['filiere_id'];
+            $donneesEtudiant['filiere'] = \App\Models\Filiere::find($validated['filiere_id'])->code;
 
             return Etudiant::create($donneesEtudiant);
         });
@@ -72,7 +74,7 @@ public function update(Request $request, $id)
         'code_apogee' => 'sometimes|required|unique:etudiants,code_apogee,' . $id,
         'date_naissance' => 'sometimes|nullable|date',
         'telephone' => 'sometimes|nullable|string',
-        'filiere' => 'sometimes|nullable|string|max:255',
+        'filiere_id' => 'sometimes|required|exists:filieres,id',
         'password' => 'sometimes|nullable|string|min:8'
     ]);
 
@@ -82,6 +84,10 @@ public function update(Request $request, $id)
 
         unset($validated['password']);
 
+
+if (isset($validated['filiere_id'])) {
+    $validated['filiere'] = \App\Models\Filiere::findOrFail($validated['filiere_id'])->code;
+}
         $etudiant->update($validated);
 
         if ($etudiant->user) {

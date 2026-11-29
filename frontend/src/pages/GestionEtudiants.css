@@ -254,3 +254,26 @@
         margin: 10px 0 0;
     }
 }
+.form-etudiant select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #D8CEDF;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #392A46;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-etudiant select:focus {
+    border-color: #735B85;
+    box-shadow: 0 0 0 3px rgba(115, 91, 133, 0.12);
+}
+
+.form-etudiant select option {
+    color: #392A46;
+    background-color: #FFFFFF;
+}

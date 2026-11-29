@@ -16,6 +16,8 @@ function GestionEtudiants(props) {
     const [dateNaissance, setDateNaissance] = useState('');
     const [telephone, setTelephone] = useState('');
     const [motDePasse, setMotDePasse] = useState('');
+    const [filieres, setFilieres] = useState([]);
+    const [filiereId, setFiliereId] = useState(''); 
     useEffect(function () {
 
     fetch(API_URL + '/etudiants', {
@@ -41,7 +43,8 @@ function GestionEtudiants(props) {
          email: etudiant.email || '',
          dateNaissance: etudiant.date_naissance || '',
          telephone: etudiant.telephone || '',
-         filiere: etudiant.filiere || ''
+         filiere: etudiant.filiere || '',
+         filiere_id: etudiant.filiere_id || ''
 };
     });
 
@@ -51,6 +54,23 @@ function GestionEtudiants(props) {
         console.log('Erreur :', erreur);
     });
 
+}, [props.token]);
+useEffect(function () {
+    fetch(API_URL + '/filieres', {
+        headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + props.token
+        }
+    })
+    .then(function (reponse) {
+        return reponse.json();
+    })
+    .then(function (donnees) {
+        setFilieres(donnees);
+    })
+    .catch(function (erreur) {
+        console.log('Erreur lors du chargement des filières :', erreur);
+    });
 }, [props.token]);
     
 
@@ -64,7 +84,7 @@ function ajouterEtudiant(e) {
     code_apogee: matricule,
     date_naissance: dateNaissance || null,
     telephone: telephone || null,
-    filiere: filiere || null,
+    filiere_id: filiereId || null,
     password: motDePasse
 };
     let url = 'http://127.0.0.1:8000/api/etudiants';
@@ -113,7 +133,8 @@ function ajouterEtudiant(e) {
             email: donnees.email,
             dateNaissance: donnees.date_naissance || '',
             telephone: donnees.telephone || '',
-            filiere: donnees.filiere || ''
+            filiere: donnees.filiere || '',
+            filiere_id: donnees.filiere_id || ''
         };
 
         if (matriculeEnModification !== '') {
@@ -143,12 +164,18 @@ function ajouterEtudiant(e) {
         setFiliere('');
         setMatriculeEnModification('');
         setMotDePasse('');
+        setFiliereId('');
         setAfficherFormulaire(false);
     })
     .catch(function (erreur) {
-        console.log('Erreur :', erreur);
-        alert('Erreur lors de l’enregistrement. Vérifie les informations.');
-    });
+    console.log('Erreur complète :', erreur);
+
+    if (erreur.errors) {
+        alert(JSON.stringify(erreur.errors, null, 2));
+    } else {
+        alert(erreur.message || 'Erreur inconnue');
+    }
+});
 }
 
 
@@ -181,7 +208,6 @@ function supprimerEtudiant(matricule) {
         });
 
         setEtudiants(nouvelleListe);
-        alert('Étudiante supprimée avec succès.');
     })
     .catch(function (erreur) {
         console.log(erreur);
@@ -198,6 +224,7 @@ function preparerModification(etudiant) {
     setDateNaissance(etudiant.dateNaissance);
     setTelephone(etudiant.telephone);
     setFiliere(etudiant.filiere);
+    setFiliereId(etudiant.filiere_id || '');
     setMatriculeEnModification(etudiant.matricule);
     setAfficherFormulaire(true);
 }
@@ -211,7 +238,7 @@ function annuler() {
     setDateNaissance('');
     setTelephone('');
     setFiliere('');
-
+    setFiliereId('');
 
 
     setMatriculeEnModification('');
@@ -318,13 +345,23 @@ const etudiantsFiltres = etudiants.filter(function (etudiant) {
                     />
 
                     <label>Filière</label>
-                    <input
-    type="text"
-    value={filiere}
+<select
+    value={filiereId}
     onChange={function (e) {
-        setFiliere(e.target.value);
+        setFiliereId(e.target.value);
     }}
-/>
+    required
+>
+    <option value="">Choisir une filière</option>
+
+    {filieres.map(function (f) {
+        return (
+            <option key={f.id} value={f.id}>
+                {f.code} - {f.nom}
+            </option>
+        );
+    })}
+</select>
                <button type="submit" className="bouton-ajouter">
     {matriculeEnModification === ''
         ? 'Enregistrer'

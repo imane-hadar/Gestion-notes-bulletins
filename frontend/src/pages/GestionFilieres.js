@@ -169,8 +169,6 @@ function GestionFilieres(props) {
             setModulesChoisis([]);
             setFiliereEnModification(null);
             setAfficherFormulaire(false);
-
-            alert('Filière enregistrée avec succès.');
         })
         .catch(function (erreur) {
             console.log('Erreur enregistrement filière :', erreur);
